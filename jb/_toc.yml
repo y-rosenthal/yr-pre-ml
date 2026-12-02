@@ -7,8 +7,10 @@ parts:
   chapters:
   - file: subjexts-labels
 # One part for each topic, with topic names only: no lecture numbers or dates (docs/PLANNING-v001.qmd, D4).
-# Jupyter Book numbers the chapters of the numbered parts 1, 2, 3, ... across the parts, which matches the NN of
-# the file names. Never rename a published page.
+# Jupyter Book numbers the chapters of the numbered parts 1, 2, 3, ... across the parts. The NN of a file name
+# gives the order of the files, not the chapter's number: 02b-decision-tree is chapter 3, and every later chapter
+# has a number that is one more than its NN. Never rename a published page: a new page between two others gets a
+# letter (docs/PLANNING-v001.qmd, D10).
 - caption: Using this book
   chapters:
   - file: chapters/00-colab-thonny-ides
@@ -17,6 +19,7 @@ parts:
   chapters:
   - file: chapters/01-first-ml-example
   - file: chapters/02-what-a-model-learns
+  - file: chapters/02b-decision-tree
 - caption: NumPy arrays
   numbered: true
   chapters:

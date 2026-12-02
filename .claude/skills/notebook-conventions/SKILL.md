@@ -127,11 +127,22 @@ The book is Colab-first. The only change a Thonny user makes is "wrap the last l
 
 - A bare expression on the last line of a cell, to show its value, is fine (Colab shows it). Do not end a line
   with `;` to hide a value.
+- **Do not end a cell, or the code of an answer, with a bare `model.fit(...)`.** `fit` returns the model, and a
+  notebook shows it under the cell as a blue box with the model's name, which confuses readers (the instructor,
+  2026-12-02). End the cell with another line: `print("fit worked")`, or the line that uses the model. A cell
+  tagged `raises-exception` may end with `fit`: it shows the error. `tools/check_notebooks.py` checks this.
 - No `%` or `!` lines (no `!pip install`: Colab has numpy, pandas, scikit-learn and matplotlib), no
   `google.colab`, no `files.upload()`, no `display()`, no `input()`.
 - Data comes only from `DATA_URL + "NAME.csv"` (the files in `data/`, described in
   `jb/chapters/18-datasets.md`), never from a local or Google Drive path. A local path may appear in a markdown
   code block (not run), for example in the chapter about Thonny.
+- **Links to a data file** (not for code: the code reads `DATA_URL + "NAME.csv"`). Where a chapter introduces a
+  data file, and in `jb/chapters/18-datasets.md`, give two links, so that students can look at the file:
+  the download link `https://y-rosenthal.github.io/yr-pre-ml/data/NAME.csv` (the build copies `data/*.csv` into
+  the website) and the view link `https://github.com/y-rosenthal/yr-pre-ml/blob/main/data/NAME.csv` (GitHub shows
+  the file as a table). Do not give `DATA_URL` or a `raw.githubusercontent.com` address as a link to click: the
+  folder address gives a 404, and a raw file opens as plain text. `tools/check_notebooks.py` checks that the
+  links name a file in `data/`.
 - **Charts:** end every chart cell with `plt.show()`. In Thonny, the chart opens in a window, and the program
   waits until the window is closed.
 - **An error on purpose:** give the code cell the tag `raises-exception` (in a draft: `%% code

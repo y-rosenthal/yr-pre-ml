@@ -13,7 +13,7 @@ For the meaning of a word, see the appendix [*Glossary*](https://y-rosenthal.git
 
 ## NumPy: creating arrays
 
-Chapter 3, [*From lists to NumPy arrays*](https://y-rosenthal.github.io/yr-pre-ml/chapters/03-lists-and-arrays.html).
+Chapter 4, [*From lists to NumPy arrays*](https://y-rosenthal.github.io/yr-pre-ml/chapters/03-lists-and-arrays.html).
 
 | Form | Meaning |
 |---|---|
@@ -28,7 +28,7 @@ Chapter 3, [*From lists to NumPy arrays*](https://y-rosenthal.github.io/yr-pre-m
 
 ## NumPy: indexing, slicing and arithmetic
 
-Chapter 4, [*Indexing, slicing and arithmetic*](https://y-rosenthal.github.io/yr-pre-ml/chapters/04-indexing-and-arithmetic.html).
+Chapter 5, [*Indexing, slicing and arithmetic*](https://y-rosenthal.github.io/yr-pre-ml/chapters/04-indexing-and-arithmetic.html).
 
 | Form | Meaning |
 |---|---|
@@ -41,7 +41,7 @@ Chapter 4, [*Indexing, slicing and arithmetic*](https://y-rosenthal.github.io/yr
 
 ## NumPy: masks and summaries
 
-Chapter 5, [*Comparisons and Boolean masks*](https://y-rosenthal.github.io/yr-pre-ml/chapters/05-boolean-masks.html).
+Chapter 6, [*Comparisons and Boolean masks*](https://y-rosenthal.github.io/yr-pre-ml/chapters/05-boolean-masks.html).
 
 | Form | Meaning |
 |---|---|
@@ -54,7 +54,7 @@ Chapter 5, [*Comparisons and Boolean masks*](https://y-rosenthal.github.io/yr-pr
 
 ## NumPy: two-dimensional arrays
 
-Chapter 6, [*Two-dimensional arrays*](https://y-rosenthal.github.io/yr-pre-ml/chapters/06-two-dimensional-arrays.html).
+Chapter 7, [*Two-dimensional arrays*](https://y-rosenthal.github.io/yr-pre-ml/chapters/06-two-dimensional-arrays.html).
 
 | Form | Meaning |
 |---|---|
@@ -69,7 +69,7 @@ Chapter 6, [*Two-dimensional arrays*](https://y-rosenthal.github.io/yr-pre-ml/ch
 
 ## pandas: Series and DataFrames
 
-Chapter 7, [*Series and DataFrames*](https://y-rosenthal.github.io/yr-pre-ml/chapters/07-series-and-dataframes.html).
+Chapter 8, [*Series and DataFrames*](https://y-rosenthal.github.io/yr-pre-ml/chapters/07-series-and-dataframes.html).
 
 | Form | Meaning |
 |---|---|
@@ -85,11 +85,11 @@ Chapter 7, [*Series and DataFrames*](https://y-rosenthal.github.io/yr-pre-ml/cha
 
 ## pandas: reading and describing data
 
-Chapter 8, [*Reading and describing data*](https://y-rosenthal.github.io/yr-pre-ml/chapters/08-reading-and-describing-data.html).
+Chapter 9, [*Reading and describing data*](https://y-rosenthal.github.io/yr-pre-ml/chapters/08-reading-and-describing-data.html).
 
 | Form | Meaning |
 |---|---|
-| `DATA_URL = "https://raw.githubusercontent.com/y-rosenthal/yr-pre-ml/main/data/"` | The address of the book's data folder |
+| `DATA_URL = "https://raw.githubusercontent.com/y-rosenthal/yr-pre-ml/main/data/"` | The address of the book's data folder (it opens nothing by itself: add a file name) |
 | `sales = pd.read_csv(DATA_URL + "sales.csv")` | Read a CSV file into a DataFrame |
 | `df.head()`, `df.head(10)`, `df.tail()` | The first 5 rows; the first 10; the last 5 |
 | `df.info()` | Rows, columns, non-null counts and dtypes (it prints itself) |
@@ -98,7 +98,7 @@ Chapter 8, [*Reading and describing data*](https://y-rosenthal.github.io/yr-pre-
 
 ## pandas: selecting with loc and iloc
 
-Chapter 9, [*Selecting with loc and iloc*](https://y-rosenthal.github.io/yr-pre-ml/chapters/09-loc-and-iloc.html).
+Chapter 10, [*Selecting with loc and iloc*](https://y-rosenthal.github.io/yr-pre-ml/chapters/09-loc-and-iloc.html).
 
 | Form | Meaning |
 |---|---|
@@ -112,7 +112,7 @@ Chapter 9, [*Selecting with loc and iloc*](https://y-rosenthal.github.io/yr-pre-
 
 ## pandas: filtering rows
 
-Chapter 10, [*Filtering rows*](https://y-rosenthal.github.io/yr-pre-ml/chapters/10-filtering-rows.html).
+Chapter 11, [*Filtering rows*](https://y-rosenthal.github.io/yr-pre-ml/chapters/10-filtering-rows.html).
 
 | Form | Meaning |
 |---|---|
@@ -127,7 +127,7 @@ Chapter 10, [*Filtering rows*](https://y-rosenthal.github.io/yr-pre-ml/chapters/
 
 ## pandas: new columns and sorting
 
-Chapter 11, [*New columns and sorting*](https://y-rosenthal.github.io/yr-pre-ml/chapters/11-new-columns-and-sorting.html).
+Chapter 12, [*New columns and sorting*](https://y-rosenthal.github.io/yr-pre-ml/chapters/11-new-columns-and-sorting.html).
 
 | Form | Meaning |
 |---|---|
@@ -145,7 +145,7 @@ Chapter 11, [*New columns and sorting*](https://y-rosenthal.github.io/yr-pre-ml/
 
 ## pandas: grouping and charts
 
-Chapter 12, [*Grouping and summarizing*](https://y-rosenthal.github.io/yr-pre-ml/chapters/12-grouping-and-summarizing.html).
+Chapter 13, [*Grouping and summarizing*](https://y-rosenthal.github.io/yr-pre-ml/chapters/12-grouping-and-summarizing.html).
 
 | Form | Meaning |
 |---|---|
@@ -164,7 +164,7 @@ Chapter 12, [*Grouping and summarizing*](https://y-rosenthal.github.io/yr-pre-ml
 
 ## pandas: preparing data for machine learning
 
-Chapter 13, [*Preparing data for machine learning*](https://y-rosenthal.github.io/yr-pre-ml/chapters/13-preparing-data-for-ml.html).
+Chapter 14, [*Preparing data for machine learning*](https://y-rosenthal.github.io/yr-pre-ml/chapters/13-preparing-data-for-ml.html).
 
 | Form | Meaning |
 |---|---|
@@ -178,11 +178,11 @@ Chapter 13, [*Preparing data for machine learning*](https://y-rosenthal.github.i
 | `y = df["annual_spend"]` | The target: one column |
 | `X.isna().sum().sum() == 0` | `True` when `X` has no missing value |
 | `X.dtypes`, `X.shape`, `y.shape` | All number columns? The same number of rows in `X` and `y`? |
-| `X.to_numpy()` | The 2-D NumPy array inside `X` (as in chapter 6) |
+| `X.to_numpy()` | The 2-D NumPy array inside `X` (as in chapter 7) |
 
 ## The model code
 
-Chapter 1, [*A first machine-learning example*](https://y-rosenthal.github.io/yr-pre-ml/chapters/01-first-ml-example.html), and the projects of chapters 14 and 15. `X` and `y` must be ready:
+Chapter 1, [*A first machine-learning example*](https://y-rosenthal.github.io/yr-pre-ml/chapters/01-first-ml-example.html), and the projects of chapters 15 and 16. `X` and `y` must be ready:
 numbers only, no missing values.
 
 ```python
@@ -209,4 +209,7 @@ for name, model in models:
 | `model.fit(X_train, y_train)` | The model learns from the training set |
 | `model.predict(X_test)` | One prediction for each test row |
 | `mean_absolute_error(y_test, predictions)` | The MAE: the average size of the errors, in the units of the target |
+| `DecisionTreeRegressor(max_depth=5, random_state=42)` | A decision tree with at most 5 levels of questions (chapter 3, [*Inside a decision tree*](https://y-rosenthal.github.io/yr-pre-ml/chapters/02b-decision-tree.html)) |
+| `plot_tree(tree, feature_names=X.columns)`, then `plt.show()` | Draw a tree: yes goes left, and each leaf shows its prediction (`from sklearn.tree import plot_tree`) |
+| `print(export_text(tree, feature_names=X.columns))` | The same tree as text (`from sklearn.tree import export_text`) |
 | `model.intercept_`, `model.coef_` | The `a` and the `b` values that `LinearRegression` learned (chapter 2, [*What does a model learn?*](https://y-rosenthal.github.io/yr-pre-ml/chapters/02-what-a-model-learns.html)) |

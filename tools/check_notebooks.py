@@ -17,16 +17,21 @@ For each notebook (jb/chapters/*.ipynb):
     misspell a file name on purpose);
   - every <details> block is an answer: <details class="yr-answer"> with <summary>Answer</summary>, and a
     closing </details>;
-  - a cell tagged raises-exception is a code cell.
+  - a cell tagged raises-exception is a code cell;
+  - no code cell and no answer ends with a bare model.fit(...) (except a cell tagged raises-exception): a
+    notebook shows the model that fit returns as a blue box under the cell, which confuses readers. End the cell
+    with another line, for example print("fit worked").
 For every page (notebooks and .md files in jb/chapters/, and jb/intro.md): no timing in the book (the words
 "lecture" and "semester", or a season with a year); a link into the book's website (SITE + "chapters/NAME.html")
-names a page that exists; the page is in jb/_toc.yml; every dollar sign in the text is written \\$ (the website
+names a page that exists; a link to a data file on the website (SITE + "data/NAME.csv", the download links) or
+on GitHub (DATA_VIEW + "NAME.csv") names a file in data/; the page is in jb/_toc.yml; every dollar sign in the text is written \\$ (the website
 and Colab show the text between two plain $ signs as a mathematical formula, so "$5 and $7" loses its dollar
 signs and its spaces). A dollar sign inside code (`...` or a ``` block) stays plain.
 For jb/_toc.yml: every file that it names exists.
 For the scripts in tools/ and data/: each has --help (it runs them with --help), except the files that are only
 imported (NO_HELP).
 """
+import ast
 import json
 import re
 import subprocess
@@ -39,6 +44,8 @@ TOC = ROOT / "jb" / "_toc.yml"
 DATA_PREFIX = "https://raw.githubusercontent.com/y-rosenthal/yr-pre-ml/main/data/"
 SITE = "https://y-rosenthal.github.io/yr-pre-ml/"
 SITE_LINK = re.compile(re.escape(SITE) + r"chapters/([\w.-]+?)\.html")
+DATA_VIEW = "https://github.com/y-rosenthal/yr-pre-ml/blob/main/data/"
+DATA_LINK = re.compile("(?:" + re.escape(SITE + "data/") + "|" + re.escape(DATA_VIEW) + r")([\w.-]*\w)")
 COLAB = "https://colab.research.google.com/github/y-rosenthal/yr-pre-ml/blob/main/jb/chapters/"
 BADGE = "[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](" + COLAB + "{name})"
 NO_HELP = {"tools/localdata/sitecustomize.py"}
@@ -46,10 +53,23 @@ TIMING = re.compile(r"\b(lectures?|semesters?|(fall|spring|summer|winter)\s+(ter
 FENCE = re.compile(r"[ \t>]*(`{3,}|~{3,})")
 CODE_SPAN = re.compile(r"(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)", re.DOTALL)
 PLAIN_DOLLAR = re.compile(r"(?<!\\)\$")
+ANSWER = re.compile(r'<details class="yr-answer">(.*?)</details>', re.DOTALL)
+ANSWER_CODE = re.compile(r"```python\n(.*?)```", re.DOTALL)
 READ_CSV = re.compile(r"read_csv\(\s*([^,)]*)")
 DATA_FILE = re.compile(r"""DATA_URL\s*\+\s*["']([^"']+)["']""")
 NOT_PORTABLE = [(re.compile(r"google\.colab"), "google.colab"), (re.compile(r"\bdisplay\("), "display("),
                 (re.compile(r"files\.upload"), "files.upload"), (re.compile(r"\binput\("), "input(")]
+
+
+def ends_with_fit(code):
+    """True when the last statement of the code is a bare call of a method named fit."""
+    try:
+        body = ast.parse(code).body
+    except SyntaxError:
+        return False
+    last = body[-1] if body else None
+    return (isinstance(last, ast.Expr) and isinstance(last.value, ast.Call)
+            and getattr(last.value.func, "attr", "") == "fit")
 
 
 def check_notebook(path, problems):
@@ -85,6 +105,9 @@ def check_notebook(path, problems):
         if cell.get("cell_type") == "code":
             if cell.get("outputs") or cell.get("execution_count") is not None:
                 problems.append(f"{rel}: cell {i}: stored outputs or an execution count (clear them)")
+            if "raises-exception" not in tags and ends_with_fit(src):
+                problems.append(f"{rel}: cell {i}: the cell ends with a bare fit(...), which shows a blue box: "
+                                "end it with another line")
             for line in src.split("\n"):
                 if line.lstrip().startswith(("%", "!")):
                     problems.append(f"{rel}: cell {i}: a magic or shell line does not run in Thonny: {line.strip()}")
@@ -112,6 +135,10 @@ def check_notebook(path, problems):
                 problems.append(f"{rel}: cell {i}: each <details> needs one </details>")
             if len(opened) != src.count("<summary>Answer</summary>"):
                 problems.append(f"{rel}: cell {i}: each answer needs <summary>Answer</summary>")
+            for answer in ANSWER.findall(src):
+                if ends_with_fit("\n".join(ANSWER_CODE.findall(answer))):
+                    problems.append(f"{rel}: cell {i}: the code of an answer ends with a bare fit(...), which shows "
+                                    "a blue box: end it with another line")
             check_timing(rel, f"cell {i}: ", src, problems)
 
 
@@ -151,6 +178,9 @@ def check_timing(rel, where, text, problems):
     for name in SITE_LINK.findall(text):
         if not any((CHAPTERS / (name + ext)).is_file() for ext in (".ipynb", ".md")):
             problems.append(f"{rel}: {where}the link to {SITE}chapters/{name}.html names no page in jb/chapters/")
+    for name in DATA_LINK.findall(text):
+        if not (ROOT / "data" / name).is_file():
+            problems.append(f"{rel}: {where}the link to the data file {name} names no file in data/")
 
 
 def toc_files():

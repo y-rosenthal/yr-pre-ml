@@ -18,6 +18,9 @@ tools/build_book.sh            # add --clean after a change to jb/_toc.yml or jb
   `raises-exception`, stops the build; the log of the failed notebook is in `jb/_build/html/reports/`.
 - **A warning fails the build** (`-W`). Fix it. The usual causes: a page that is not in `jb/_toc.yml`, a file in
   `jb/_toc.yml` that does not exist, a broken link to a section, a markdown cell with an unclosed code block.
+- After the build, the script copies `data/*.csv` into `jb/_build/html/data/`. The website serves them at
+  `https://y-rosenthal.github.io/yr-pre-ml/data/NAME.csv`: the book's download links use that address. A plain
+  `jb build jb` does not make this copy, so build with the script.
 - The result is `jb/_build/html/index.html`; a chapter is `jb/_build/html/chapters/NN-name.html`. To check that a
   change is there: `grep -c "a phrase" jb/_build/html/chapters/NN-name.html`.
 - A full build takes about a minute. Never commit `jb/_build/` (git ignores it).

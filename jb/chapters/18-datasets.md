@@ -12,12 +12,23 @@ DATA_URL = "https://raw.githubusercontent.com/y-rosenthal/yr-pre-ml/main/data/"
 customers = pd.read_csv(DATA_URL + "customers.csv")
 ```
 
-To use a file without internet (for example in Thonny), open its link below, save it next to your script, and read
-it by its name: `pd.read_csv("customers.csv")`.
+`DATA_URL` is the address of the data folder. It opens nothing by itself: in a browser, it gives `404: Not Found`.
+The address of a file is `DATA_URL` plus the name of the file.
+
+To look at a file outside Python, each section below has two links:
+
+- **Download** saves the file on your computer. Open it in a spreadsheet program such as Excel, or in a text editor.
+- **View on GitHub** shows the file as a table in your browser. The **Raw** button there shows the plain text, with
+  the commas.
+
+To use a file without internet (for example in Thonny), download it, move it from your downloads folder into the
+folder of your script, and read it by its name: `pd.read_csv("customers.csv")`.
 
 ## customers.csv
 
-[customers.csv](https://raw.githubusercontent.com/y-rosenthal/yr-pre-ml/main/data/customers.csv): 500 members of a
+<a href="https://y-rosenthal.github.io/yr-pre-ml/data/customers.csv" download>Download customers.csv</a> · [View customers.csv on GitHub](https://github.com/y-rosenthal/yr-pre-ml/blob/main/data/customers.csv)
+
+`customers.csv`: 500 members of a
 store chain's loyalty program, one row for each member.
 
 | Column | Meaning | Values |
@@ -31,7 +42,9 @@ store chain's loyalty program, one row for each member.
 
 ## sales.csv
 
-[sales.csv](https://raw.githubusercontent.com/y-rosenthal/yr-pre-ml/main/data/sales.csv): 2,000 sales in the eight
+<a href="https://y-rosenthal.github.io/yr-pre-ml/data/sales.csv" download>Download sales.csv</a> · [View sales.csv on GitHub](https://github.com/y-rosenthal/yr-pre-ml/blob/main/data/sales.csv)
+
+`sales.csv`: 2,000 sales in the eight
 stores of a chain during one year, one row for each sale, in date order. No values are missing.
 
 | Column | Meaning | Values |
@@ -48,7 +61,9 @@ The revenue of a sale is `units * price * (1 - discount)`.
 
 ## deliveries.csv
 
-[deliveries.csv](https://raw.githubusercontent.com/y-rosenthal/yr-pre-ml/main/data/deliveries.csv): 500 deliveries
+<a href="https://y-rosenthal.github.io/yr-pre-ml/data/deliveries.csv" download>Download deliveries.csv</a> · [View deliveries.csv on GitHub](https://github.com/y-rosenthal/yr-pre-ml/blob/main/data/deliveries.csv)
+
+`deliveries.csv`: 500 deliveries
 of a food-delivery company, one row for each delivery.
 
 | Column | Meaning | Values |
@@ -62,7 +77,9 @@ of a food-delivery company, one row for each delivery.
 
 ## marketing.csv
 
-[marketing.csv](https://raw.githubusercontent.com/y-rosenthal/yr-pre-ml/main/data/marketing.csv): the weekly sales of
+<a href="https://y-rosenthal.github.io/yr-pre-ml/data/marketing.csv" download>Download marketing.csv</a> · [View marketing.csv on GitHub](https://github.com/y-rosenthal/yr-pre-ml/blob/main/data/marketing.csv)
+
+`marketing.csv`: the weekly sales of
 one product in four regions, for 130 weeks (520 rows), with the advertising of each week.
 
 | Column | Meaning | Values |

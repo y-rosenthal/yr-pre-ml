@@ -8,6 +8,8 @@
 # It uses the jb of .venv (see README.md), or of the environment in YR_PRE_ML_VENV, else the jb on PATH (as in the
 # GitHub Action). It puts tools/localdata on PYTHONPATH, so the data URLs read the CSV files in data/
 # (tools/localdata/sitecustomize.py).
+# After the build, it copies data/*.csv into jb/_build/html/data/: the website then serves each data file at
+# https://y-rosenthal.github.io/yr-pre-ml/data/NAME.csv, the address of the book's download links.
 set -euo pipefail
 case "${1:-}" in -h|--help) sed -n '2,/^[^#]/{/^#/s/^# \{0,1\}//p}' "$0"; exit 0 ;; esac
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -26,5 +28,7 @@ done
 export PYTHONPATH="$ROOT/tools/localdata${PYTHONPATH:+:$PYTHONPATH}"
 [ "$CLEAN" = 1 ] && "$JB" clean "$ROOT/jb"
 "$JB" build "$ROOT/jb" -W -n --keep-going
+mkdir -p "$ROOT/jb/_build/html/data"
+cp "$ROOT"/data/*.csv "$ROOT/jb/_build/html/data/"
 echo "The book: $ROOT/jb/_build/html/index.html"
 [ "$OPEN" = 1 ] && xdg-open "$ROOT/jb/_build/html/index.html" >/dev/null 2>&1 || true
