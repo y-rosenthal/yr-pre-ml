@@ -127,6 +127,10 @@ The book is Colab-first. The only change a Thonny user makes is "wrap the last l
 
 - A bare expression on the last line of a cell, to show its value, is fine (Colab shows it). Do not end a line
   with `;` to hide a value.
+- **Do not end a cell, or the code of an answer, with a bare `model.fit(...)`.** `fit` returns the model, and a
+  notebook shows it under the cell as a blue box with the model's name, which confuses readers (the instructor,
+  2026-12-02). End the cell with another line: `print("fit worked")`, or the line that uses the model. A cell
+  tagged `raises-exception` may end with `fit`: it shows the error. `tools/check_notebooks.py` checks this.
 - No `%` or `!` lines (no `!pip install`: Colab has numpy, pandas, scikit-learn and matplotlib), no
   `google.colab`, no `files.upload()`, no `display()`, no `input()`.
 - Data comes only from `DATA_URL + "NAME.csv"` (the files in `data/`, described in

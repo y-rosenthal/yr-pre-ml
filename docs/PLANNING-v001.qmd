@@ -142,6 +142,9 @@ Two decisions of 2026-12-02, from the review of the whole book (the skill has th
   between two plain `$` signs as a mathematical formula. The published book had 20 such places: `$5 and $7` lost
   its dollar signs and its spaces. `tools/check_notebooks.py` now reports a plain `$` in text. The book has no
   formulas.
+- **No cell ends with a bare `model.fit(...)`** (the instructor, 2026-12-02). A notebook shows the model that `fit`
+  returns as a blue box under the cell, and readers do not know what it is. The cells end with a `print()`, and
+  the chapter *A first machine-learning example* has a note about the box. `tools/check_notebooks.py` checks it.
 - **The first mention of another page's title in a markdown cell is a link** to that page on the website (the
   full address, so that the link also works in Colab).
 
