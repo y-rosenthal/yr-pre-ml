@@ -20,7 +20,9 @@ For each notebook (jb/chapters/*.ipynb):
   - a cell tagged raises-exception is a code cell.
 For every page (notebooks and .md files in jb/chapters/, and jb/intro.md): no timing in the book (the words
 "lecture" and "semester", or a season with a year); a link into the book's website (SITE + "chapters/NAME.html")
-names a page that exists; the page is in jb/_toc.yml.
+names a page that exists; the page is in jb/_toc.yml; every dollar sign in the text is written \\$ (the website
+and Colab show the text between two plain $ signs as a mathematical formula, so "$5 and $7" loses its dollar
+signs and its spaces). A dollar sign inside code (`...` or a ``` block) stays plain.
 For jb/_toc.yml: every file that it names exists.
 For the scripts in tools/ and data/: each has --help (it runs them with --help), except the files that are only
 imported (NO_HELP).
@@ -41,6 +43,9 @@ COLAB = "https://colab.research.google.com/github/y-rosenthal/yr-pre-ml/blob/mai
 BADGE = "[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](" + COLAB + "{name})"
 NO_HELP = {"tools/localdata/sitecustomize.py"}
 TIMING = re.compile(r"\b(lectures?|semesters?|(fall|spring|summer|winter)\s+(term\s+)?20\d\d)\b", re.IGNORECASE)
+FENCE = re.compile(r"[ \t>]*(`{3,}|~{3,})")
+CODE_SPAN = re.compile(r"(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)", re.DOTALL)
+PLAIN_DOLLAR = re.compile(r"(?<!\\)\$")
 READ_CSV = re.compile(r"read_csv\(\s*([^,)]*)")
 DATA_FILE = re.compile(r"""DATA_URL\s*\+\s*["']([^"']+)["']""")
 NOT_PORTABLE = [(re.compile(r"google\.colab"), "google.colab"), (re.compile(r"\bdisplay\("), "display("),
@@ -110,10 +115,39 @@ def check_notebook(path, problems):
             check_timing(rel, f"cell {i}: ", src, problems)
 
 
+def mask_code(text):
+    """The markdown text with its code (``` blocks and `...` spans) replaced by spaces, at the same positions."""
+    lines, fence = [], None
+    for line in text.split("\n"):
+        match = FENCE.match(line)
+        if fence is None and match:
+            fence = match.group(1)
+            lines.append(" " * len(line))
+        elif fence is not None:
+            if match and match.group(1).startswith(fence) and not line[match.end():].strip():
+                fence = None
+            lines.append(" " * len(line))
+        else:
+            lines.append(line)
+    masked = "\n".join(lines)
+    paragraphs = re.split(r"(\n[ \t>]*\n)", masked)
+    for i in range(0, len(paragraphs), 2):
+        paragraphs[i] = CODE_SPAN.sub(lambda m: " " * len(m.group(0)), paragraphs[i])
+    return "".join(paragraphs)
+
+
+def plain_dollars(text):
+    """The positions of the dollar signs in markdown text that are not in code and are not written \\$."""
+    return [m.start() for m in PLAIN_DOLLAR.finditer(mask_code(text))]
+
+
 def check_timing(rel, where, text, problems):
-    """No timing words (D4), and every link into the book's website names a page that exists."""
+    """No timing words (D4), every link into the book's website names a page that exists, no plain $ in text."""
     for match in TIMING.finditer(text):
         problems.append(f"{rel}: {where}no timing in the book (D4): {match.group(0)!r}")
+    for position in plain_dollars(text):
+        line = text[text.rfind("\n", 0, position) + 1:].split("\n")[0].strip()
+        problems.append(f"{rel}: {where}write \\$ for a dollar sign in text (a plain $ can show as math): {line[:70]}")
     for name in SITE_LINK.findall(text):
         if not any((CHAPTERS / (name + ext)).is_file() for ext in (".ipynb", ".md")):
             problems.append(f"{rel}: {where}the link to {SITE}chapters/{name}.html names no page in jb/chapters/")

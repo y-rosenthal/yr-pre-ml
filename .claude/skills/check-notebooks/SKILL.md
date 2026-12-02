@@ -1,6 +1,6 @@
 ---
 name: check-notebooks
-description: Check the book's chapters - the static checks (format, Colab badge, portability, answers, no timing, table of contents, scripts' --help), the Thonny and answers check with Colab's versions and with the newest versions, and the data check. Use after any change to a chapter, the data or the tools, before a commit, and when asked to test or validate the book.
+description: Check the book's chapters - the static checks (format, Colab badge, portability, answers, no timing, dollar signs written as \$, table of contents, scripts' --help), the Thonny and answers check with Colab's versions and with the newest versions, and the data check. Use after any change to a chapter, the data or the tools, before a commit, and when asked to test or validate the book.
 user-invocable: true
 argument-hint: "[jb/chapters/NN-name.ipynb ...]"
 ---
