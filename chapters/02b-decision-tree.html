@@ -1,0 +1,1251 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3. Inside a decision tree &#8212; What is Machine Learning?</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'chapters/02b-decision-tree';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script data-package="y-rosenthal/pre-ml" defer="defer" src="https://subjexts.github.io/overlay/v1/yrS4.js"></script>
+    <link rel="canonical" href="https://y-rosenthal.github.io/yr-pre-ml/chapters/02b-decision-tree.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="4. From lists to NumPy arrays" href="03-lists-and-arrays.html" />
+    <link rel="prev" title="2. What does a model learn?" href="02-what-a-model-learns.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">What is Machine Learning?</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    What is Machine Learning?
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Table of contents by label</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../subjexts-labels.html">Table of contents by label</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Using this book</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="00-colab-thonny-ides.html">Colab, Thonny and other IDEs</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Why NumPy and pandas?</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01-first-ml-example.html">1. A first machine-learning example</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-what-a-model-learns.html">2. What does a model learn?</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">3. Inside a decision tree</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">NumPy arrays</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="03-lists-and-arrays.html">4. From lists to NumPy arrays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-indexing-and-arithmetic.html">5. Indexing, slicing and arithmetic</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Working with arrays</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="05-boolean-masks.html">6. Comparisons and Boolean masks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-two-dimensional-arrays.html">7. Two-dimensional arrays</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">pandas: first steps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="07-series-and-dataframes.html">8. Series and DataFrames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-reading-and-describing-data.html">9. Reading and describing data</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">pandas: selecting and changing data</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="09-loc-and-iloc.html">10. Selecting with loc and iloc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-filtering-rows.html">11. Filtering rows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-new-columns-and-sorting.html">12. New columns and sorting</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">pandas: summarizing and preparing data</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="12-grouping-and-summarizing.html">13. Grouping and summarizing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13-preparing-data-for-ml.html">14. Preparing data for machine learning</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Putting it together</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="14-guided-project.html">15. Guided project: delivery times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="15-independent-project.html">16. Independent project: advertising and sales</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendices</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="16-common-errors.html">Common errors and how to fix them</a></li>
+<li class="toctree-l1"><a class="reference internal" href="17-cheat-sheet.html">Cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18-datasets.html">The datasets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="19-further-reading.html">Further reading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20-glossary.html">Glossary</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/y-rosenthal/yr-pre-ml/blob/main/jb/chapters/02b-decision-tree.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+<a href="https://github.com/y-rosenthal/yr-pre-ml" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/chapters/02b-decision-tree.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Inside a decision tree</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-question">3.1. One question</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-good-is-a-question">3.2. How good is a question?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-fit-does-for-a-tree">3.3. What <code class="docutils literal notranslate"><span class="pre">fit</span></code> does for a tree</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-questions-a-deeper-tree">3.4. More questions: a deeper tree</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-picture-of-the-rule">3.5. A picture of the rule</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#questions-about-several-predictors">3.6. Questions about several predictors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-deep-should-a-tree-be">3.7. How deep should a tree be?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">3.8. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#further-reading">3.9. Further reading</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#practice-questions">3.10. Practice questions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-1-easy">3.10.1. Question 1 (Easy)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-2-easy">3.10.2. Question 2 (Easy)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-3-medium">3.10.3. Question 3 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-4-medium">3.10.4. Question 4 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-5-medium">3.10.5. Question 5 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-6-hard">3.10.6. Question 6 (Hard)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-7-hard">3.10.7. Question 7 (Hard)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-8-challenge">3.10.8. Question 8 (Challenge)</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="inside-a-decision-tree">
+<h1><span class="section-number">3. </span>Inside a decision tree<a class="headerlink" href="#inside-a-decision-tree" title="Link to this heading">#</a></h1>
+<p><a class="reference external" href="https://colab.research.google.com/github/y-rosenthal/yr-pre-ml/blob/main/jb/chapters/02b-decision-tree.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></p>
+<p>In the previous chapter, we looked inside the simplest model, a straight line: <code class="docutils literal notranslate"><span class="pre">fit</span></code> chooses two numbers. A
+<strong>decision tree</strong> is a different kind of rule. It asks yes/no questions, as a flowchart does, and every answer
+leads to the next question or to a prediction. In this chapter, we build a small tree, draw it, and see what <code class="docutils literal notranslate"><span class="pre">fit</span></code>
+chooses for this kind of model.</p>
+<p><strong>In this chapter, you will learn to:</strong></p>
+<ul class="simple">
+<li><p>read the picture of a decision tree: its questions, its branches and its leaves;</p></li>
+<li><p>explain how a tree predicts, and why each leaf predicts an average;</p></li>
+<li><p>explain what <code class="docutils literal notranslate"><span class="pre">fit</span></code> chooses for a tree: the questions that make the average squared error small;</p></li>
+<li><p>say what <code class="docutils literal notranslate"><span class="pre">max_depth</span></code> does, and why a very deep tree is not a better model.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">DecisionTreeRegressor</span><span class="p">,</span> <span class="n">plot_tree</span><span class="p">,</span> <span class="n">export_text</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">mean_absolute_error</span>
+
+<span class="n">DATA_URL</span> <span class="o">=</span> <span class="s2">"https://raw.githubusercontent.com/y-rosenthal/yr-pre-ml/main/data/"</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">customers</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">DATA_URL</span> <span class="o">+</span> <span class="s2">"customers.csv"</span><span class="p">)</span>
+<span class="n">visits</span> <span class="o">=</span> <span class="n">customers</span><span class="p">[</span><span class="s2">"visits_per_month"</span><span class="p">]</span>
+<span class="n">spend</span> <span class="o">=</span> <span class="n">customers</span><span class="p">[</span><span class="s2">"annual_spend"</span><span class="p">]</span>
+<span class="n">spend</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(2794.5065)
+</pre></div>
+</div>
+</div>
+</div>
+<blockquote>
+<div><p><strong>In Thonny:</strong> wrap the last line of a cell in <code class="docutils literal notranslate"><span class="pre">print()</span></code> to see its value, for example <code class="docutils literal notranslate"><span class="pre">print(spend.mean())</span></code>.</p>
+</div></blockquote>
+<p>We use the same customers and the same question as in the previous chapter: can we predict a customer’s yearly
+spending from their visits per month? We keep the two columns in the variables <code class="docutils literal notranslate"><span class="pre">visits</span></code> and <code class="docutils literal notranslate"><span class="pre">spend</span></code>, so that the
+code below is shorter.</p>
+<p>The cell shows the average spending of all 500 customers: about $2,795 (Colab shows it as
+<code class="docutils literal notranslate"><span class="pre">np.float64(2794.5065)</span></code>). If we knew nothing about a customer, this average would be our best guess.</p>
+<section id="one-question">
+<h2><span class="section-number">3.1. </span>One question<a class="headerlink" href="#one-question" title="Link to this heading">#</a></h2>
+<p>A decision tree starts with one yes/no question about a predictor. Let’s try this one: <strong>does the customer visit
+at most 4 times a month?</strong> The question splits the customers into two groups:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">yes</span> <span class="o">=</span> <span class="n">visits</span> <span class="o">&lt;=</span> <span class="mi">4</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"yes:"</span><span class="p">,</span> <span class="n">yes</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s2">"customers, average spending"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">spend</span><span class="p">[</span><span class="n">yes</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"no: "</span><span class="p">,</span> <span class="p">(</span><span class="o">~</span><span class="n">yes</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s2">"customers, average spending"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">spend</span><span class="p">[</span><span class="o">~</span><span class="n">yes</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>yes: 330 customers, average spending 1831.13
+no:  170 customers, average spending 4664.59
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">visits</span> <span class="pre">&lt;=</span> <span class="pre">4</span></code> compares the visits of every customer with 4, and gives <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code> for each customer.
+<code class="docutils literal notranslate"><span class="pre">spend[yes]</span></code> keeps the spending of the customers whose answer is yes, and <code class="docutils literal notranslate"><span class="pre">spend[~yes]</span></code> the spending of the others
+(<code class="docutils literal notranslate"><span class="pre">~</span></code> means “not”). The chapters <a class="reference external" href="https://y-rosenthal.github.io/yr-pre-ml/chapters/05-boolean-masks.html"><em>Comparisons and Boolean masks</em></a> and <a class="reference external" href="https://y-rosenthal.github.io/yr-pre-ml/chapters/10-filtering-rows.html"><em>Filtering rows</em></a> teach these forms. For now,
+read them as “the customers with at most 4 visits” and “the other customers”.</p>
+<p>330 customers visit at most 4 times a month, and they spent $1,831 on average. The other 170 spent $4,665 on
+average. That gives a rule with one question:</p>
+<ul class="simple">
+<li><p>at most 4 visits a month: predict $1,831;</p></li>
+<li><p>more than 4 visits a month: predict $4,665.</p></li>
+</ul>
+<p>Why the average of each group? For one group of customers, no single prediction has a smaller average squared
+error than their average. (A practice question checks this.)</p>
+</section>
+<section id="how-good-is-a-question">
+<h2><span class="section-number">3.2. </span>How good is a question?<a class="headerlink" href="#how-good-is-a-question" title="Link to this heading">#</a></h2>
+<p>As in the previous chapter, we measure a rule with the <strong>average squared error</strong>. The error of each customer is
+their spending minus the average of their group:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">error_of_question</span><span class="p">(</span><span class="n">cut</span><span class="p">):</span>
+    <span class="n">yes</span> <span class="o">=</span> <span class="n">visits</span> <span class="o">&lt;=</span> <span class="n">cut</span>
+    <span class="n">errors_yes</span> <span class="o">=</span> <span class="n">spend</span><span class="p">[</span><span class="n">yes</span><span class="p">]</span> <span class="o">-</span> <span class="n">spend</span><span class="p">[</span><span class="n">yes</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="n">errors_no</span> <span class="o">=</span> <span class="n">spend</span><span class="p">[</span><span class="o">~</span><span class="n">yes</span><span class="p">]</span> <span class="o">-</span> <span class="n">spend</span><span class="p">[</span><span class="o">~</span><span class="n">yes</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="k">return</span> <span class="p">((</span><span class="n">errors_yes</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">+</span> <span class="p">(</span><span class="n">errors_no</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">spend</span><span class="p">)</span>
+
+
+<span class="n">error_of_question</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(1762451.717908514)
+</pre></div>
+</div>
+</div>
+</div>
+<p>The function splits the customers at the number <code class="docutils literal notranslate"><span class="pre">cut</span></code>. It computes the errors in each group, squares them, adds
+them all up, and divides by the number of customers. For the question “at most 4 visits?”, the average squared
+error is about 1,762,000. With no question at all (the same prediction, $2,795, for everyone), it is about
+3,564,000. One question cut the error in half.</p>
+<p>Is 4 the best place to cut? Let’s try other numbers:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">cut</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">cut</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">error_of_question</span><span class="p">(</span><span class="n">cut</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 2627752
+3 2080730
+4 1762452
+5 1828841
+6 2069129
+</pre></div>
+</div>
+</div>
+</div>
+<p>The error goes down, then up again, as it did when we tried values of <code class="docutils literal notranslate"><span class="pre">b</span></code> for the straight line. Among these
+numbers, 4 is the best cut. But the best cut may lie between them.</p>
+<blockquote>
+<div><p><strong>Try it:</strong> run <code class="docutils literal notranslate"><span class="pre">error_of_question(4.5)</span></code> and <code class="docutils literal notranslate"><span class="pre">error_of_question(4.3)</span></code>. Is one of them better than the cut at 4?</p>
+</div></blockquote>
+</section>
+<section id="what-fit-does-for-a-tree">
+<h2><span class="section-number">3.3. </span>What <code class="docutils literal notranslate"><span class="pre">fit</span></code> does for a tree<a class="headerlink" href="#what-fit-does-for-a-tree" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">DecisionTreeRegressor</span></code> does this search for us. <strong>For a tree, <code class="docutils literal notranslate"><span class="pre">fit</span></code> chooses the questions.</strong> It tries every
+predictor and every possible cut, and keeps the question with the smallest average squared error. <code class="docutils literal notranslate"><span class="pre">max_depth=1</span></code>
+asks for a tree with one level of questions:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">X</span> <span class="o">=</span> <span class="n">customers</span><span class="p">[[</span><span class="s2">"visits_per_month"</span><span class="p">]]</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">customers</span><span class="p">[</span><span class="s2">"annual_spend"</span><span class="p">]</span>
+
+<span class="n">small_tree</span> <span class="o">=</span> <span class="n">DecisionTreeRegressor</span><span class="p">(</span><span class="n">max_depth</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">small_tree</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">))</span>
+<span class="n">plot_tree</span><span class="p">(</span><span class="n">small_tree</span><span class="p">,</span> <span class="n">feature_names</span><span class="o">=</span><span class="n">X</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span> <span class="n">impurity</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">precision</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">filled</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/7797e66603cd8362685b944e055e4c06cea9db4f57a0c4fc718dd3ee35d3e640.png" src="../_images/7797e66603cd8362685b944e055e4c06cea9db4f57a0c4fc718dd3ee35d3e640.png" />
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">plot_tree</span></code> draws the tree. <code class="docutils literal notranslate"><span class="pre">plt.figure(figsize=...)</span></code> sets the size of the picture, and <code class="docutils literal notranslate"><span class="pre">plt.show()</span></code> shows it. In
+the call of <code class="docutils literal notranslate"><span class="pre">plot_tree</span></code>, <code class="docutils literal notranslate"><span class="pre">feature_names</span></code> gives the names of the predictors, <code class="docutils literal notranslate"><span class="pre">impurity=False</span></code> leaves out a line
+that we do not need, <code class="docutils literal notranslate"><span class="pre">precision=2</span></code> shows two decimals, and <code class="docutils literal notranslate"><span class="pre">filled=True</span></code> colors the boxes: the darker a box, the
+higher its value.</p>
+<p>Read the picture from the top:</p>
+<ul class="simple">
+<li><p>The top box holds the <strong>question</strong>: <code class="docutils literal notranslate"><span class="pre">visits_per_month</span> <span class="pre">&lt;=</span> <span class="pre">4.35</span></code>. <code class="docutils literal notranslate"><span class="pre">samples</span> <span class="pre">=</span> <span class="pre">500</span></code> says that 500 customers arrive at
+this box, and <code class="docutils literal notranslate"><span class="pre">value</span> <span class="pre">=</span> <span class="pre">2794.51</span></code> is their average spending.</p></li>
+<li><p>Two arrows leave the box: the <strong>branches</strong>. The left one (<code class="docutils literal notranslate"><span class="pre">True</span></code>) is for the customers whose answer is yes, and
+the right one (<code class="docutils literal notranslate"><span class="pre">False</span></code>) for the others. In the tree pictures of scikit-learn, <strong>yes always goes left</strong>.</p></li>
+<li><p>The two boxes at the bottom have no question. They are the <strong>leaves</strong>, where the tree gives its prediction: the
+<code class="docutils literal notranslate"><span class="pre">value</span></code>. 346 customers visit at most 4.35 times a month, and the tree predicts $1,894.34 for each of them. For
+the other 154, it predicts $4,816.96.</p></li>
+</ul>
+<p>The tree found the cut 4.35. Is it better than our cut at 4?</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">error_of_question</span><span class="p">(</span><span class="mf">4.35</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(1743503.3638633084)
+</pre></div>
+</div>
+</div>
+</div>
+<p>Yes: about 1,743,500, against 1,762,500 for the cut at 4. No other single question about the visits has a smaller
+error for these customers. (Why 4.35? Some customers visit 4.3 times a month and some 4.4 times, but nobody in
+between. So every cut between 4.3 and 4.4 makes the same two groups, and the tree takes the middle.)</p>
+<p>In the previous chapter, learning meant choosing the two numbers <code class="docutils literal notranslate"><span class="pre">a</span></code> and <code class="docutils literal notranslate"><span class="pre">b</span></code>. For a tree, learning means choosing
+the questions (which predictor, and which cut) and the value of each leaf.</p>
+</section>
+<section id="more-questions-a-deeper-tree">
+<h2><span class="section-number">3.4. </span>More questions: a deeper tree<a class="headerlink" href="#more-questions-a-deeper-tree" title="Link to this heading">#</a></h2>
+<p>One question gives only two different predictions. With <code class="docutils literal notranslate"><span class="pre">max_depth=2</span></code>, each of the two groups gets a question of
+its own:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tree</span> <span class="o">=</span> <span class="n">DecisionTreeRegressor</span><span class="p">(</span><span class="n">max_depth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">))</span>
+<span class="n">plot_tree</span><span class="p">(</span><span class="n">tree</span><span class="p">,</span> <span class="n">feature_names</span><span class="o">=</span><span class="n">X</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span> <span class="n">impurity</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">precision</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">filled</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/9bc549a62c527f03dc26a47ca719ffabe6d5648db6deb156228638d5276a14b3.png" src="../_images/9bc549a62c527f03dc26a47ca719ffabe6d5648db6deb156228638d5276a14b3.png" />
+</div>
+</div>
+<p>The first question is the same as before. Then the tree splits each group again, with another cut on each side:
+3.15 for the customers on the left, and 6.35 for the customers on the right. The tree now has four leaves, so it
+can give four different predictions, from $1,473.26 (at most 3.15 visits) to $6,241.35 (more than 6.35 visits).
+The four leaves hold 235 + 111 + 98 + 56 = 500 customers: every customer ends in exactly one leaf.</p>
+<p><strong>To predict, follow the questions from the top to a leaf.</strong> Take a customer who visits 6 times a month:</p>
+<ol class="arabic simple">
+<li><p>Is 6 at most 4.35? No: go right.</p></li>
+<li><p>Is 6 at most 6.35? Yes: go left.</p></li>
+<li><p>We are at a leaf. The prediction is $4,003.02, the average spending of the 98 customers in this leaf.</p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">predict</span></code> walks through the tree in the same way:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">new_customers</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"visits_per_month"</span><span class="p">:</span> <span class="p">[</span><span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">9</span><span class="p">]})</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">new_customers</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([4003.02357143, 1473.25714894, 6241.3525    ])
+</pre></div>
+</div>
+</div>
+</div>
+<p>The first prediction is the $4,003.02 that we found by hand. The table <code class="docutils literal notranslate"><span class="pre">new_customers</span></code> has one row for each new
+customer, and the same column name as <code class="docutils literal notranslate"><span class="pre">X</span></code>.</p>
+<blockquote>
+<div><p><strong>Try it:</strong> follow the customers with 2 visits and with 9 visits through the picture by hand. Do you arrive at
+the second and the third prediction?</p>
+</div></blockquote>
+</section>
+<section id="a-picture-of-the-rule">
+<h2><span class="section-number">3.5. </span>A picture of the rule<a class="headerlink" href="#a-picture-of-the-rule" title="Link to this heading">#</a></h2>
+<p>In the previous chapter, the rule was a straight line through the dots. Here is the rule of our tree, drawn in the
+same way. We ask the tree for its prediction at many numbers of visits, from 0.5 to 12, and join the predictions
+with a red line:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">grid</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"visits_per_month"</span><span class="p">:</span> <span class="p">[</span><span class="n">i</span> <span class="o">/</span> <span class="mi">10</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">121</span><span class="p">)]})</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">visits</span><span class="p">,</span> <span class="n">spend</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">grid</span><span class="p">[</span><span class="s2">"visits_per_month"</span><span class="p">],</span> <span class="n">tree</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">grid</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"red"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"visits per month"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"annual spend ($)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"A decision tree predicts in steps"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/5acd4d4125ae40f92a01691475515f073f89db3e1546fc2c487b3c92d3d0052d.png" src="../_images/5acd4d4125ae40f92a01691475515f073f89db3e1546fc2c487b3c92d3d0052d.png" />
+</div>
+</div>
+<p>The rule of a tree is a <strong>staircase</strong>. Each flat step is one leaf: all the customers on a step get the same
+prediction. The jumps are at the cuts of the three questions: 3.15, 4.35 and 6.35. A straight line says “a little
+more for every extra visit”. A tree cannot say that. It can only make more steps, with more questions.</p>
+<p>(The list <code class="docutils literal notranslate"><span class="pre">[i</span> <span class="pre">/</span> <span class="pre">10</span> <span class="pre">for</span> <span class="pre">i</span> <span class="pre">in</span> <span class="pre">range(5,</span> <span class="pre">121)]</span></code> holds the numbers 0.5, 0.6, 0.7, and so on, up to 12.0.)</p>
+</section>
+<section id="questions-about-several-predictors">
+<h2><span class="section-number">3.6. </span>Questions about several predictors<a class="headerlink" href="#questions-about-several-predictors" title="Link to this heading">#</a></h2>
+<p>So far, the tree had only one predictor to ask about. With several predictors, <code class="docutils literal notranslate"><span class="pre">fit</span></code> tries the possible cuts of
+<strong>each</strong> of them, and takes the best question at every step. Let’s give the tree a second predictor, the average
+basket, and allow three levels of questions. Some basket amounts are missing, so we first drop those customers, as
+in the chapter <a class="reference external" href="https://y-rosenthal.github.io/yr-pre-ml/chapters/01-first-ml-example.html"><em>A first machine-learning example</em></a>.</p>
+<p>A picture of this tree would be wide, so we print the tree as text, with <code class="docutils literal notranslate"><span class="pre">export_text</span></code>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">complete</span> <span class="o">=</span> <span class="n">customers</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<span class="n">X2</span> <span class="o">=</span> <span class="n">complete</span><span class="p">[[</span><span class="s2">"visits_per_month"</span><span class="p">,</span> <span class="s2">"avg_basket"</span><span class="p">]]</span>
+<span class="n">y2</span> <span class="o">=</span> <span class="n">complete</span><span class="p">[</span><span class="s2">"annual_spend"</span><span class="p">]</span>
+
+<span class="n">tree2</span> <span class="o">=</span> <span class="n">DecisionTreeRegressor</span><span class="p">(</span><span class="n">max_depth</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">tree2</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X2</span><span class="p">,</span> <span class="n">y2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">export_text</span><span class="p">(</span><span class="n">tree2</span><span class="p">,</span> <span class="n">feature_names</span><span class="o">=</span><span class="n">X2</span><span class="o">.</span><span class="n">columns</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>|--- visits_per_month &lt;= 4.35
+|   |--- visits_per_month &lt;= 3.15
+|   |   |--- visits_per_month &lt;= 1.85
+|   |   |   |--- value: [1007.88]
+|   |   |--- visits_per_month &gt;  1.85
+|   |   |   |--- value: [1822.01]
+|   |--- visits_per_month &gt;  3.15
+|   |   |--- avg_basket &lt;= 45.83
+|   |   |   |--- value: [1930.76]
+|   |   |--- avg_basket &gt;  45.83
+|   |   |   |--- value: [3318.54]
+|--- visits_per_month &gt;  4.35
+|   |--- visits_per_month &lt;= 6.65
+|   |   |--- avg_basket &lt;= 48.55
+|   |   |   |--- value: [3002.88]
+|   |   |--- avg_basket &gt;  48.55
+|   |   |   |--- value: [4622.84]
+|   |--- visits_per_month &gt;  6.65
+|   |   |--- avg_basket &lt;= 53.15
+|   |   |   |--- value: [4771.65]
+|   |   |--- avg_basket &gt;  53.15
+|   |   |   |--- value: [7675.92]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Each line with <code class="docutils literal notranslate"><span class="pre">|---</span></code> is a question or a leaf, and a line that starts further to the right is one level deeper.
+The first question is still <code class="docutils literal notranslate"><span class="pre">visits_per_month</span> <span class="pre">&lt;=</span> <span class="pre">4.35</span></code>. The lines under it are its “yes” side. Its “no” side
+starts further down, at the line <code class="docutils literal notranslate"><span class="pre">visits_per_month</span> <span class="pre">&gt;</span>&#160; <span class="pre">4.35</span></code>. A line with <code class="docutils literal notranslate"><span class="pre">value</span></code> is a leaf.</p>
+<p>At the third level, most questions are about the <strong>basket</strong>. For example, among the customers with more than 6.65
+visits a month, those with a basket above $53.15 get the highest prediction of all: $7,675.92.</p>
+<p>Nobody told the tree which predictor to use where. It asks about the visits first, because those questions reduce
+the error most, and about the basket where the basket helps most. A tree with three levels has up to 2 × 2 × 2 = 8
+leaves.</p>
+<p>Two customers with the same visits can now get different predictions:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">two_customers</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"visits_per_month"</span><span class="p">:</span> <span class="p">[</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span> <span class="s2">"avg_basket"</span><span class="p">:</span> <span class="p">[</span><span class="mi">30</span><span class="p">,</span> <span class="mi">70</span><span class="p">]})</span>
+<span class="n">tree2</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">two_customers</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([3002.87555556, 4622.83892308])
+</pre></div>
+</div>
+</div>
+</div>
+<p>Both customers visit 6 times a month. The tree predicts about $3,003 a year for the one with a $30 basket, and
+about $4,623 for the one with a $70 basket.</p>
+</section>
+<section id="how-deep-should-a-tree-be">
+<h2><span class="section-number">3.7. </span>How deep should a tree be?<a class="headerlink" href="#how-deep-should-a-tree-be" title="Link to this heading">#</a></h2>
+<p>More levels mean more leaves, smaller groups, and a smaller error on the customers that the tree learned from. So
+why not ask for a very deep tree? Let’s test it with the tools of the chapter <a class="reference external" href="https://y-rosenthal.github.io/yr-pre-ml/chapters/01-first-ml-example.html"><em>A first machine-learning example</em></a>:
+we split the customers into a training set and a test set, fit trees of several depths on the training set, and
+compute the mean absolute error (MAE) of each tree on both sets.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X2</span><span class="p">,</span> <span class="n">y2</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">depth</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">20</span><span class="p">]:</span>
+    <span class="n">deep_tree</span> <span class="o">=</span> <span class="n">DecisionTreeRegressor</span><span class="p">(</span><span class="n">max_depth</span><span class="o">=</span><span class="n">depth</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+    <span class="n">deep_tree</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+    <span class="n">leaves</span> <span class="o">=</span> <span class="n">deep_tree</span><span class="o">.</span><span class="n">get_n_leaves</span><span class="p">()</span>
+    <span class="n">train_error</span> <span class="o">=</span> <span class="n">mean_absolute_error</span><span class="p">(</span><span class="n">y_train</span><span class="p">,</span> <span class="n">deep_tree</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_train</span><span class="p">))</span>
+    <span class="n">test_error</span> <span class="o">=</span> <span class="n">mean_absolute_error</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">deep_tree</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"depth </span><span class="si">{</span><span class="n">depth</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2">  leaves </span><span class="si">{</span><span class="n">leaves</span><span class="si">:</span><span class="s2">3</span><span class="si">}</span><span class="s2">  training $</span><span class="si">{</span><span class="n">train_error</span><span class="si">:</span><span class="s2">3.0f</span><span class="si">}</span><span class="s2">  test $</span><span class="si">{</span><span class="n">test_error</span><span class="si">:</span><span class="s2">3.0f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>depth  1  leaves   2  training $988  test $955
+depth  2  leaves   4  training $780  test $816
+depth  3  leaves   8  training $571  test $629
+depth  5  leaves  32  training $307  test $459
+depth  8  leaves 163  training $107  test $447
+depth 12  leaves 336  training $  7  test $449
+depth 20  leaves 356  training $  0  test $440
+</pre></div>
+</div>
+</div>
+</div>
+<p>Each line is one tree: its depth, its number of leaves, and its MAE on the training customers and on the test
+customers, in dollars. Compare the two error columns:</p>
+<ul class="simple">
+<li><p><strong>On the training customers</strong>, the error falls all the way to $0. The deepest tree has 356 leaves for its 356
+training customers: one leaf for each customer. It has not learned a rule. It remembers every customer that it
+saw.</p></li>
+<li><p><strong>On the test customers</strong>, whom the tree never saw, the error falls until about depth 5. After that, it stays
+near $450. All the extra questions do not help with new customers.</p></li>
+</ul>
+<p>A model that is much better on its training data than on new data is said to <strong>overfit</strong>: it has learned the
+accidents of its training data, and not only the pattern in it. <code class="docutils literal notranslate"><span class="pre">max_depth</span></code> limits this. That is why the first
+example used <code class="docutils literal notranslate"><span class="pre">max_depth=5</span></code>, and why we always judge a model on a test set.</p>
+<blockquote>
+<div><p><strong>Note:</strong> a <strong>random forest</strong> is many deep trees, each one built from a different random part of the data. It
+averages their predictions. The average of many staircases is much smoother than one staircase, and the accidents
+of the single trees mostly cancel out. That is why the forest predicted better than the single tree in the first
+example.</p>
+</div></blockquote>
+</section>
+<section id="summary">
+<h2><span class="section-number">3.8. </span>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>A <strong>decision tree</strong> predicts with yes/no questions about the predictors. Each question has the form “is this
+predictor at most this number?”, for example <code class="docutils literal notranslate"><span class="pre">visits_per_month</span> <span class="pre">&lt;=</span> <span class="pre">4.35</span></code>.</p></li>
+<li><p>To predict, follow the questions from the top to a <strong>leaf</strong>. A leaf predicts the <strong>average target</strong> of the
+training examples that end in it.</p></li>
+<li><p>For a tree, <code class="docutils literal notranslate"><span class="pre">fit</span></code> chooses the questions: at each step, the predictor and the cut that make the average squared
+error smallest.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">plot_tree(tree,</span> <span class="pre">feature_names=X.columns)</span></code> draws a tree (yes goes left), and
+<code class="docutils literal notranslate"><span class="pre">print(export_text(tree,</span> <span class="pre">feature_names=X.columns))</span></code> prints it as text.</p></li>
+<li><p>A tree predicts in <strong>steps</strong>: every example in a leaf gets the same prediction.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_depth</span></code> limits the levels of questions. A very deep tree remembers its training data (<strong>overfitting</strong>), and
+it does not predict new data better.</p></li>
+</ul>
+</section>
+<section id="further-reading">
+<h2><span class="section-number">3.9. </span>Further reading<a class="headerlink" href="#further-reading" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>The scikit-learn user guide, “Decision Trees”: <a class="reference external" href="https://scikit-learn.org/stable/modules/tree.html">https://scikit-learn.org/stable/modules/tree.html</a>. Its first
+sections show more pictures of trees. The rest goes beyond this book.</p></li>
+</ul>
+</section>
+<section id="practice-questions">
+<h2><span class="section-number">3.10. </span>Practice questions<a class="headerlink" href="#practice-questions" title="Link to this heading">#</a></h2>
+<section id="question-1-easy">
+<h3><span class="section-number">3.10.1. </span>Question 1 (Easy)<a class="headerlink" href="#question-1-easy" title="Link to this heading">#</a></h3>
+<p>Look at the picture of the tree with two levels of questions. Without code, what does the tree predict for a
+customer who visits 3 times a month? And for a customer who visits 5 times a month? Then check with <code class="docutils literal notranslate"><span class="pre">predict</span></code>.</p>
+<details class="yr-answer">
+<summary>Answer</summary>
+<p>3 visits: 3 is at most 4.35, so go left; 3 is at most 3.15, so go left again, to the leaf with the value 1473.26.
+5 visits: 5 is not at most 4.35, so go right; 5 is at most 6.35, so go left, to the leaf with the value 4003.02.
+The tree predicts $1,473.26 and $4,003.02.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tree</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"visits_per_month"</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">]}))</span>
+</pre></div>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your answer here</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="question-2-easy">
+<h3><span class="section-number">3.10.2. </span>Question 2 (Easy)<a class="headerlink" href="#question-2-easy" title="Link to this heading">#</a></h3>
+<p>The leaf at the bottom right of that picture says <code class="docutils literal notranslate"><span class="pre">samples</span> <span class="pre">=</span> <span class="pre">56</span></code> and <code class="docutils literal notranslate"><span class="pre">value</span> <span class="pre">=</span> <span class="pre">6241.35</span></code>. Explain both numbers in
+words. Then compute them from <code class="docutils literal notranslate"><span class="pre">visits</span></code> and <code class="docutils literal notranslate"><span class="pre">spend</span></code>.</p>
+<details class="yr-answer">
+<summary>Answer</summary>
+<p>56 customers end in this leaf: the customers who visit more than 6.35 times a month (the answer to both questions
+on their way is “no”). 6241.35 is the average spending of these 56 customers, and the tree predicts it for every
+customer who ends in this leaf.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frequent</span> <span class="o">=</span> <span class="n">visits</span> <span class="o">&gt;</span> <span class="mf">6.35</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">frequent</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">spend</span><span class="p">[</span><span class="n">frequent</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+</pre></div>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your answer here</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="question-3-medium">
+<h3><span class="section-number">3.10.3. </span>Question 3 (Medium)<a class="headerlink" href="#question-3-medium" title="Link to this heading">#</a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">error_of_question</span></code> to compare the cuts 3.5 and 5.5. Which question is better? Is one of them better than the
+question of the tree, with the cut 4.35?</p>
+<details class="yr-answer">
+<summary>Answer</summary>
+<p>The cut 3.5 has an average squared error of about 1,863,000, and the cut 5.5 of about 1,964,000: 3.5 is the better
+of the two. Both are worse than the tree’s cut, 4.35, with about 1,743,500. <code class="docutils literal notranslate"><span class="pre">fit</span></code> found the best cut.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">error_of_question</span><span class="p">(</span><span class="mf">3.5</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">error_of_question</span><span class="p">(</span><span class="mf">5.5</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">error_of_question</span><span class="p">(</span><span class="mf">4.35</span><span class="p">)))</span>
+</pre></div>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your answer here</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="question-4-medium">
+<h3><span class="section-number">3.10.4. </span>Question 4 (Medium)<a class="headerlink" href="#question-4-medium" title="Link to this heading">#</a></h3>
+<p>The chapter said that the average is the best single prediction for a group. Check it for the customers who visit
+at most 4 times a month. Compute their average squared error three times: when we predict their average for all
+of them, when we predict their median, and when we predict 2000.</p>
+<details class="yr-answer">
+<summary>Answer</summary>
+<p>The average (1831.13) gives the smallest average squared error, about 881,000. The median (1690.28) gives about
+901,000, and the guess 2000 about 910,000. That is why each leaf of a tree predicts the average of its group.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">group</span> <span class="o">=</span> <span class="n">spend</span><span class="p">[</span><span class="n">visits</span> <span class="o">&lt;=</span> <span class="mi">4</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">guess</span> <span class="ow">in</span> <span class="p">[</span><span class="n">group</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">group</span><span class="o">.</span><span class="n">median</span><span class="p">(),</span> <span class="mi">2000</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">guess</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(((</span><span class="n">group</span> <span class="o">-</span> <span class="n">guess</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span>
+</pre></div>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your answer here</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="question-5-medium">
+<h3><span class="section-number">3.10.5. </span>Question 5 (Medium)<a class="headerlink" href="#question-5-medium" title="Link to this heading">#</a></h3>
+<p>Fit a tree with one question that predicts <code class="docutils literal notranslate"><span class="pre">annual_spend</span></code> from <code class="docutils literal notranslate"><span class="pre">avg_basket</span></code> only. Use the table <code class="docutils literal notranslate"><span class="pre">complete</span></code>, which
+has no missing values. Print the tree as text. What is its question, and what are its two predictions?</p>
+<details class="yr-answer">
+<summary>Answer</summary>
+<p>The question is <code class="docutils literal notranslate"><span class="pre">avg_basket</span> <span class="pre">&lt;=</span> <span class="pre">49.34</span></code>: is the average basket at most $49.34? The tree predicts $1,905.53 for the
+customers with the smaller baskets, and $3,497.25 for the others.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">basket_tree</span> <span class="o">=</span> <span class="n">DecisionTreeRegressor</span><span class="p">(</span><span class="n">max_depth</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">basket_tree</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">complete</span><span class="p">[[</span><span class="s2">"avg_basket"</span><span class="p">]],</span> <span class="n">complete</span><span class="p">[</span><span class="s2">"annual_spend"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">export_text</span><span class="p">(</span><span class="n">basket_tree</span><span class="p">,</span> <span class="n">feature_names</span><span class="o">=</span><span class="p">[</span><span class="s2">"avg_basket"</span><span class="p">]))</span>
+</pre></div>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your answer here</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="question-6-hard">
+<h3><span class="section-number">3.10.6. </span>Question 6 (Hard)<a class="headerlink" href="#question-6-hard" title="Link to this heading">#</a></h3>
+<p>Fit a tree with <code class="docutils literal notranslate"><span class="pre">max_depth=3</span></code> on <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> (the visits only). How many leaves does it have? Compute its average
+squared error on the 500 customers, and that of the tree with two levels, <code class="docutils literal notranslate"><span class="pre">tree</span></code>. Compare them with the straight
+line of the previous chapter, which had an average squared error of about 933,707.</p>
+<details class="yr-answer">
+<summary>Answer</summary>
+<p>The tree with three levels has 8 leaves and an average squared error of about 905,671: a little better than the
+straight line. The tree with two levels (4 leaves) has about 1,126,652: worse than the line. With only four steps,
+the staircase follows the dots less well than the line; with eight steps, a little better. (All three errors are
+measured on the customers that the models learned from.)</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tree3</span> <span class="o">=</span> <span class="n">DecisionTreeRegressor</span><span class="p">(</span><span class="n">max_depth</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">tree3</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tree3</span><span class="o">.</span><span class="n">get_n_leaves</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(((</span><span class="n">y</span> <span class="o">-</span> <span class="n">tree3</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(((</span><span class="n">y</span> <span class="o">-</span> <span class="n">tree</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span>
+</pre></div>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your answer here</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="question-7-hard">
+<h3><span class="section-number">3.10.7. </span>Question 7 (Hard)<a class="headerlink" href="#question-7-hard" title="Link to this heading">#</a></h3>
+<p>The last section says that a random forest predicts better than one tree. Check it: fit a
+<code class="docutils literal notranslate"><span class="pre">DecisionTreeRegressor(max_depth=5,</span> <span class="pre">random_state=42)</span></code> and a
+<code class="docutils literal notranslate"><span class="pre">RandomForestRegressor(n_estimators=200,</span> <span class="pre">random_state=42)</span></code> on <code class="docutils literal notranslate"><span class="pre">X_train</span></code> and <code class="docutils literal notranslate"><span class="pre">y_train</span></code>, and compute the MAE of each
+on the test set. The forest needs this import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">sklearn.ensemble</span> <span class="pre">import</span> <span class="pre">RandomForestRegressor</span></code>.</p>
+<details class="yr-answer">
+<summary>Answer</summary>
+<p>The single tree has an MAE of about $459 on the test customers, and the forest of about $324: the average of 200
+trees predicts clearly better than one tree.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomForestRegressor</span>
+
+<span class="n">one_tree</span> <span class="o">=</span> <span class="n">DecisionTreeRegressor</span><span class="p">(</span><span class="n">max_depth</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">one_tree</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+<span class="n">forest</span> <span class="o">=</span> <span class="n">RandomForestRegressor</span><span class="p">(</span><span class="n">n_estimators</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">forest</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">mean_absolute_error</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">one_tree</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">))))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">mean_absolute_error</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">forest</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">))))</span>
+</pre></div>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your answer here</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="question-8-challenge">
+<h3><span class="section-number">3.10.8. </span>Question 8 (Challenge)<a class="headerlink" href="#question-8-challenge" title="Link to this heading">#</a></h3>
+<p>Without <code class="docutils literal notranslate"><span class="pre">DecisionTreeRegressor</span></code>, search for the best cut yourself: try every cut from 1.0 to 10.0 in steps of 0.1
+with <code class="docutils literal notranslate"><span class="pre">error_of_question</span></code>, and print the cut with the smallest error. Is it the question of the tree?</p>
+<details class="yr-answer">
+<summary>Answer</summary>
+<p>The best cut is 4.3, with an average squared error of about 1,743,503: the same error as the tree’s cut, 4.35.
+The two cuts make the same two groups, because no customer has between 4.3 and 4.4 visits. So our search found
+the question of the tree. Keep the best cut so far while you loop.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">best_cut</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">best_error</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">101</span><span class="p">):</span>
+    <span class="n">cut</span> <span class="o">=</span> <span class="n">i</span> <span class="o">/</span> <span class="mi">10</span>
+    <span class="n">error</span> <span class="o">=</span> <span class="n">error_of_question</span><span class="p">(</span><span class="n">cut</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">best_error</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">error</span> <span class="o">&lt;</span> <span class="n">best_error</span><span class="p">:</span>
+        <span class="n">best_cut</span> <span class="o">=</span> <span class="n">cut</span>
+        <span class="n">best_error</span> <span class="o">=</span> <span class="n">error</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">best_cut</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">best_error</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">error_of_question</span><span class="p">(</span><span class="mf">4.35</span><span class="p">)))</span>
+</pre></div>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your answer here</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./chapters"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="02-what-a-model-learns.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">2. </span>What does a model learn?</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="03-lists-and-arrays.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">4. </span>From lists to NumPy arrays</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-question">3.1. One question</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-good-is-a-question">3.2. How good is a question?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-fit-does-for-a-tree">3.3. What <code class="docutils literal notranslate"><span class="pre">fit</span></code> does for a tree</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-questions-a-deeper-tree">3.4. More questions: a deeper tree</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-picture-of-the-rule">3.5. A picture of the rule</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#questions-about-several-predictors">3.6. Questions about several predictors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-deep-should-a-tree-be">3.7. How deep should a tree be?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">3.8. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#further-reading">3.9. Further reading</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#practice-questions">3.10. Practice questions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-1-easy">3.10.1. Question 1 (Easy)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-2-easy">3.10.2. Question 2 (Easy)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-3-medium">3.10.3. Question 3 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-4-medium">3.10.4. Question 4 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-5-medium">3.10.5. Question 5 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-6-hard">3.10.6. Question 6 (Hard)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-7-hard">3.10.7. Question 7 (Hard)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-8-challenge">3.10.8. Question 8 (Challenge)</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Y. Rosenthal
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <div style="text-align: left;">
+  <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+    <img alt="Creative Commons License" style="border-width:0"
+         src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png" />
+  </a>
+  <br />
+  This work is licensed under a
+  <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+    Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License
+  </a>.
+</div>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
