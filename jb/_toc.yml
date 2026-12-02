@@ -54,3 +54,4 @@ parts:
   - file: chapters/17-cheat-sheet
   - file: chapters/18-datasets
   - file: chapters/19-further-reading
+  - file: chapters/20-glossary

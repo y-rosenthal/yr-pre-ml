@@ -67,7 +67,7 @@ file is now in `oldfiles/`, which git does not track. This document replaces it:
 | D4 | **No timing in the book:** no dates, semesters, course sections or lecture numbers. Parts have topic names, such as "NumPy arrays". The mapping from lectures to parts is only in this document (@sec-content). The repository is public, so this document has no semesters or section numbers either. Which yrS4 course sections list the package is decided at Step 4, in yrS4 | Decided 2026-11-23 |
 | D5 | **Public repository.** Students' Colab links open notebooks from GitHub, and the raw data URLs work only for a public repository. Nothing secret goes into this repository: exam questions go to `yrQuestionBank` | Decided 2026-11-23 |
 | D6 | **Publishing:** a push to `main` runs the GitHub Action `.github/workflows/deploy-book.yml`. It builds the book (the build runs the notebooks) and pushes it to the `gh-pages` branch, which GitHub Pages serves. Push to `main` only when the instructor asks; work on topic branches | Decided |
-| D7 | **Python and package versions: Colab's.** `requirements.txt` pins Colab's versions, from Google's published list (<https://github.com/googlecolab/backend-info>, `pip-freeze.txt` and `os-info.txt`, 2026-11-20): Python 3.13, numpy 2.4.6, pandas 2.2.3, scikit-learn 1.6.1, matplotlib 3.10.0. Colab does not have pandas 3 yet. **Thonny:** the students' Thonny version is not known. The "Colab, Thonny and other IDEs" chapter shows students how to see their installed versions (Tools > Manage packages, or a short check in the Shell) and how to install or upgrade a package. The checks run every chapter with Colab's versions and with the newest releases (pandas 3), so the code works with what a student installs | Decided 2026-11-23 |
+| D7 | **Python and package versions: Colab's.** `requirements.txt` pins Colab's versions, from Google's published list (<https://github.com/googlecolab/backend-info>, `pip-freeze.txt` and `os-info.txt`, 2026-11-20): Python 3.13, numpy 2.4.6, pandas 2.2.3, scikit-learn 1.6.1, matplotlib 3.10.0. Colab does not have pandas 3 yet (checked again on 2026-12-02: the same versions). **Thonny:** the students' Thonny version is not known. The "Colab, Thonny and other IDEs" chapter shows students how to see their installed versions (Tools > Manage packages, or a short check in the Shell) and how to install or upgrade a package. The checks run every chapter with Colab's versions and with the newest releases (pandas 3), so the code works with what a student installs | Decided 2026-11-23 |
 | D8 | **Data:** synthetic business datasets made by a script with a fixed random seed (no license questions; missing values and text columns placed on purpose). Notebooks read them from the repository's raw URL (`https://raw.githubusercontent.com/y-rosenthal/yr-pre-ml/main/data/NAME.csv`), which works in Colab and in Thonny without downloads | Decided |
 | D9 | **License:** CC BY-NC-SA 4.0, like yrThinkPython. Do **not** adapt text from books under a NoDerivatives license (McKinney's and VanderPlas's online books are probably CC BY-NC-ND: verify). Downey's *Elements of Data Science* (probably CC BY-NC-SA) and the NumPy and pandas docs (BSD) may be adapted with attribution | Decided |
 | D10 | **Notebook names:** `jb/chapters/NN-short-name.ipynb` (for example `02-numpy-arrays.ipynb`). **Never rename a notebook after it is published:** the Colab links and the subjexts marks use the page address. No `-v001` suffix, because a new suffix is a new address | Decided |
@@ -83,8 +83,8 @@ does a model learn?; 03 From lists to NumPy arrays; 04 Indexing, slicing and ari
 masks; 06 Two-dimensional arrays; 07 Series and DataFrames; 08 Reading and describing data; 09 Selecting with loc
 and iloc; 10 Filtering rows; 11 New columns and sorting; 12 Grouping and summarizing; 13 Preparing data for machine
 learning; 14 Guided project: delivery times; 15 Independent project: advertising and sales; 16 Common errors and how
-to fix them; 17 Cheat sheet; 18 The datasets; 19 Further reading. The two projects share the part "Putting it
-together".
+to fix them; 17 Cheat sheet; 18 The datasets; 19 Further reading; 20 Glossary. The two projects share the part
+"Putting it together".
 
 | Part | Lecture | Pages | What students can do after it |
 |---|---|---|---|
@@ -97,7 +97,7 @@ together".
 | pandas: summarizing and preparing data | 6 | **`value_counts()`, `groupby()` with `mean`/`sum`/`count`, `agg()`**; one simple chart (`df.plot(...)`). **Preparing data for ML**: `isna().sum()`, `dropna()`, `fillna()`, `pd.get_dummies()`, choosing `X` and `y` | Summarize by group; make a dataset ready for scikit-learn |
 | Putting it together I | 7 | **A guided project** on a new business dataset: read, inspect, clean, choose `X` and `y`, run the prepared model code, compare the models, say what the result means for the business | Do the full workflow with guidance |
 | Putting it together II | 8 | **An independent project** on another dataset, with a checklist and a short written interpretation | Do the full workflow alone |
-| Appendices | — | **Common errors** (`FileNotFoundError`, `KeyError`, `ModuleNotFoundError`, shape mismatch, `NaN` in `fit`, a chained-assignment warning) with the fix for each; **a one-page cheat sheet**; **the datasets** (a data dictionary for each CSV); **further reading** | — |
+| Appendices | — | **Common errors** (`NameError`, `ModuleNotFoundError`, `SyntaxError`, `TypeError`, `HTTPError`, `FileNotFoundError`, `KeyError`, `AttributeError`, shape mismatch, `IndexError`, `and` for `&`, a chained-assignment warning, and from scikit-learn: text or `NaN` in `fit`, one column instead of a table, other columns in `predict` than in `fit`) with the fix for each; **a one-page cheat sheet**; **the datasets** (a data dictionary for each CSV); **further reading**; **a glossary** (each word that the book defines, with the chapter that explains it) | — |
 
 **Further reading** (links per chapter, never the main text): "NumPy: the absolute basics for beginners"
 (numpy.org) for the NumPy parts; the pandas "Getting started" tutorials (pandas.pydata.org) for the pandas parts;
@@ -136,6 +136,15 @@ Two decisions of 2026-11-23, tested in a build (the skill has the formats):
 - **Boxes ("Try it", "Common mistake", "In Thonny", "Note") are markdown block quotes.** MyST admonitions show as raw
   text in Colab, and HTML admonitions do not format markdown in Colab.
 
+Two decisions of 2026-12-02, from the review of the whole book (the skill has the formats):
+
+- **A dollar sign in text is written `\$`.** The website (the `dollarmath` extension) and Colab show the text
+  between two plain `$` signs as a mathematical formula. The published book had 20 such places: `$5 and $7` lost
+  its dollar signs and its spaces. `tools/check_notebooks.py` now reports a plain `$` in text. The book has no
+  formulas.
+- **The first mention of another page's title in a markdown cell is a link** to that page on the website (the
+  full address, so that the link also works in Colab).
+
 ## Step 0: the shared book tools (yrProject) {#sec-step0}
 
 Done 2026-11-23: the tools are not ready (D11). When yrProject releases them:
@@ -165,8 +174,8 @@ Done 2026-11-23:
 
 ## Step 3: the book's infrastructure {#sec-step3}
 
-Done 2026-11-23. The checkers are `tools/check_notebooks.py` (lint, portability, answers format, no timing, table
-of contents, `--help`), `tools/run_as_script.py` (the Thonny check and the answers check; run with `.venv` and
+Done 2026-11-23. The checkers are `tools/check_notebooks.py` (lint, portability, answers format, no timing, dollar
+signs written `\$`, table of contents, `--help`), `tools/run_as_script.py` (the Thonny check and the answers check; run with `.venv` and
 with `.venv-newest`), `data/make_data.py --check` (data) and the build itself (execution, `-W`). The workflow runs
 them all before it publishes, and runs the Thonny check with the newest versions in a separate job. Two more
 tools: `tools/localdata/sitecustomize.py` makes the data URLs read `data/` during checks and builds, and
@@ -244,7 +253,12 @@ files in the yrS4 repository: **do them only with the instructor's OK**, or let 
 Done 2026-11-23 for all the pages (the instructor asked to finish and publish the whole book). Chapters 00 to 02
 were written first, as models; helper agents wrote the others from one brief (the outline above and the
 `notebook-conventions` skill), and two independent reviews of the executed pages led to fixes (wrong claims, for
-example that every scikit-learn model refuses missing values; references; Colab's exact messages). Items 3 and 4 below,
+example that every scikit-learn model refuses missing values; references; Colab's exact messages). On 2026-12-02,
+a review of the whole book (the instructor asked for it) ran every answer and every statement about pandas 3 with
+Colab's versions and with the newest versions: the numbers and the messages in the text were right. It found and
+fixed the dollar signs that showed as formulas (@sec-writing), added four errors to *Common errors* and the
+*Glossary* page, linked the chapters to each other, and added the tip "File > Download > Download .py" to the
+chapter *Colab, Thonny and other IDEs*. Items 3 and 4 below,
 the instructor's review in the local build or on the website and the test in Colab and in Thonny on Windows and
 Mac, are still to do; the instructor's changes can come as subjexts note packets.
 
@@ -290,13 +304,14 @@ A later `yrProject.sh update` with yrProject's book tools can replace these copi
 
 ## Facts to verify {#sec-verify}
 
-- Colab's versions: verified from Google's published list on 2026-11-23 (D7). Check them again before the book is
-  used in a new course, and change `requirements.txt` when Colab changes.
+- Colab's versions: verified from Google's published list on 2026-11-23 and again on 2026-12-02 (D7). Check them
+  again before the book is used in a new course, and change `requirements.txt` when Colab changes.
 - Verified on the published site, 2026-11-23: Jupyter Book v1's `launch_buttons: colab_url` works with
   `path_to_book: jb`, and the rocket button gives the same Colab link as the badge.
 - Still open, in GitHub issue #2 (the instructor's review): that `pd.read_csv("https://raw.githubusercontent.com/…")`
   works in students' Thonny on Mac (SSL certificates), and how Thonny's package manager and its Python behave
-  (the chapter *Colab, Thonny and other IDEs*).
+  (the chapter *Colab, Thonny and other IDEs*). Also Colab's menu item **File > Download > Download .py**, which
+  that chapter names since 2026-12-02.
 - The licenses of McKinney's and VanderPlas's online books (probably CC BY-NC-ND) and of Downey's *Elements of Data
   Science* (probably CC BY-NC-SA 4.0). The book only links to them (D9).
 

@@ -36,10 +36,18 @@ checks the rules that a script can check (its `--help` lists them).
 - **No timing:** no dates, semesters, course sections or lecture numbers. Not "in Lecture 3", not "this week".
 - Write new text. **Never copy text** from McKinney's or VanderPlas's books (NoDerivatives licenses). The NumPy and
   pandas documentation (BSD) and Downey's *Elements of Data Science* (CC BY-NC-SA) may be adapted, with a link.
-- Name another chapter by its title in italics: "the chapter *Filtering rows*". A link is welcome; give the full
-  website address, so that it also works in Colab:
-  `[Filtering rows](https://y-rosenthal.github.io/yr-pre-ml/chapters/10-filtering-rows.html)`
+- Name another chapter by its title in italics: "the chapter *Filtering rows*". Link the first mention of a
+  title in each markdown cell (in each section of a `.md` page). Give the full website address, so that the link
+  also works in Colab:
+  `[*Filtering rows*](https://y-rosenthal.github.io/yr-pre-ml/chapters/10-filtering-rows.html)`
   (`tools/check_notebooks.py` checks that the page exists).
+- **Write a dollar sign in text as `\$`**: the source of "the price is $19.99" is `the price is \$19.99`. The
+  website and Colab show the text between two plain `$` signs as a mathematical formula: "$5 and $7" loses its
+  dollar signs and its spaces. A dollar sign inside code (`` `...` `` or a ```` ``` ```` block, for example an
+  f-string) stays plain. The book has no formulas: write a formula in words, such as *spending = a + b × visits*.
+  `tools/check_notebooks.py` reports a plain `$` in text.
+- A word that the book defines also goes into the glossary (`jb/chapters/20-glossary.md`), in alphabetical order,
+  with the chapter that explains it.
 
 ## The structure of a chapter
 

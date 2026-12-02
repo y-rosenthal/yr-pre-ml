@@ -19,5 +19,7 @@ argument-hint: "[NN-short-name] [title]"
    date). A data file that it needs goes into `data/make_data.py` (then `python data/make_data.py`), and its
    columns into `jb/chapters/18-datasets.md`.
 4. **Check it** (`check-notebooks` skill), and **build** the book (`build-book` skill). Look at the page.
-5. If the page changes the outline of the book, update "The book's content" in `docs/PLANNING-v001.qmd`, and the
-   cheat sheet (`jb/chapters/17-cheat-sheet.md`) if it teaches new forms.
+5. If the page changes the outline of the book, update "The book's content" in `docs/PLANNING-v001.qmd`, the
+   cheat sheet (`jb/chapters/17-cheat-sheet.md`) if it teaches new forms, the glossary
+   (`jb/chapters/20-glossary.md`) if it defines new words, and the list of the parts on the home page
+   (`jb/intro.md`).

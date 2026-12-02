@@ -20,13 +20,14 @@ statements, functions and dictionaries. You need no statistics beyond an average
 - The three **pandas** parts teach tables of data: reading a file, describing it, selecting and filtering rows,
   making new columns, sorting, grouping, charts, and preparing data for a model.
 - **Putting it together** has two projects with new data: one guided, one on your own.
-- The **appendices** have the common errors and their fixes, a cheat sheet, the datasets, and further reading.
+- The **appendices** have the common errors and their fixes, a cheat sheet, the datasets, further reading, and a
+  glossary of the words that the book uses.
 
 ## How to use a chapter
 
 Each chapter is a notebook. Click **Open in Colab** at the top of a chapter (or the rocket button at the top of the
-page) to run its code in your browser, change it, and try your own ideas. Read the chapter *Colab, Thonny and other
-IDEs* first: it shows how to run the same code in Thonny.
+page) to run its code in your browser, change it, and try your own ideas. Read the chapter [*Colab, Thonny and other
+IDEs*](https://y-rosenthal.github.io/yr-pre-ml/chapters/00-colab-thonny-ides.html) first: it shows how to run the same code in Thonny.
 
 Each chapter ends with **practice questions**, from easy to hard. Try each one before you click **Answer**.
 
