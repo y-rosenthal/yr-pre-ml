@@ -20,7 +20,8 @@ For each notebook (jb/chapters/*.ipynb):
   - a cell tagged raises-exception is a code cell.
 For every page (notebooks and .md files in jb/chapters/, and jb/intro.md): no timing in the book (the words
 "lecture" and "semester", or a season with a year); a link into the book's website (SITE + "chapters/NAME.html")
-names a page that exists; the page is in jb/_toc.yml; every dollar sign in the text is written \\$ (the website
+names a page that exists; a link to a data file on the website (SITE + "data/NAME.csv", the download links) or
+on GitHub (DATA_VIEW + "NAME.csv") names a file in data/; the page is in jb/_toc.yml; every dollar sign in the text is written \\$ (the website
 and Colab show the text between two plain $ signs as a mathematical formula, so "$5 and $7" loses its dollar
 signs and its spaces). A dollar sign inside code (`...` or a ``` block) stays plain.
 For jb/_toc.yml: every file that it names exists.
@@ -39,6 +40,8 @@ TOC = ROOT / "jb" / "_toc.yml"
 DATA_PREFIX = "https://raw.githubusercontent.com/y-rosenthal/yr-pre-ml/main/data/"
 SITE = "https://y-rosenthal.github.io/yr-pre-ml/"
 SITE_LINK = re.compile(re.escape(SITE) + r"chapters/([\w.-]+?)\.html")
+DATA_VIEW = "https://github.com/y-rosenthal/yr-pre-ml/blob/main/data/"
+DATA_LINK = re.compile("(?:" + re.escape(SITE + "data/") + "|" + re.escape(DATA_VIEW) + r")([\w.-]*\w)")
 COLAB = "https://colab.research.google.com/github/y-rosenthal/yr-pre-ml/blob/main/jb/chapters/"
 BADGE = "[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](" + COLAB + "{name})"
 NO_HELP = {"tools/localdata/sitecustomize.py"}
@@ -151,6 +154,9 @@ def check_timing(rel, where, text, problems):
     for name in SITE_LINK.findall(text):
         if not any((CHAPTERS / (name + ext)).is_file() for ext in (".ipynb", ".md")):
             problems.append(f"{rel}: {where}the link to {SITE}chapters/{name}.html names no page in jb/chapters/")
+    for name in DATA_LINK.findall(text):
+        if not (ROOT / "data" / name).is_file():
+            problems.append(f"{rel}: {where}the link to the data file {name} names no file in data/")
 
 
 def toc_files():

@@ -89,7 +89,7 @@ Chapter 8, [*Reading and describing data*](https://y-rosenthal.github.io/yr-pre-
 
 | Form | Meaning |
 |---|---|
-| `DATA_URL = "https://raw.githubusercontent.com/y-rosenthal/yr-pre-ml/main/data/"` | The address of the book's data folder |
+| `DATA_URL = "https://raw.githubusercontent.com/y-rosenthal/yr-pre-ml/main/data/"` | The address of the book's data folder (it opens nothing by itself: add a file name) |
 | `sales = pd.read_csv(DATA_URL + "sales.csv")` | Read a CSV file into a DataFrame |
 | `df.head()`, `df.head(10)`, `df.tail()` | The first 5 rows; the first 10; the last 5 |
 | `df.info()` | Rows, columns, non-null counts and dtypes (it prints itself) |

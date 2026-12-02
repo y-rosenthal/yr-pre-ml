@@ -15,7 +15,7 @@ the same code in Thonny and in other Python editors.
 |---|---|
 | `jb/_config.yml`, `jb/_toc.yml`, `jb/intro.md` | The Jupyter Book (v1) |
 | `jb/chapters/NN-short-name.ipynb` | The chapters, one notebook each, with no stored outputs; `.md` pages for the appendices without code |
-| `data/` | The datasets (CSV files) and `make_data.py`, which makes them |
+| `data/` | The datasets (CSV files) and `make_data.py`, which makes them. The build copies the CSV files into the website (`data/NAME.csv`), for the book's download links |
 | `tools/` | The checks (`check_notebooks.py`, `run_as_script.py`), the build (`build_book.sh`), and `nbtext.py` for drafting a chapter |
 | `.claude/skills/` | The procedures, for people and AI agents: `notebook-conventions` (the rules of the chapters), `check-notebooks`, `build-book`, `add-page`, `deploy-book`, and the yrProject skills |
 | `requirements.txt` | The Python packages: Colab's versions of the packages that the chapters use, and the tools that build the book |

@@ -17,7 +17,7 @@ argument-hint: "[NN-short-name] [title]"
    structure of a chapter in the same part.
 3. **List it in `jb/_toc.yml`**, in the part of its topic (a part's caption names a topic, never a lecture or a
    date). A data file that it needs goes into `data/make_data.py` (then `python data/make_data.py`), and its
-   columns into `jb/chapters/18-datasets.md`.
+   columns, its download link and its view link into `jb/chapters/18-datasets.md`.
 4. **Check it** (`check-notebooks` skill), and **build** the book (`build-book` skill). Look at the page.
 5. If the page changes the outline of the book, update "The book's content" in `docs/PLANNING-v001.qmd`, the
    cheat sheet (`jb/chapters/17-cheat-sheet.md`) if it teaches new forms, the glossary
