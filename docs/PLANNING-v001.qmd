@@ -219,7 +219,8 @@ The original list:
 6. **Skills:** build, check, notebook conventions, add a page, deploy, practice questions. Adapt yrThinkPython's
    (`build-book`, `check-notebooks`, `notebook-conventions`, `add-page`, `deploy-book`, `yr-review-questions`)
    where they fit, without its Think Python parts (Allen Downey, upstream syncing, `%%expect`, solution overlays,
-   `yr/` pages, the Colab-like kernel). List each copy in @sec-copies. Add a fill-in-the-blank skill only if the
+   `yr/` pages, the Colab-like kernel). (2026-12-07: the book now has its own `%%expect_error` line; see
+   @sec-copies.) List each copy in @sec-copies. Add a fill-in-the-blank skill only if the
    instructor wants such notebooks.
 7. **`AGENTS.md` project rules** (outside the yrProject blocks): the writing rules (@sec-writing); the checkers to
    run before a commit; topic branches, and push to `main` only when the instructor asks; never rename a published
@@ -295,6 +296,7 @@ A later `yrProject.sh update` with yrProject's book tools can replace these copi
 |---|---|---|
 | `jb/_config.yml` | yrThinkPython `jb/_config.yml` | The license footer and the MyST extensions |
 | `.github/workflows/deploy-book.yml` | yrThinkPython `.github/workflows/deploy-book.yml` | Without its Think Python steps; installs `requirements.txt` |
+| The setup cell that defines `%%expect_error` (the first code cell of each chapter that shows an error on purpose) | The cell magic `expect_error` in yrThinkPython `thinkpython.py` | Colab does not obey the tag `raises-exception`: its "Run all" stopped at the error. A cell that starts with `%%expect_error` shows its error, and "Run all" goes on. The code is in the notebook: nothing is downloaded (rules: `notebook-conventions` skill) |
 
 ## Later (not now) {#sec-later}
 

@@ -15,7 +15,7 @@ tools/build_book.sh            # add --clean after a change to jb/_toc.yml or jb
   with `tools/localdata` on `PYTHONPATH`, so the data URLs read the files in `data/`: a new or changed CSV file
   works before it is pushed.
 - The build runs every notebook (`execute_notebooks: force`). A cell that raises an error, without the tag
-  `raises-exception`, stops the build; the log of the failed notebook is in `jb/_build/html/reports/`.
+  `raises-exception` and the first line `%%expect_error` (`notebook-conventions` skill), stops the build; the log of the failed notebook is in `jb/_build/html/reports/`.
 - **A warning fails the build** (`-W`). Fix it. The usual causes: a page that is not in `jb/_toc.yml`, a file in
   `jb/_toc.yml` that does not exist, a broken link to a section, a markdown cell with an unclosed code block.
 - After the build, the script copies `data/*.csv` into `jb/_build/html/data/`. The website serves them at
