@@ -7,6 +7,7 @@ only_build_toc_files: true   # a notebook that is not in _toc.yml is not built
 execute:
   # The build runs every notebook from the top: the committed notebooks have no outputs.
   # A cell that raises an error stops the build, unless the cell has the tag raises-exception.
+  # Such a cell also starts with the line %%expect_error, so that Colab's "Run all" goes on after it.
   execute_notebooks: force
   timeout: 300
 

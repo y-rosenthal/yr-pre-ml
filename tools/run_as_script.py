@@ -15,8 +15,9 @@ Usage: python tools/run_as_script.py [NOTEBOOK ...] [--python PYTHON] [--no-answ
 The Thonny check: the book is Colab-first, and the only change for Thonny is "wrap the last line of a cell in
 print()". To prove it, the script of a notebook is its code cells, in order, with one change in each cell: when
 the last statement is an expression, its value is printed (if it is not None), as Colab shows it. A cell tagged
-raises-exception shows an error on purpose: the script catches that error and goes on. No IPython runs: a magic,
-display() or any other Jupyter-only code fails here.
+raises-exception shows an error on purpose: the script leaves out its first line %%expect_error (as a Thonny user
+does), catches that error and goes on. No IPython runs: any other magic, display() or any other Jupyter-only
+code fails here.
 
 The answers check: after the chapter's code, the script runs the Python code blocks (```python) of each answer
 (<details class="yr-answer">) in a copy of the chapter's variables, one answer after the other.
@@ -71,7 +72,10 @@ for __label, __code in __ANSWERS:
 
 
 def as_script_code(code, tags, where):
-    """CODE with the value of its last expression printed; a cell tagged raises-exception catches its error."""
+    """CODE with the value of its last expression printed; a cell tagged raises-exception loses its first
+    line %%expect_error and catches its error."""
+    if "raises-exception" in tags and code.split("\n")[0].strip() == "%%expect_error":
+        code = code.split("\n", 1)[1] if "\n" in code else ""    # a Thonny user leaves this line out
     try:
         tree = ast.parse(code)
     except SyntaxError as err:

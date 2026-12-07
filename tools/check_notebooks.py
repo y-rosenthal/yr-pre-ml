@@ -11,13 +11,15 @@ For each notebook (jb/chapters/*.ipynb):
   - no stored outputs: every code cell has "outputs": [] and "execution_count": null;
   - the first cell is markdown; its first line is "# TITLE"; it has the "Open in Colab" badge with the link to
     this notebook on main (BADGE below);
-  - portability (Colab-first, but the code also runs in Thonny): no line that starts with % or !, no
+  - portability (Colab-first, but the code also runs in Thonny): no line that starts with % or ! (except the
+    first line %%expect_error of a cell tagged raises-exception), no
     google.colab, no display(, no files.upload, no input(); read_csv reads only DATA_URL + "NAME.csv" or the
     full data URL; DATA_URL is DATA_PREFIX; each data file that a notebook reads exists in data/ (except in a cell tagged raises-exception, which may
     misspell a file name on purpose);
   - every <details> block is an answer: <details class="yr-answer"> with <summary>Answer</summary>, and a
     closing </details>;
-  - a cell tagged raises-exception is a code cell;
+  - a cell tagged raises-exception is a code cell; its first line is %%expect_error, and a code cell before it
+    defines that cell magic (def expect_error): without the line, Colab's "Run all" stops at the error;
   - no code cell and no answer ends with a bare model.fit(...) (except a cell tagged raises-exception): a
     notebook shows the model that fit returns as a blue box under the cell, which confuses readers. End the cell
     with another line, for example print("fit worked").
@@ -108,7 +110,17 @@ def check_notebook(path, problems):
             if "raises-exception" not in tags and ends_with_fit(src):
                 problems.append(f"{rel}: cell {i}: the cell ends with a bare fit(...), which shows a blue box: "
                                 "end it with another line")
-            for line in src.split("\n"):
+            body = src
+            if "raises-exception" in tags:
+                if src.split("\n")[0].strip() != "%%expect_error":
+                    problems.append(f"{rel}: cell {i}: a cell tagged raises-exception starts with the line "
+                                    "%%expect_error (without it, Colab's \"Run all\" stops at the error)")
+                else:
+                    body = src.split("\n", 1)[1] if "\n" in src else ""
+                    if not any(c.get("cell_type") == "code" and "def expect_error(" in "".join(c.get("source", []))
+                               for c in cells[:i]):
+                        problems.append(f"{rel}: cell {i}: no setup cell before it defines %%expect_error")
+            for line in body.split("\n"):
                 if line.lstrip().startswith(("%", "!")):
                     problems.append(f"{rel}: cell {i}: a magic or shell line does not run in Thonny: {line.strip()}")
             for pattern, what in NOT_PORTABLE:

@@ -123,7 +123,8 @@ checks the rules that a script can check (its `--help` lists them).
 
 ## Code that runs in Colab and in Thonny
 
-The book is Colab-first. The only change a Thonny user makes is "wrap the last line in `print()`". So:
+The book is Colab-first. The only changes a Thonny user makes are "wrap the last line in `print()`" and "leave
+out the line `%%expect_error`". So:
 
 - A bare expression on the last line of a cell, to show its value, is fine (Colab shows it). Do not end a line
   with `;` to hide a value.
@@ -131,7 +132,7 @@ The book is Colab-first. The only change a Thonny user makes is "wrap the last l
   notebook shows it under the cell as a blue box with the model's name, which confuses readers (the instructor,
   2026-12-02). End the cell with another line: `print("fit worked")`, or the line that uses the model. A cell
   tagged `raises-exception` may end with `fit`: it shows the error. `tools/check_notebooks.py` checks this.
-- No `%` or `!` lines (no `!pip install`: Colab has numpy, pandas, scikit-learn and matplotlib), no
+- No `%` or `!` lines, except `%%expect_error` (below) (no `!pip install`: Colab has numpy, pandas, scikit-learn and matplotlib), no
   `google.colab`, no `files.upload()`, no `display()`, no `input()`.
 - Data comes only from `DATA_URL + "NAME.csv"` (the files in `data/`, described in
   `jb/chapters/18-datasets.md`), never from a local or Google Drive path. A local path may appear in a markdown
@@ -146,8 +147,14 @@ The book is Colab-first. The only change a Thonny user makes is "wrap the last l
 - **Charts:** end every chart cell with `plt.show()`. In Thonny, the chart opens in a window, and the program
   waits until the window is closed.
 - **An error on purpose:** give the code cell the tag `raises-exception` (in a draft: `%% code
-  tags=raises-exception`). Without it, the build stops. Then explain the last line of the error message. Keep such
-  cells few.
+  tags=raises-exception`), and make `%%expect_error` its first line. Jupyter and the build obey the tag, but Colab
+  does not: without the line, Colab's "Run all" stops at the error and does not run the cells after it (the
+  instructor, 2026-12-07). The line is a cell magic, as in yrThinkPython: it runs the cell's code, the error
+  message shows, and the cell itself ends without an error. A chapter with such a cell has a setup cell as its
+  first code cell, which defines the magic, and a markdown cell before it, which explains it (copy both from
+  `jb/chapters/03-lists-and-arrays.ipynb`). A Thonny user leaves the line `%%expect_error` out. Then explain the
+  last line of the error message. Keep such cells few. `tools/check_notebooks.py` checks the line and the setup
+  cell; `tools/run_as_script.py` leaves the line out.
 - **Randomness:** give every random step a seed (`random_state=42`, `np.random.default_rng(42)`), so the output on
   the website is the output students get.
 - **What the reader sees** is the notebook form of a value, not its `print()` form: an array shows as
