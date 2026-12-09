@@ -52,12 +52,15 @@ checks the rules that a script can check (its `--help` lists them).
 ## The structure of a chapter
 
 1. **The first cell** (markdown): the title line `# Title` (no number), a blank line, the Colab badge for this
-   notebook, a blank line, one or two sentences that say what the chapter is about, and the learning goals:
+   notebook, a blank line, the download link to the chapter's code for Thonny, a blank line, one or two sentences
+   that say what the chapter is about, and the learning goals:
 
    ```markdown
    # Filtering rows
 
    [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/y-rosenthal/yr-pre-ml/blob/main/jb/chapters/10-filtering-rows.ipynb)
+
+   <a href="https://y-rosenthal.github.io/yr-pre-ml/scripts/10-filtering-rows.py" download>Download the code of this chapter for Thonny</a> (a `.py` file)
 
    A manager rarely wants every row. ...
 
@@ -66,6 +69,10 @@ checks the rules that a script can check (its `--help` lists them).
    - ...
    ```
 
+   The file behind the download link is not in the repository. `tools/make_scripts.py` writes it from the
+   notebook, and the build puts it into the website (`build-book` skill). It holds the code cells in order, ready
+   for Thonny: the last expression of a cell is inside `print()`, the statement that raises an error on purpose
+   is commented out, and the headings are comments. `tools/check_notebooks.py` checks the link.
 2. **The first code cell:** every import of the chapter (`import numpy as np`, `import pandas as pd`,
    `import matplotlib.pyplot as plt`, the scikit-learn imports), and `DATA_URL` if the chapter reads data:
 
@@ -137,13 +144,17 @@ out the line `%%expect_error`". So:
 - Data comes only from `DATA_URL + "NAME.csv"` (the files in `data/`, described in
   `jb/chapters/18-datasets.md`), never from a local or Google Drive path. A local path may appear in a markdown
   code block (not run), for example in the chapter about Thonny.
-- **Links to a data file** (not for code: the code reads `DATA_URL + "NAME.csv"`). Where a chapter introduces a
-  data file, and in `jb/chapters/18-datasets.md`, give two links, so that students can look at the file:
+- **Links to a data file** (not for code: the code reads `DATA_URL + "NAME.csv"`). Near **every** code cell that
+  reads a data file (in the text right before or right after the cell), and in `jb/chapters/18-datasets.md`, give
+  two links, so that students can look at the file and keep a copy. Where the chapter does not introduce the
+  file, one line is enough:
+  `> **Note:** the data file: [download sales.csv](...), or [view sales.csv on GitHub](...) as a table.`
+  The two links are
   the download link `https://y-rosenthal.github.io/yr-pre-ml/data/NAME.csv` (the build copies `data/*.csv` into
   the website) and the view link `https://github.com/y-rosenthal/yr-pre-ml/blob/main/data/NAME.csv` (GitHub shows
   the file as a table). Do not give `DATA_URL` or a `raw.githubusercontent.com` address as a link to click: the
   folder address gives a 404, and a raw file opens as plain text. `tools/check_notebooks.py` checks that the
-  links name a file in `data/`.
+  links name a file in `data/`, and that the download link is near each cell that reads the file.
 - **Charts:** end every chart cell with `plt.show()`. In Thonny, the chart opens in a window, and the program
   waits until the window is closed.
 - **An error on purpose:** give the code cell the tag `raises-exception` (in a draft: `%% code
@@ -182,5 +193,6 @@ Colab has pandas 2.2. A student who installs the newest pandas in Thonny gets pa
 
 1. `python tools/check_notebooks.py` must print `OK`.
 2. `.venv/bin/python tools/run_as_script.py jb/chapters/NN-name.ipynb` must print `OK` (the Thonny check and the
-   answers check).
+   answers check), and so must `.venv/bin/python tools/make_scripts.py --out jb/_build/scripts-check --check
+   jb/chapters/NN-name.ipynb` (the file of the download link runs).
 3. `tools/build_book.sh` must build the book with no warning. Look at the page in `jb/_build/html/chapters/`.

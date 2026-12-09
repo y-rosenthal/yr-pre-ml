@@ -19,8 +19,11 @@ tools/build_book.sh            # add --clean after a change to jb/_toc.yml or jb
 - **A warning fails the build** (`-W`). Fix it. The usual causes: a page that is not in `jb/_toc.yml`, a file in
   `jb/_toc.yml` that does not exist, a broken link to a section, a markdown cell with an unclosed code block.
 - After the build, the script copies `data/*.csv` into `jb/_build/html/data/`. The website serves them at
-  `https://y-rosenthal.github.io/yr-pre-ml/data/NAME.csv`: the book's download links use that address. A plain
-  `jb build jb` does not make this copy, so build with the script.
+  `https://y-rosenthal.github.io/yr-pre-ml/data/NAME.csv`: the book's download links use that address. It also runs
+  `tools/make_scripts.py`, which writes each chapter's code as a Python file for Thonny into
+  `jb/_build/html/scripts/`: the link "Download the code of this chapter for Thonny" in each chapter uses
+  `https://y-rosenthal.github.io/yr-pre-ml/scripts/NN-name.py`. A plain `jb build jb` does neither, so build with
+  the script.
 - The result is `jb/_build/html/index.html`; a chapter is `jb/_build/html/chapters/NN-name.html`. To check that a
   change is there: `grep -c "a phrase" jb/_build/html/chapters/NN-name.html`.
 - A full build takes about a minute. Never commit `jb/_build/` (git ignores it).
