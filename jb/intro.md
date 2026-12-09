@@ -27,7 +27,8 @@ statements, functions and dictionaries. You need no statistics beyond an average
 
 Each chapter is a notebook. Click **Open in Colab** at the top of a chapter (or the rocket button at the top of the
 page) to run its code in your browser, change it, and try your own ideas. Read the chapter [*Colab, Thonny and other
-IDEs*](https://y-rosenthal.github.io/yr-pre-ml/chapters/00-colab-thonny-ides.html) first: it shows how to run the same code in Thonny.
+IDEs*](https://y-rosenthal.github.io/yr-pre-ml/chapters/00-colab-thonny-ides.html) first: it shows how to run the same code in Thonny. Under the title of each chapter, the link
+**Download the code of this chapter for Thonny** saves the chapter's code as a `.py` file that runs in Thonny.
 
 Each chapter ends with **practice questions**, from easy to hard. Try each one before you click **Answer**.
 

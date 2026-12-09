@@ -10,12 +10,14 @@ For each notebook (jb/chapters/*.ipynb):
   - every cell has an id of 8 hexadecimal characters, and the ids are different;
   - no stored outputs: every code cell has "outputs": [] and "execution_count": null;
   - the first cell is markdown; its first line is "# TITLE"; it has the "Open in Colab" badge with the link to
-    this notebook on main (BADGE below);
+    this notebook on main (BADGE below), and the download link to the chapter's code for Thonny (SCRIPT_LINK
+    below; tools/make_scripts.py writes that file, and the build puts it into the website);
   - portability (Colab-first, but the code also runs in Thonny): no line that starts with % or ! (except the
     first line %%expect_error of a cell tagged raises-exception), no
     google.colab, no display(, no files.upload, no input(); read_csv reads only DATA_URL + "NAME.csv" or the
     full data URL; DATA_URL is DATA_PREFIX; each data file that a notebook reads exists in data/ (except in a cell tagged raises-exception, which may
-    misspell a file name on purpose);
+    misspell a file name on purpose); a download link to the data file (SITE + "data/NAME.csv") is near the cell
+    that reads it: in the markdown cells between the code cell before it and the code cell after it;
   - every <details> block is an answer: <details class="yr-answer"> with <summary>Answer</summary>, and a
     closing </details>;
   - a cell tagged raises-exception is a code cell; its first line is %%expect_error, and a code cell before it
@@ -50,6 +52,7 @@ DATA_VIEW = "https://github.com/y-rosenthal/yr-pre-ml/blob/main/data/"
 DATA_LINK = re.compile("(?:" + re.escape(SITE + "data/") + "|" + re.escape(DATA_VIEW) + r")([\w.-]*\w)")
 COLAB = "https://colab.research.google.com/github/y-rosenthal/yr-pre-ml/blob/main/jb/chapters/"
 BADGE = "[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](" + COLAB + "{name})"
+SCRIPT_LINK = '<a href="' + SITE + 'scripts/{stem}.py" download>'
 NO_HELP = {"tools/localdata/sitecustomize.py"}
 TIMING = re.compile(r"\b(lectures?|semesters?|(fall|spring|summer|winter)\s+(term\s+)?20\d\d)\b", re.IGNORECASE)
 FENCE = re.compile(r"[ \t>]*(`{3,}|~{3,})")
@@ -72,6 +75,19 @@ def ends_with_fit(code):
     last = body[-1] if body else None
     return (isinstance(last, ast.Expr) and isinstance(last.value, ast.Call)
             and getattr(last.value.func, "attr", "") == "fit")
+
+
+def nearby_text(cells, i):
+    """The text of the markdown cells around the code cell I: back to the code cell before, on to the one after."""
+    text, j = [], i - 1
+    while j >= 0 and cells[j].get("cell_type") != "code":
+        text.append("".join(cells[j].get("source", [])))
+        j -= 1
+    j = i + 1
+    while j < len(cells) and cells[j].get("cell_type") != "code":
+        text.append("".join(cells[j].get("source", [])))
+        j += 1
+    return "\n".join(text)
 
 
 def check_notebook(path, problems):
@@ -101,10 +117,19 @@ def check_notebook(path, problems):
         problems.append(f'{rel}: the first cell must be markdown and start with "# TITLE"')
     if BADGE.format(name=path.name) not in first_src:
         problems.append(f"{rel}: the first cell has no Colab badge for this notebook: {BADGE.format(name=path.name)}")
+    if SCRIPT_LINK.format(stem=path.stem) not in first_src:
+        problems.append(f"{rel}: the first cell has no download link to the chapter's code for Thonny: "
+                        + SCRIPT_LINK.format(stem=path.stem) + "...</a>")
     for i, cell in enumerate(cells):
         src = "".join(cell.get("source", []))
         tags = cell.get("metadata", {}).get("tags", [])
         if cell.get("cell_type") == "code":
+            if "raises-exception" not in tags:
+                near = nearby_text(cells, i)
+                for name in sorted(set(DATA_FILE.findall(src))):
+                    if SITE + "data/" + name not in near:
+                        problems.append(f"{rel}: cell {i}: no download link to {name} near the cell that reads it "
+                                        f"({SITE}data/{name}, in the text right before or after the cell)")
             if cell.get("outputs") or cell.get("execution_count") is not None:
                 problems.append(f"{rel}: cell {i}: stored outputs or an execution count (clear them)")
             if "raises-exception" not in tags and ends_with_fit(src):

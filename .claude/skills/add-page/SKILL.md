@@ -1,6 +1,6 @@
 ---
 name: add-page
-description: Add a new chapter (a notebook) or a markdown page to the book - its file name, its place in jb/_toc.yml, the first cell with the Colab badge, and the checks. Use when asked to add a chapter, a page, an appendix or a project to the book.
+description: Add a new chapter (a notebook) or a markdown page to the book - its file name, its place in jb/_toc.yml, the first cell with the Colab badge and the download link to the code, and the checks. Use when asked to add a chapter, a page, an appendix or a project to the book.
 user-invocable: true
 argument-hint: "[NN-short-name] [title]"
 ---
@@ -13,7 +13,8 @@ argument-hint: "[NN-short-name] [title]"
    a letter (`11b-...`) instead.
 2. **Write the page** by the rules of the `notebook-conventions` skill: draft it as a text file outside the
    repository and convert it with `python tools/nbtext.py to-ipynb DRAFT.txt jb/chapters/NN-short-name.ipynb`. The
-   first cell holds the title, the Colab badge for this file name, the introduction and the learning goals. Copy the
+   first cell holds the title, the Colab badge for this file name, the download link to the chapter's code for
+   Thonny (also with this file name), the introduction and the learning goals. Copy the
    structure of a chapter in the same part.
 3. **List it in `jb/_toc.yml`**, in the part of its topic (a part's caption names a topic, never a lecture or a
    date). A data file that it needs goes into `data/make_data.py` (then `python data/make_data.py`), and its

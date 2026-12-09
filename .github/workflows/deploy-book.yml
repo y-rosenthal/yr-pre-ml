@@ -43,6 +43,9 @@ jobs:
       - name: Run every chapter as a script, as Thonny does, and run the code of every answer
         run: python tools/run_as_script.py
 
+      - name: Make each chapter's code file for Thonny (the download link of the chapter), and run it
+        run: python tools/make_scripts.py --out jb/_build/scripts-check --check
+
       - name: Build the HTML book (runs every notebook; a warning fails the build)
         run: bash tools/build_book.sh
 
@@ -66,3 +69,6 @@ jobs:
 
       - name: Run every chapter as a script, and every answer, with the newest versions
         run: python tools/run_as_script.py
+
+      - name: Run each chapter's code file for Thonny with the newest versions
+        run: python tools/make_scripts.py --out jb/_build/scripts-check --check
