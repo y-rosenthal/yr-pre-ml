@@ -35,6 +35,8 @@ parts:
   chapters:
   - file: chapters/07-series-and-dataframes
   - file: chapters/08-reading-and-describing-data
+  # Meta Muse: additions chapters 08b, 11c
+  - file: chapters/08b-additions-missing-values
 - caption: "pandas: selecting and changing data"
   numbered: true
   chapters:
@@ -44,6 +46,7 @@ parts:
   - file: chapters/10b-review
   - file: chapters/11-new-columns-and-sorting
   - file: chapters/11b-review
+  - file: chapters/11c-additions-text-and-categorical
 - caption: "pandas: summarizing and preparing data"
   numbered: true
   chapters:
