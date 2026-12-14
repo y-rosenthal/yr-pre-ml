@@ -40,12 +40,17 @@ parts:
   chapters:
   - file: chapters/09-loc-and-iloc
   - file: chapters/10-filtering-rows
+  # Meta Muse: review chapters 10b, 11b, 12b, 13b
+  - file: chapters/10b-review
   - file: chapters/11-new-columns-and-sorting
+  - file: chapters/11b-review
 - caption: "pandas: summarizing and preparing data"
   numbered: true
   chapters:
   - file: chapters/12-grouping-and-summarizing
+  - file: chapters/12b-review
   - file: chapters/13-preparing-data-for-ml
+  - file: chapters/13b-review
 - caption: Putting it together
   numbered: true
   chapters:
