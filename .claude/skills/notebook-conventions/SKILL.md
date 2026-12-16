@@ -181,6 +181,10 @@ out the line `%%expect_error`". So:
   `jb/chapters/03-lists-and-arrays.ipynb`). A Thonny user leaves the line `%%expect_error` out. Then explain the
   last line of the error message. Keep such cells few. `tools/check_notebooks.py` checks the line and the setup
   cell; `tools/run_as_script.py` leaves the line out.
+- **No regular expressions:** they are beyond the scope of the book (the instructor, 2026-12-16). Always write
+  `.str.contains("text", regex=False)`. `.str.replace()` searches for plain text by default, so it needs no
+  `regex=`. The chapter *Additions: text methods and categorical data* has the one note about regular expressions,
+  with a link for students who want to learn them.
 - **Randomness:** give every random step a seed (`random_state=42`, `np.random.default_rng(42)`), so the output on
   the website is the output students get.
 - **What the reader sees** is the notebook form of a value, not its `print()` form: an array shows as
