@@ -1,7 +1,6 @@
 # The datasets
 
-The chapters use four data files. They are made up, but realistic: a script makes them with fixed random numbers,
-so they are the same for everyone. Some values are missing on purpose, because real data has missing values too.
+The chapters use five data files. They are made up, but realistic, and they are the same for everyone. Some values are missing on purpose, because real data has missing values too.
 
 Each chapter reads a file from the book's GitHub repository:
 
@@ -91,7 +90,25 @@ one product in four regions, for 130 weeks (520 rows), with the advertising of e
 | `promotion` | Whether a store promotion ran that week (text) | `Yes`, `No`; 12 values are missing |
 | `units_sold` | The number of units sold that week: **the target** | about 100 to 810 |
 
+## stocks.csv
+
+<a href="https://y-rosenthal.github.io/yr-pre-ml/data/stocks.csv" download>Download stocks.csv</a> · [View stocks.csv on GitHub](https://github.com/y-rosenthal/yr-pre-ml/blob/main/data/stocks.csv)
+
+`stocks.csv`: the prices of 60 made-up
+stocks on 20 trading days (1,200 rows), one row for each stock on each day, in date order. The review
+chapters and the chapter about text methods use it.
+
+| Column | Meaning | Values |
+|---|---|---|
+| `date` | The trading day (text, `YYYY-MM-DD`) | `2025-01-02` to `2025-01-29` |
+| `ticker` | The short name of the stock (text) | 60 tickers, such as `AYU` (20 rows each) |
+| `exchange` | The stock exchange where the stock is traded (text) | `nasdaq`, `nyse` |
+| `sector` | The kind of business (text) | `tech`, `energy`, `pharm`, `consumer` |
+| `open` | The price at the start of the day, in dollars | 0.86 to 1,103.44; 5 values are missing |
+| `close` | The price at the end of the day, in dollars | 0.86 to 1,098.82; 8 values are missing |
+| `news` | Whether there was news about the stock that day | `True` (281 rows), `False` |
+
 ## How the files are made
 
 The script [`data/make_data.py`](https://github.com/y-rosenthal/yr-pre-ml/blob/main/data/make_data.py) in the book's
-repository makes all four files. It is a good example of NumPy and pandas at work, once you have read the book.
+repository makes every file except `stocks.csv`, with fixed random numbers. It is a good example of NumPy and pandas at work, once you have read the book.

@@ -100,7 +100,7 @@ Chapter 9, [*Reading and describing data*](https://y-rosenthal.github.io/yr-pre-
 
 ## pandas: selecting with loc and iloc
 
-Chapter 10, [*Selecting with loc and iloc*](https://y-rosenthal.github.io/yr-pre-ml/chapters/09-loc-and-iloc.html).
+Chapter 11, [*Selecting with loc and iloc*](https://y-rosenthal.github.io/yr-pre-ml/chapters/09-loc-and-iloc.html).
 
 | Form | Meaning |
 |---|---|
@@ -114,7 +114,7 @@ Chapter 10, [*Selecting with loc and iloc*](https://y-rosenthal.github.io/yr-pre
 
 ## pandas: filtering rows
 
-Chapter 11, [*Filtering rows*](https://y-rosenthal.github.io/yr-pre-ml/chapters/10-filtering-rows.html).
+Chapter 12, [*Filtering rows*](https://y-rosenthal.github.io/yr-pre-ml/chapters/10-filtering-rows.html).
 
 | Form | Meaning |
 |---|---|
@@ -129,7 +129,7 @@ Chapter 11, [*Filtering rows*](https://y-rosenthal.github.io/yr-pre-ml/chapters/
 
 ## pandas: new columns and sorting
 
-Chapter 12, [*New columns and sorting*](https://y-rosenthal.github.io/yr-pre-ml/chapters/11-new-columns-and-sorting.html).
+Chapter 14, [*New columns and sorting*](https://y-rosenthal.github.io/yr-pre-ml/chapters/11-new-columns-and-sorting.html).
 
 | Form | Meaning |
 |---|---|
@@ -147,7 +147,7 @@ Chapter 12, [*New columns and sorting*](https://y-rosenthal.github.io/yr-pre-ml/
 
 ## pandas: grouping and charts
 
-Chapter 13, [*Grouping and summarizing*](https://y-rosenthal.github.io/yr-pre-ml/chapters/12-grouping-and-summarizing.html).
+Chapter 17, [*Grouping and summarizing*](https://y-rosenthal.github.io/yr-pre-ml/chapters/12-grouping-and-summarizing.html).
 
 | Form | Meaning |
 |---|---|
@@ -166,7 +166,7 @@ Chapter 13, [*Grouping and summarizing*](https://y-rosenthal.github.io/yr-pre-ml
 
 ## pandas: preparing data for machine learning
 
-Chapter 14, [*Preparing data for machine learning*](https://y-rosenthal.github.io/yr-pre-ml/chapters/13-preparing-data-for-ml.html).
+Chapter 19, [*Preparing data for machine learning*](https://y-rosenthal.github.io/yr-pre-ml/chapters/13-preparing-data-for-ml.html).
 
 | Form | Meaning |
 |---|---|
@@ -184,7 +184,7 @@ Chapter 14, [*Preparing data for machine learning*](https://y-rosenthal.github.i
 
 ## The model code
 
-Chapter 1, [*A first machine-learning example*](https://y-rosenthal.github.io/yr-pre-ml/chapters/01-first-ml-example.html), and the projects of chapters 15 and 16. `X` and `y` must be ready:
+Chapter 1, [*A first machine-learning example*](https://y-rosenthal.github.io/yr-pre-ml/chapters/01-first-ml-example.html), and the projects of chapters 21 and 22. `X` and `y` must be ready:
 numbers only, no missing values.
 
 ```python
