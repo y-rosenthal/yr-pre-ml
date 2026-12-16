@@ -98,6 +98,21 @@ checks the rules that a script can check (its `--help` lists them).
    Do not use MyST directives (`:::{note}`, `{admonition}`) or `<div>` boxes: Colab shows them as raw text.
    The chapters before *Series and DataFrames* have an "In Thonny" box at the first cell whose last line shows a
    value.
+   **"Going deeper"** is a collapsed section, for an explanation that a curious student may want and that the
+   chapter does not need (the instructor, 2026-12-16). The student clicks on its title to open it. Keep the blank
+   lines, as in an answer:
+
+   ````markdown
+   <details class="yr-deeper">
+   <summary>Going deeper: why does <code>iloc</code> need <code>.to_numpy()</code> here?</summary>
+
+   The explanation, with code blocks if it needs them.
+
+   </details>
+   ````
+
+   Do not use the class `yr-answer` for it: the subjexts tutor does not see the answers, but it may see this text.
+   `tools/run_as_script.py` runs its `python` blocks, as it does for an answer.
 5. `## Summary`: a short list of what the chapter taught, with the code forms.
 6. `## Further reading` (optional): one to three links, never needed for the chapter.
 7. `## Practice questions`: about six to ten questions, in this order: Easy, Medium, Hard, and at most one
@@ -166,12 +181,16 @@ out the line `%%expect_error`". So:
   `jb/chapters/03-lists-and-arrays.ipynb`). A Thonny user leaves the line `%%expect_error` out. Then explain the
   last line of the error message. Keep such cells few. `tools/check_notebooks.py` checks the line and the setup
   cell; `tools/run_as_script.py` leaves the line out.
+- **No regular expressions:** they are beyond the scope of the book (the instructor, 2026-12-16). Always write
+  `.str.contains("text", regex=False)`. `.str.replace()` searches for plain text by default, so it needs no
+  `regex=`. The chapter *Additions: text methods and categorical data* has the one note about regular expressions,
+  with a link for students who want to learn them.
 - **Randomness:** give every random step a seed (`random_state=42`, `np.random.default_rng(42)`), so the output on
   the website is the output students get.
 - **What the reader sees** is the notebook form of a value, not its `print()` form: an array shows as
   `array([20. ,  8.5])`, a NumPy number as `np.int64(9012)` or `np.float64(12.0)` (also a pandas result such as
   `sales["units"].sum()`), a dtype as `dtype('float64')`. `tools/run_as_script.py -v` prints the `print()` form
-  (what Thonny shows). Text that quotes an output must match the notebook form: look at the built page.
+  (what a Thonny script shows; Thonny's Shell shows the notebook form). Text that quotes an output must match the notebook form: look at the built page.
 - **Small outputs:** show at most about 10 rows (`head()`), and tables of about six columns, so they fit in 80
   characters (Thonny's Shell).
 

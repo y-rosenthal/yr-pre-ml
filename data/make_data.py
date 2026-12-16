@@ -12,6 +12,7 @@ The files (jb/chapters/18-datasets.md describes each column):
   sales.csv        2,000 sales of eight stores in one year; no missing values
   deliveries.csv   500 food deliveries; the target is minutes; some values are missing (numbers and text)
   marketing.csv    520 weeks of sales in four regions; the target is units_sold; some values are missing
+This script does not make stocks.csv (the review and additions chapters use it), and --check does not check it.
 
 Each file has its own seed, so a change to one file does not change the others. The script uses
 numpy.random.RandomState, whose numbers stay the same in every NumPy version, and it rounds every number before

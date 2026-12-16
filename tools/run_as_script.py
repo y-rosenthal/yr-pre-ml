@@ -20,7 +20,8 @@ does), catches that error and goes on. No IPython runs: any other magic, display
 code fails here.
 
 The answers check: after the chapter's code, the script runs the Python code blocks (```python) of each answer
-(<details class="yr-answer">) in a copy of the chapter's variables, one answer after the other.
+(<details class="yr-answer">) and of each collapsed "Going deeper" section (<details class="yr-deeper">) in a copy
+of the chapter's variables, one after the other. Both count as answers in the messages and for --no-answers.
 
 The scripts run with MPLBACKEND=Agg (plt.show() opens no window) and with tools/localdata on PYTHONPATH (the
 data URLs read data/; see tools/localdata/sitecustomize.py). It prints OK and the counts, or the problems (exit
@@ -36,7 +37,7 @@ import textwrap
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ANSWER = re.compile(r'<details class="yr-answer">(.*?)</details>', re.DOTALL)
+ANSWER = re.compile(r'<details class="yr-(?:answer|deeper)">(.*?)</details>', re.DOTALL)
 CODE_BLOCK = re.compile(r"```python\n(.*?)```", re.DOTALL)
 
 PRELUDE = '''\

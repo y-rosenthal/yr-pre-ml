@@ -87,6 +87,10 @@ learning; 14 Guided project: delivery times; 15 Independent project: advertising
 to fix them; 17 Cheat sheet; 18 The datasets; 19 Further reading; 20 Glossary. The two projects share the part
 "Putting it together".
 
+Added on 2026-12-14, with practice on `stocks.csv`: two additions chapters, 08b (missing values: `NaN`, `None`, `NaT`,
+`pd.NA`) and 11c (text methods, categorical data and dates), and four review chapters, 10b, 11b, 12b and 13b, each
+after the chapter that it reviews. They moved the later chapter numbers, which the cheat sheet gives.
+
 | Part | Lecture | Pages | What students can do after it |
 |---|---|---|---|
 | Using this book | before the first | **Colab, Thonny and other IDEs**: open a chapter in Colab (the launch button and the badge), run cells, save a copy to Drive; **the same code in Thonny**: install numpy, pandas, scikit-learn and matplotlib with Tools > Manage packages, **see the installed versions and upgrade a package** (D7), **wrap the last expression in `print()`**, or type it in the Shell; charts need `plt.show()` and Thonny waits until the chart window closes; reading data from a URL or from a downloaded file (the script's folder); a short note on VS Code, Spyder and local Jupyter; what to do when something fails | Run a chapter's code in Colab and in Thonny |
@@ -110,7 +114,7 @@ the workflow; they do not teach model building.
 
 ### The datasets {#sec-datasets}
 
-`data/make_data.py` (with `--help`) writes every CSV with a fixed seed; the CSVs are committed too. The page
+`data/make_data.py` (with `--help`) writes every CSV except `stocks.csv` with a fixed seed; the CSVs are committed too. The page
 `jb/chapters/18-datasets.md` describes every column. The files:
 
 | File | Rows | Used in | Content |
@@ -119,6 +123,7 @@ the workflow; they do not teach model building.
 | `sales.csv` | 2,000 | the pandas parts | date, store, region, product category, units, unit price, discount; good for `groupby` |
 | `deliveries.csv` | 500 | the guided project | food deliveries: distance, items, time of day, weather, driver experience; target: minutes; `NaN` in a number and a text column |
 | `marketing.csv` | 520 | the independent project | weekly sales by region with TV and online advertising, price, promotion; target: units sold; `NaN` in a number and a text column |
+| `stocks.csv` | 1,200 | the review and additions chapters | 60 made-up stocks on 20 trading days: date, ticker, exchange, sector, open, close, news; `NaN` in the two prices. No script makes it, so `make_data.py --check` does not check it |
 
 Keep printed tables to six columns or fewer, so they do not wrap in Thonny's Shell.
 
@@ -148,6 +153,18 @@ Two decisions of 2026-12-02, from the review of the whole book (the skill has th
   the chapter *A first machine-learning example* has a note about the box. `tools/check_notebooks.py` checks it.
 - **The first mention of another page's title in a markdown cell is a link** to that page on the website (the
   full address, so that the link also works in Colab).
+
+Decisions of the instructor of 2026-12-16 (the skill has the formats):
+
+- **`print()` changes how a value looks, not Colab or Thonny.** The first chapter explains why Thonny's editor needs
+  `print()` and its Shell does not.
+- **`isna()` and `notna()` come right after `NaN`** in the chapter about missing values, and then each other kind of
+  missing value shows that they still work.
+- **One table shows all the forms of `loc`, `iloc` and plain brackets**, in the chapter *Selecting with loc and iloc*
+  and in the cheat sheet. Change both together.
+- **"Going deeper" sections** are collapsed `<details class="yr-deeper">` blocks, for explanations that the chapter does
+  not need.
+- **Regular expressions are beyond the scope of the book:** `.str.contains()` always has `regex=False`.
 
 ## Step 0: the shared book tools (yrProject) {#sec-step0}
 

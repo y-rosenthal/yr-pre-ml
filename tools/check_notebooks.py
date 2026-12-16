@@ -18,8 +18,9 @@ For each notebook (jb/chapters/*.ipynb):
     full data URL; DATA_URL is DATA_PREFIX; each data file that a notebook reads exists in data/ (except in a cell tagged raises-exception, which may
     misspell a file name on purpose); a download link to the data file (SITE + "data/NAME.csv") is near the cell
     that reads it: in the markdown cells between the code cell before it and the code cell after it;
-  - every <details> block is an answer: <details class="yr-answer"> with <summary>Answer</summary>, and a
-    closing </details>;
+  - every <details> block is an answer (<details class="yr-answer"> with <summary>Answer</summary>) or a "Going
+    deeper" section (<details class="yr-deeper"> with <summary>Going deeper: ...</summary>), and has a closing
+    </details>;
   - a cell tagged raises-exception is a code cell; its first line is %%expect_error, and a code cell before it
     defines that cell magic (def expect_error): without the line, Colab's "Run all" stops at the error;
   - no code cell and no answer ends with a bare model.fit(...) (except a cell tagged raises-exception): a
@@ -58,7 +59,8 @@ TIMING = re.compile(r"\b(lectures?|semesters?|(fall|spring|summer|winter)\s+(ter
 FENCE = re.compile(r"[ \t>]*(`{3,}|~{3,})")
 CODE_SPAN = re.compile(r"(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)", re.DOTALL)
 PLAIN_DOLLAR = re.compile(r"(?<!\\)\$")
-ANSWER = re.compile(r'<details class="yr-answer">(.*?)</details>', re.DOTALL)
+ANSWER = re.compile(r'<details class="yr-(?:answer|deeper)">(.*?)</details>', re.DOTALL)
+ANSWER_TAG, DEEPER_TAG = '<details class="yr-answer">', '<details class="yr-deeper">'
 ANSWER_CODE = re.compile(r"```python\n(.*?)```", re.DOTALL)
 READ_CSV = re.compile(r"read_csv\(\s*([^,)]*)")
 DATA_FILE = re.compile(r"""DATA_URL\s*\+\s*["']([^"']+)["']""")
@@ -166,12 +168,16 @@ def check_notebook(path, problems):
                 problems.append(f"{rel}: cell {i}: the tag raises-exception is for code cells only")
             opened = re.findall(r"<details\b[^>]*>", src)
             for tag in opened:
-                if tag != '<details class="yr-answer">':
-                    problems.append(f'{rel}: cell {i}: an answer starts with <details class="yr-answer">, not {tag}')
+                if tag not in (ANSWER_TAG, DEEPER_TAG):
+                    problems.append(f"{rel}: cell {i}: an answer starts with {ANSWER_TAG}, and a Going deeper "
+                                    f"section with {DEEPER_TAG}, not {tag}")
             if len(opened) != src.count("</details>"):
                 problems.append(f"{rel}: cell {i}: each <details> needs one </details>")
-            if len(opened) != src.count("<summary>Answer</summary>"):
+            if opened.count(ANSWER_TAG) != src.count("<summary>Answer</summary>"):
                 problems.append(f"{rel}: cell {i}: each answer needs <summary>Answer</summary>")
+            if opened.count(DEEPER_TAG) != src.count("<summary>Going deeper: "):
+                problems.append(f"{rel}: cell {i}: each Going deeper section needs <summary>Going deeper: "
+                                "...</summary>")
             for answer in ANSWER.findall(src):
                 if ends_with_fit("\n".join(ANSWER_CODE.findall(answer))):
                     problems.append(f"{rel}: cell {i}: the code of an answer ends with a bare fit(...), which shows "
