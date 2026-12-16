@@ -24,3 +24,6 @@ argument-hint: "[NN-short-name] [title]"
    cheat sheet (`jb/chapters/17-cheat-sheet.md`) if it teaches new forms, the glossary
    (`jb/chapters/20-glossary.md`) if it defines new words, and the list of the parts on the home page
    (`jb/intro.md`).
+6. **Correct the chapter numbers in the cheat sheet.** Jupyter Book numbers the chapters, so a new chapter between
+   two others moves every later number. The cheat sheet gives the numbers ("Chapter 12, *Filtering rows*"): compare
+   them with the titles in the built book.

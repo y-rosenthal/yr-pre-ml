@@ -190,7 +190,7 @@ out the line `%%expect_error`". So:
 - **What the reader sees** is the notebook form of a value, not its `print()` form: an array shows as
   `array([20. ,  8.5])`, a NumPy number as `np.int64(9012)` or `np.float64(12.0)` (also a pandas result such as
   `sales["units"].sum()`), a dtype as `dtype('float64')`. `tools/run_as_script.py -v` prints the `print()` form
-  (what Thonny shows). Text that quotes an output must match the notebook form: look at the built page.
+  (what a Thonny script shows; Thonny's Shell shows the notebook form). Text that quotes an output must match the notebook form: look at the built page.
 - **Small outputs:** show at most about 10 rows (`head()`), and tables of about six columns, so they fit in 80
   characters (Thonny's Shell).
 
