@@ -1,0 +1,1315 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>20. Review: preparing data for ML &#8212; What is Machine Learning?</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'chapters/13b-review';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script data-package="y-rosenthal/pre-ml" defer="defer" src="https://subjexts.github.io/overlay/v1/yrS4.js"></script>
+    <link rel="canonical" href="https://y-rosenthal.github.io/yr-pre-ml/chapters/13b-review.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="21. Guided project: delivery times" href="14-guided-project.html" />
+    <link rel="prev" title="19. Preparing data for machine learning" href="13-preparing-data-for-ml.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">What is Machine Learning?</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    What is Machine Learning?
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Table of contents by label</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../subjexts-labels.html">Table of contents by label</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Using this book</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="00-colab-thonny-ides.html">Colab, Thonny and other IDEs</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Why NumPy and pandas?</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01-first-ml-example.html">1. A first machine-learning example</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-what-a-model-learns.html">2. What does a model learn?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02b-decision-tree.html">3. Inside a decision tree</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">NumPy arrays</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="03-lists-and-arrays.html">4. From lists to NumPy arrays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-indexing-and-arithmetic.html">5. Indexing, slicing and arithmetic</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Working with arrays</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="05-boolean-masks.html">6. Comparisons and Boolean masks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-two-dimensional-arrays.html">7. Two-dimensional arrays</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">pandas: first steps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="07-series-and-dataframes.html">8. Series and DataFrames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-reading-and-describing-data.html">9. Reading and describing data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08b-additions-missing-values.html">10. Additions: missing values — NaN, NaT, and friends</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">pandas: selecting and changing data</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="09-loc-and-iloc.html">11. Selecting with loc and iloc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-filtering-rows.html">12. Filtering rows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10b-review.html">13. Review: filtering rows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-new-columns-and-sorting.html">14. New columns and sorting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11b-review.html">15. Review: new columns and sorting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11c-additions-text-and-categorical.html">16. Additions: text methods and categorical data</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">pandas: summarizing and preparing data</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="12-grouping-and-summarizing.html">17. Grouping and summarizing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="12b-review.html">18. Review: grouping and summarizing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13-preparing-data-for-ml.html">19. Preparing data for machine learning</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">20. Review: preparing data for ML</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Putting it together</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="14-guided-project.html">21. Guided project: delivery times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="15-independent-project.html">22. Independent project: advertising and sales</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendices</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="16-common-errors.html">Common errors and how to fix them</a></li>
+<li class="toctree-l1"><a class="reference internal" href="17-cheat-sheet.html">Cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18-datasets.html">The datasets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="19-further-reading.html">Further reading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20-glossary.html">Glossary</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/y-rosenthal/yr-pre-ml/blob/main/jb/chapters/13b-review.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+<a href="https://github.com/y-rosenthal/yr-pre-ml" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/chapters/13b-review.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Review: preparing data for ML</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-data">20.1. The data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#questions">20.2. Questions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-1-easy">20.2.1. Question 1 (Easy)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-2-easy">20.2.2. Question 2 (Easy)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-3-easy">20.2.3. Question 3 (Easy)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-4-easy">20.2.4. Question 4 (Easy)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-5-easy">20.2.5. Question 5 (Easy)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-6-easy">20.2.6. Question 6 (Easy)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-7-medium">20.2.7. Question 7 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-8-medium">20.2.8. Question 8 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-9-medium">20.2.9. Question 9 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-10-medium">20.2.10. Question 10 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-11-medium">20.2.11. Question 11 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-12-medium">20.2.12. Question 12 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-13-medium">20.2.13. Question 13 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-14-hard">20.2.14. Question 14 (Hard)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-15-hard">20.2.15. Question 15 (Hard)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-16-hard">20.2.16. Question 16 (Hard)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-17-hard">20.2.17. Question 17 (Hard)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-18-challenge">20.2.18. Question 18 (Challenge)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">20.3. Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="review-preparing-data-for-ml">
+<h1><span class="section-number">20. </span>Review: preparing data for ML<a class="headerlink" href="#review-preparing-data-for-ml" title="Link to this heading">#</a></h1>
+<p><a class="reference external" href="https://colab.research.google.com/github/y-rosenthal/yr-pre-ml/blob/main/jb/chapters/13b-review.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></p>
+<p><a href="https://y-rosenthal.github.io/yr-pre-ml/scripts/13b-review.py" download>Download the code of this chapter for Thonny</a> (a <code class="docutils literal notranslate"><span class="pre">.py</span></code> file)</p>
+<p>This chapter is extra practice for <a class="reference external" href="https://y-rosenthal.github.io/yr-pre-ml/chapters/13-preparing-data-for-ml.html"><em>Preparing data for machine learning</em></a>.
+We use the stock data again, and our goal is to predict the closing price, <code class="docutils literal notranslate"><span class="pre">close</span></code>, from the other columns.
+A model needs numbers and no missing values, so we find the gaps, drop or fill them, turn text into 0/1 columns,
+and choose <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p>
+<p><strong>In this chapter, you will learn to:</strong></p>
+<ul class="simple">
+<li><p>find missing values with <code class="docutils literal notranslate"><span class="pre">isna()</span></code>, in each column and in each row;</p></li>
+<li><p>drop rows with <code class="docutils literal notranslate"><span class="pre">dropna()</span></code>, or fill missing values with <code class="docutils literal notranslate"><span class="pre">fillna()</span></code>, and choose between them;</p></li>
+<li><p>turn text columns into 0/1 columns with <code class="docutils literal notranslate"><span class="pre">pd.get_dummies()</span></code>;</p></li>
+<li><p>choose <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>, check that <code class="docutils literal notranslate"><span class="pre">X</span></code> is ready, and fit a <code class="docutils literal notranslate"><span class="pre">LinearRegression</span></code>.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearRegression</span>
+
+<span class="n">DATA_URL</span> <span class="o">=</span> <span class="s2">"https://raw.githubusercontent.com/y-rosenthal/yr-pre-ml/main/data/"</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="the-data">
+<h2><span class="section-number">20.1. </span>The data<a class="headerlink" href="#the-data" title="Link to this heading">#</a></h2>
+<p>The data holds 1,200 rows: 60 stocks on each of 20 trading days.
+Each row has the <code class="docutils literal notranslate"><span class="pre">date</span></code>, the <code class="docutils literal notranslate"><span class="pre">ticker</span></code>, the <code class="docutils literal notranslate"><span class="pre">exchange</span></code> (<code class="docutils literal notranslate"><span class="pre">nasdaq</span></code> or <code class="docutils literal notranslate"><span class="pre">nyse</span></code>), the <code class="docutils literal notranslate"><span class="pre">sector</span></code>
+(<code class="docutils literal notranslate"><span class="pre">tech</span></code>, <code class="docutils literal notranslate"><span class="pre">energy</span></code>, <code class="docutils literal notranslate"><span class="pre">pharm</span></code> or <code class="docutils literal notranslate"><span class="pre">consumer</span></code>), the opening price <code class="docutils literal notranslate"><span class="pre">open</span></code>, the closing price <code class="docutils literal notranslate"><span class="pre">close</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">news</span></code>, which is <code class="docutils literal notranslate"><span class="pre">True</span></code> when there was news about the stock that day.
+A few prices are missing. We want to predict <code class="docutils literal notranslate"><span class="pre">close</span></code>.</p>
+<blockquote>
+<div><p><strong>Note:</strong> the data file: <a class="reference external" href="https://y-rosenthal.github.io/yr-pre-ml/data/stocks.csv">download stocks.csv</a>, or <a class="reference external" href="https://github.com/y-rosenthal/yr-pre-ml/blob/main/data/stocks.csv">view stocks.csv on GitHub</a> as a table.</p>
+</div></blockquote>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">stocks</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">DATA_URL</span> <span class="o">+</span> <span class="s2">"stocks.csv"</span><span class="p">)</span>
+<span class="n">stocks</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>date</th>
+      <th>ticker</th>
+      <th>exchange</th>
+      <th>sector</th>
+      <th>open</th>
+      <th>close</th>
+      <th>news</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>2025-01-02</td>
+      <td>AYU</td>
+      <td>nasdaq</td>
+      <td>pharm</td>
+      <td>101.71</td>
+      <td>105.82</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2025-01-02</td>
+      <td>BIUO</td>
+      <td>nyse</td>
+      <td>pharm</td>
+      <td>100.84</td>
+      <td>100.18</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>2025-01-02</td>
+      <td>BJIM</td>
+      <td>nasdaq</td>
+      <td>tech</td>
+      <td>100.72</td>
+      <td>102.39</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>2025-01-02</td>
+      <td>BNV</td>
+      <td>nasdaq</td>
+      <td>tech</td>
+      <td>243.73</td>
+      <td>240.00</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>2025-01-02</td>
+      <td>CRYT</td>
+      <td>nasdaq</td>
+      <td>tech</td>
+      <td>98.41</td>
+      <td>100.60</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="questions">
+<h2><span class="section-number">20.2. </span>Questions<a class="headerlink" href="#questions" title="Link to this heading">#</a></h2>
+<p>Try each question yourself first, in the empty cell under it. Then click <strong>Answer</strong>
+to compare: the answer shows the code and the result that the code gives.</p>
+<section id="question-1-easy">
+<h3><span class="section-number">20.2.1. </span>Question 1 (Easy)<a class="headerlink" href="#question-1-easy" title="Link to this heading">#</a></h3>
+<p>How many values are missing in each column of <code class="docutils literal notranslate"><span class="pre">stocks</span></code>?</p>
+<details class="yr-answer">
+<summary>Answer</summary>
+<p><code class="docutils literal notranslate"><span class="pre">isna()</span></code> does not remove anything. It makes a table of the same shape, with <code class="docutils literal notranslate"><span class="pre">True</span></code> where a value is missing and <code class="docutils literal notranslate"><span class="pre">False</span></code> where it is not. <code class="docutils literal notranslate"><span class="pre">sum()</span></code> then works down each column and counts the <code class="docutils literal notranslate"><span class="pre">True</span></code> values, because <code class="docutils literal notranslate"><span class="pre">True</span></code> counts as 1 and <code class="docutils literal notranslate"><span class="pre">False</span></code> as 0. Only the prices have gaps: 5 missing values in <code class="docutils literal notranslate"><span class="pre">open</span></code> and 8 in <code class="docutils literal notranslate"><span class="pre">close</span></code>. A 0 means that column has no missing values.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stocks</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>date        0
+ticker      0
+exchange    0
+sector      0
+open        5
+close       8
+news        0
+dtype: int64
+</pre></div>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your answer here</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="question-2-easy">
+<h3><span class="section-number">20.2.2. </span>Question 2 (Easy)<a class="headerlink" href="#question-2-easy" title="Link to this heading">#</a></h3>
+<p>How many values are missing in the whole table?</p>
+<details class="yr-answer">
+<summary>Answer</summary>
+<p>Read it from left to right. <code class="docutils literal notranslate"><span class="pre">stocks.isna()</span></code> marks the missing values with <code class="docutils literal notranslate"><span class="pre">True</span></code>. The first <code class="docutils literal notranslate"><span class="pre">sum()</span></code> counts them in each column, so it gives one count per column, not one number. The second <code class="docutils literal notranslate"><span class="pre">sum()</span></code> adds those column counts together: 13 missing values in all. Careful: this counts missing values, not rows. If one row had two gaps, it would count twice.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">stocks</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>13
+</pre></div>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your answer here</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="question-3-easy">
+<h3><span class="section-number">20.2.3. </span>Question 3 (Easy)<a class="headerlink" href="#question-3-easy" title="Link to this heading">#</a></h3>
+<p>Show the first five rows that have a missing value. Show only the columns <code class="docutils literal notranslate"><span class="pre">date</span></code>, <code class="docutils literal notranslate"><span class="pre">ticker</span></code>, <code class="docutils literal notranslate"><span class="pre">open</span></code> and <code class="docutils literal notranslate"><span class="pre">close</span></code>.</p>
+<details class="yr-answer">
+<summary>Answer</summary>
+<p><code class="docutils literal notranslate"><span class="pre">stocks.isna()</span></code> marks each missing value with <code class="docutils literal notranslate"><span class="pre">True</span></code>. Then <code class="docutils literal notranslate"><span class="pre">.any(axis=1)</span></code> looks across the columns of each row: <code class="docutils literal notranslate"><span class="pre">axis=1</span></code> means across, so we get one <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code> per row, <code class="docutils literal notranslate"><span class="pre">True</span></code> when at least one value in that row is missing. (<code class="docutils literal notranslate"><span class="pre">axis=0</span></code> would look down each column instead, which is not what we want.) We filter with that mask, as in <a class="reference external" href="https://y-rosenthal.github.io/yr-pre-ml/chapters/10-filtering-rows.html"><em>Filtering rows</em></a>, pick the four columns with <code class="docutils literal notranslate"><span class="pre">loc</span></code>, and <code class="docutils literal notranslate"><span class="pre">head()</span></code> keeps the result small.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">missing_rows</span> <span class="o">=</span> <span class="n">stocks</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">stocks</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">missing_rows</span><span class="p">,</span> <span class="p">[</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"ticker"</span><span class="p">,</span> <span class="s2">"open"</span><span class="p">,</span> <span class="s2">"close"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>           date ticker    open   close
+16   2025-01-02    FDM     NaN  100.71
+195  2025-01-07   FBME     NaN   27.50
+243  2025-01-08    BNV  237.73     NaN
+304  2025-01-09   CRYT  104.77     NaN
+343  2025-01-09   QXER  103.18     NaN
+</pre></div>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your answer here</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="question-4-easy">
+<h3><span class="section-number">20.2.4. </span>Question 4 (Easy)<a class="headerlink" href="#question-4-easy" title="Link to this heading">#</a></h3>
+<p>Drop every row that has a missing value. How many rows are there before and after?</p>
+<details class="yr-answer">
+<summary>Answer</summary>
+<p><code class="docutils literal notranslate"><span class="pre">dropna()</span></code> drops a whole row if any column in it is missing, even a column we may not care about. It returns a new DataFrame and leaves <code class="docutils literal notranslate"><span class="pre">stocks</span></code> unchanged, so if we want to keep the result we must assign it to a name. The shape is (rows, columns): we go from 1,200 rows to 1,187, because 13 rows have a missing value, and the 7 columns stay.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">stocks</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stocks</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(1200, 7)
+(1187, 7)
+</pre></div>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your answer here</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="question-5-easy">
+<h3><span class="section-number">20.2.5. </span>Question 5 (Easy)<a class="headerlink" href="#question-5-easy" title="Link to this heading">#</a></h3>
+<p>We want to predict <code class="docutils literal notranslate"><span class="pre">close</span></code>. Drop only the rows where <code class="docutils literal notranslate"><span class="pre">close</span></code> is missing. How many rows remain, and which column still has missing values?</p>
+<details class="yr-answer">
+<summary>Answer</summary>
+<p>Without <code class="docutils literal notranslate"><span class="pre">subset</span></code>, <code class="docutils literal notranslate"><span class="pre">dropna()</span></code> would also drop the rows where <code class="docutils literal notranslate"><span class="pre">open</span></code> is missing. <code class="docutils literal notranslate"><span class="pre">subset=[&quot;close&quot;]</span></code> limits it: only a missing <code class="docutils literal notranslate"><span class="pre">close</span></code> makes a row drop. The value is a list, even for one column. The 8 rows without a closing price go, so 1,192 rows remain. But the 5 missing values in <code class="docutils literal notranslate"><span class="pre">open</span></code> are still there, as the counts show, and we still have to deal with them before a model can use <code class="docutils literal notranslate"><span class="pre">open</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">stocks</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"close"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(1192, 7)
+date        0
+ticker      0
+exchange    0
+sector      0
+open        5
+close       0
+news        0
+dtype: int64
+</pre></div>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your answer here</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="question-6-easy">
+<h3><span class="section-number">20.2.6. </span>Question 6 (Easy)<a class="headerlink" href="#question-6-easy" title="Link to this heading">#</a></h3>
+<p>Replace the text column <code class="docutils literal notranslate"><span class="pre">sector</span></code> with 0/1 dummy columns. What is the new shape, and what are the new column names?</p>
+<details class="yr-answer">
+<summary>Answer</summary>
+<p><code class="docutils literal notranslate"><span class="pre">pd.get_dummies</span></code> turns each category into its own column: <code class="docutils literal notranslate"><span class="pre">sector_tech</span></code> is 1 on tech rows and 0 on all other rows, and likewise for the other three sectors. So each row has exactly one 1 among the four new columns. The old <code class="docutils literal notranslate"><span class="pre">sector</span></code> column is gone, so 7 columns become 7 - 1 + 4 = 10. <code class="docutils literal notranslate"><span class="pre">dtype=int</span></code> gives the numbers 0 and 1; without it we would get <code class="docutils literal notranslate"><span class="pre">True</span></code> and <code class="docutils literal notranslate"><span class="pre">False</span></code>, and a model wants numbers.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">get_dummies</span><span class="p">(</span><span class="n">stocks</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"sector"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">:]</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(1200, 10)
+Index(['sector_consumer', 'sector_energy', 'sector_pharm', 'sector_tech'], dtype='object')
+</pre></div>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your answer here</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="question-7-medium">
+<h3><span class="section-number">20.2.7. </span>Question 7 (Medium)<a class="headerlink" href="#question-7-medium" title="Link to this heading">#</a></h3>
+<p>Fill the missing values of <code class="docutils literal notranslate"><span class="pre">open</span></code> with the median of <code class="docutils literal notranslate"><span class="pre">open</span></code>. Show the rows that were filled, with their <code class="docutils literal notranslate"><span class="pre">date</span></code>, <code class="docutils literal notranslate"><span class="pre">ticker</span></code> and <code class="docutils literal notranslate"><span class="pre">open</span></code>.</p>
+<details class="yr-answer">
+<summary>Answer</summary>
+<p>We work on a copy, <code class="docutils literal notranslate"><span class="pre">df</span></code>, so <code class="docutils literal notranslate"><span class="pre">stocks</span></code> keeps its missing values. The mask <code class="docutils literal notranslate"><span class="pre">missing_open</span></code> is made before we fill, because afterwards we could no longer tell which rows were filled. <code class="docutils literal notranslate"><span class="pre">df[&quot;open&quot;].median()</span></code> is the median of the opening prices that are present, $101.23; the missing values are ignored. <code class="docutils literal notranslate"><span class="pre">fillna(...)</span></code> returns a new column with the gaps filled, and we must assign it back with <code class="docutils literal notranslate"><span class="pre">df[&quot;open&quot;]</span> <span class="pre">=</span> <span class="pre">...</span></code>. Without the assignment, nothing changes; we do not use <code class="docutils literal notranslate"><span class="pre">inplace</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">stocks</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">missing_open</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"open"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"open"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"open"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"open"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">())</span>
+<span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">missing_open</span><span class="p">,</span> <span class="p">[</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"ticker"</span><span class="p">,</span> <span class="s2">"open"</span><span class="p">]]</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>            date ticker    open
+16    2025-01-02    FDM  101.23
+195   2025-01-07   FBME  101.23
+466   2025-01-13    ROX  101.23
+610   2025-01-16    DYZ  101.23
+1034  2025-01-27   ESBS  101.23
+</pre></div>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your answer here</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="question-8-medium">
+<h3><span class="section-number">20.2.8. </span>Question 8 (Medium)<a class="headerlink" href="#question-8-medium" title="Link to this heading">#</a></h3>
+<p>Compute the average and the median of <code class="docutils literal notranslate"><span class="pre">open</span></code>. Which one is the better value to fill in for a missing opening price, and why?</p>
+<details class="yr-answer">
+<summary>Answer</summary>
+<p>Both <code class="docutils literal notranslate"><span class="pre">mean()</span></code> and <code class="docutils literal notranslate"><span class="pre">median()</span></code> ignore the missing values. The average is about $162.46, but the median, the middle opening price, is $101.23. A few stocks cost about $1,000, and those large prices pull the average up, far above a typical opening price. The median is barely moved by a few very large values, so it is the better guess for a missing price. Either way, it is only a guess, not the real price.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">stocks</span><span class="p">[</span><span class="s2">"open"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stocks</span><span class="p">[</span><span class="s2">"open"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">())</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>162.46330543933053
+101.23
+</pre></div>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your answer here</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="question-9-medium">
+<h3><span class="section-number">20.2.9. </span>Question 9 (Medium)<a class="headerlink" href="#question-9-medium" title="Link to this heading">#</a></h3>
+<p>Suppose a small table of stocks has a missing <code class="docutils literal notranslate"><span class="pre">sector</span></code>. Fill the missing sector with <code class="docutils literal notranslate"><span class="pre">&quot;Unknown&quot;</span></code>, and then replace <code class="docutils literal notranslate"><span class="pre">sector</span></code> with 0/1 dummy columns.</p>
+<details class="yr-answer">
+<summary>Answer</summary>
+<p>There is no median of text, so we fill with the word <code class="docutils literal notranslate"><span class="pre">&quot;Unknown&quot;</span></code>. As always, <code class="docutils literal notranslate"><span class="pre">fillna</span></code> returns a new column, so we assign it back. Filling first matters: if we went straight to <code class="docutils literal notranslate"><span class="pre">get_dummies</span></code>, the row with no sector would get 0 in every sector column, which looks like a real answer. Now <code class="docutils literal notranslate"><span class="pre">&quot;Unknown&quot;</span></code> is a category of its own, with its own dummy column, and it says honestly that we do not know. The spelling must match every time, or <code class="docutils literal notranslate"><span class="pre">&quot;Unknown&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;unknown&quot;</span></code> would become two categories.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">small</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"ticker"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"AYU"</span><span class="p">,</span> <span class="s2">"BNV"</span><span class="p">,</span> <span class="s2">"CRYT"</span><span class="p">,</span> <span class="s2">"DWN"</span><span class="p">],</span>
+    <span class="s2">"sector"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"pharm"</span><span class="p">,</span> <span class="s2">"tech"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"tech"</span><span class="p">],</span>
+<span class="p">})</span>
+<span class="n">small</span><span class="p">[</span><span class="s2">"sector"</span><span class="p">]</span> <span class="o">=</span> <span class="n">small</span><span class="p">[</span><span class="s2">"sector"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s2">"Unknown"</span><span class="p">)</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">get_dummies</span><span class="p">(</span><span class="n">small</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"sector"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>  ticker  sector_Unknown  sector_pharm  sector_tech
+0    AYU               0             1            0
+1    BNV               0             0            1
+2   CRYT               1             0            0
+3    DWN               0             0            1
+</pre></div>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your answer here</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="question-10-medium">
+<h3><span class="section-number">20.2.10. </span>Question 10 (Medium)<a class="headerlink" href="#question-10-medium" title="Link to this heading">#</a></h3>
+<p>Only 13 of the 1,200 rows have a missing value. For these data, is dropping those rows a good choice, or should we fill instead? When would filling be the better choice?</p>
+<details class="yr-answer">
+<summary>Answer</summary>
+<p>13 rows are about 1.1% of the 1,200 rows (the code multiplies by 100 to turn the fraction into a percent), so dropping them loses very little, and it makes up no values. Filling always invents a value, so we avoid it when we do not need it. Filling is better when dropping would throw away many rows. It is also the only choice for new data we must predict for: if such a stock has a missing <code class="docutils literal notranslate"><span class="pre">open</span></code>, we can fill it, but we cannot drop the stock.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="mi">13</span> <span class="o">/</span> <span class="mi">1200</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1.0833333333333335
+</pre></div>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your answer here</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="question-11-medium">
+<h3><span class="section-number">20.2.11. </span>Question 11 (Medium)<a class="headerlink" href="#question-11-medium" title="Link to this heading">#</a></h3>
+<p>Make dummy columns for both <code class="docutils literal notranslate"><span class="pre">sector</span></code> and <code class="docutils literal notranslate"><span class="pre">exchange</span></code>. Then add up each dummy column. What do the sums tell us?</p>
+<details class="yr-answer">
+<summary>Answer</summary>
+<p><code class="docutils literal notranslate"><span class="pre">get_dummies</span></code> makes four sector columns and two exchange columns. Each row has exactly one 1 among the sector columns and one 1 among the exchange columns, because each row has one sector and one exchange. So adding up a dummy column counts the rows with that value: 440 rows are <code class="docutils literal notranslate"><span class="pre">tech</span></code>, 660 are on the <code class="docutils literal notranslate"><span class="pre">nasdaq</span></code>, and so on. This works because <code class="docutils literal notranslate"><span class="pre">dtype=int</span></code> gave us 0s and 1s to add.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">get_dummies</span><span class="p">(</span><span class="n">stocks</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"sector"</span><span class="p">,</span> <span class="s2">"exchange"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">df</span><span class="p">[[</span><span class="s2">"sector_consumer"</span><span class="p">,</span> <span class="s2">"sector_energy"</span><span class="p">,</span> <span class="s2">"sector_pharm"</span><span class="p">,</span> <span class="s2">"sector_tech"</span><span class="p">,</span>
+    <span class="s2">"exchange_nasdaq"</span><span class="p">,</span> <span class="s2">"exchange_nyse"</span><span class="p">]]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sector_consumer    180
+sector_energy      360
+sector_pharm       220
+sector_tech        440
+exchange_nasdaq    660
+exchange_nyse      540
+dtype: int64
+</pre></div>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your answer here</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="question-12-medium">
+<h3><span class="section-number">20.2.12. </span>Question 12 (Medium)<a class="headerlink" href="#question-12-medium" title="Link to this heading">#</a></h3>
+<p>The columns <code class="docutils literal notranslate"><span class="pre">date</span></code> and <code class="docutils literal notranslate"><span class="pre">ticker</span></code> also hold text. How many different values does each one have? Why do we drop these two columns instead of making dummy columns for them, while we do make dummies for <code class="docutils literal notranslate"><span class="pre">sector</span></code> and <code class="docutils literal notranslate"><span class="pre">exchange</span></code>?</p>
+<details class="yr-answer">
+<summary>Answer</summary>
+<p><code class="docutils literal notranslate"><span class="pre">unique()</span></code> gives the different values, and <code class="docutils literal notranslate"><span class="pre">len(...)</span></code> counts them: 20 dates and 60 tickers. Dummy columns for them would add 80 columns that mostly say which day or which stock it was. That does not teach a general pattern, and a new stock would have no column of its own. <code class="docutils literal notranslate"><span class="pre">sector</span></code> and <code class="docutils literal notranslate"><span class="pre">exchange</span></code> have only four and two values, so their dummies are few and can say something general, such as how tech stocks move. So we drop <code class="docutils literal notranslate"><span class="pre">date</span></code> and <code class="docutils literal notranslate"><span class="pre">ticker</span></code> instead of leaving text in <code class="docutils literal notranslate"><span class="pre">X</span></code>, which a model cannot use.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">stocks</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">stocks</span><span class="p">[</span><span class="s2">"ticker"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()))</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>20
+60
+</pre></div>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your answer here</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="question-13-medium">
+<h3><span class="section-number">20.2.13. </span>Question 13 (Medium)<a class="headerlink" href="#question-13-medium" title="Link to this heading">#</a></h3>
+<p>Prepare the data in the dropping way, and choose <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> to predict <code class="docutils literal notranslate"><span class="pre">close</span></code>: drop the rows with missing values, drop <code class="docutils literal notranslate"><span class="pre">date</span></code> and <code class="docutils literal notranslate"><span class="pre">ticker</span></code>, and make dummies for <code class="docutils literal notranslate"><span class="pre">sector</span></code>, <code class="docutils literal notranslate"><span class="pre">exchange</span></code> and <code class="docutils literal notranslate"><span class="pre">news</span></code>. Print the shapes of <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p>
+<details class="yr-answer">
+<summary>Answer</summary>
+<p>We build <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> from the same <code class="docutils literal notranslate"><span class="pre">df</span></code>, after the dropping and the dummies, so they have the same rows in the same order: the first row of <code class="docutils literal notranslate"><span class="pre">X</span></code> goes with the first value of <code class="docutils literal notranslate"><span class="pre">y</span></code>, and so on. <code class="docutils literal notranslate"><span class="pre">X</span> <span class="pre">=</span> <span class="pre">df.drop(columns=&quot;close&quot;)</span></code> keeps <code class="docutils literal notranslate"><span class="pre">close</span></code> out of <code class="docutils literal notranslate"><span class="pre">X</span></code>. That matters: if <code class="docutils literal notranslate"><span class="pre">close</span></code> were in <code class="docutils literal notranslate"><span class="pre">X</span></code>, the model could just copy it and would learn nothing useful. <code class="docutils literal notranslate"><span class="pre">news</span></code> holds <code class="docutils literal notranslate"><span class="pre">True</span></code> and <code class="docutils literal notranslate"><span class="pre">False</span></code>, so <code class="docutils literal notranslate"><span class="pre">get_dummies</span></code> turns it into <code class="docutils literal notranslate"><span class="pre">news_False</span></code> and <code class="docutils literal notranslate"><span class="pre">news_True</span></code>. <code class="docutils literal notranslate"><span class="pre">X</span></code> has 1,187 rows and 9 predictor columns (<code class="docutils literal notranslate"><span class="pre">open</span></code>, four sector columns, two exchange columns and two news columns), and <code class="docutils literal notranslate"><span class="pre">y</span></code> has 1,187 values, one closing price for each row of <code class="docutils literal notranslate"><span class="pre">X</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">stocks</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"ticker"</span><span class="p">])</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">get_dummies</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"sector"</span><span class="p">,</span> <span class="s2">"exchange"</span><span class="p">,</span> <span class="s2">"news"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">"close"</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"close"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(1187, 9) (1187,)
+</pre></div>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your answer here</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="question-14-hard">
+<h3><span class="section-number">20.2.14. </span>Question 14 (Hard)<a class="headerlink" href="#question-14-hard" title="Link to this heading">#</a></h3>
+<p>Build <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> as in the question above, and then check that <code class="docutils literal notranslate"><span class="pre">X</span></code> is ready for a model: no missing values, only number columns, and the same number of rows as <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p>
+<details class="yr-answer">
+<summary>Answer</summary>
+<p>We check three things. <code class="docutils literal notranslate"><span class="pre">X.isna().sum().sum()</span></code> counts every missing value in <code class="docutils literal notranslate"><span class="pre">X</span></code>, and it is 0. <code class="docutils literal notranslate"><span class="pre">X.dtypes</span></code> shows only <code class="docutils literal notranslate"><span class="pre">float64</span></code> and <code class="docutils literal notranslate"><span class="pre">int64</span></code>, so no text column is left; one text column would make <code class="docutils literal notranslate"><span class="pre">fit</span></code> fail. And <code class="docutils literal notranslate"><span class="pre">X.shape[0]</span> <span class="pre">==</span> <span class="pre">y.shape[0]</span></code> checks that <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> have the same number of rows, 1,187. The count alone does not check the order, but here the order is right because both came from the same <code class="docutils literal notranslate"><span class="pre">df</span></code> and we did not sort one of them.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">stocks</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"ticker"</span><span class="p">])</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">get_dummies</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"sector"</span><span class="p">,</span> <span class="s2">"exchange"</span><span class="p">,</span> <span class="s2">"news"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">"close"</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"close"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">X</span><span class="o">.</span><span class="n">dtypes</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>True
+True
+open               float64
+sector_consumer      int64
+sector_energy        int64
+sector_pharm         int64
+sector_tech          int64
+exchange_nasdaq      int64
+exchange_nyse        int64
+news_False           int64
+news_True            int64
+dtype: object
+</pre></div>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your answer here</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="question-15-hard">
+<h3><span class="section-number">20.2.15. </span>Question 15 (Hard)<a class="headerlink" href="#question-15-hard" title="Link to this heading">#</a></h3>
+<p>Build <code class="docutils literal notranslate"><span class="pre">X</span></code> as above, turn it into a NumPy array with <code class="docutils literal notranslate"><span class="pre">to_numpy()</span></code>, and show the shape of the array and its first three rows. What does the first row say?</p>
+<details class="yr-answer">
+<summary>Answer</summary>
+<p><code class="docutils literal notranslate"><span class="pre">to_numpy()</span></code> drops the column names and the row labels and keeps only the numbers, in the same row and column order as <code class="docutils literal notranslate"><span class="pre">X</span></code>. So the shape is still 1,187 rows and 9 columns, but position is all we have: to know what a column means, we must remember the order of <code class="docutils literal notranslate"><span class="pre">X.columns</span></code>. Every value is a float, even the 0s and 1s, because an array holds one type. The first row is the first stock: it opened at $101.71, the 1 in <code class="docutils literal notranslate"><span class="pre">sector_pharm</span></code> says it is a pharm stock, the 1 in <code class="docutils literal notranslate"><span class="pre">exchange_nasdaq</span></code> says it is on the nasdaq, and the 1 in <code class="docutils literal notranslate"><span class="pre">news_True</span></code> says there was news that day.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">stocks</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"ticker"</span><span class="p">])</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">get_dummies</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"sector"</span><span class="p">,</span> <span class="s2">"exchange"</span><span class="p">,</span> <span class="s2">"news"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">"close"</span><span class="p">)</span>
+<span class="n">X_array</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">X_array</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="n">X_array</span><span class="p">[:</span><span class="mi">3</span><span class="p">]</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(1187, 9)
+array([[101.71,   0.  ,   0.  ,   1.  ,   0.  ,   1.  ,   0.  ,   0.  ,
+          1.  ],
+       [100.84,   0.  ,   0.  ,   1.  ,   0.  ,   0.  ,   1.  ,   1.  ,
+          0.  ],
+       [100.72,   0.  ,   0.  ,   0.  ,   1.  ,   1.  ,   0.  ,   1.  ,
+          0.  ]])
+</pre></div>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your answer here</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="question-16-hard">
+<h3><span class="section-number">20.2.16. </span>Question 16 (Hard)<a class="headerlink" href="#question-16-hard" title="Link to this heading">#</a></h3>
+<p>Prepare the data in the dropping way, choose <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> to predict <code class="docutils literal notranslate"><span class="pre">close</span></code>, and fit a <code class="docutils literal notranslate"><span class="pre">LinearRegression</span></code>.</p>
+<details class="yr-answer">
+<summary>Answer</summary>
+<p><code class="docutils literal notranslate"><span class="pre">fit(X,</span> <span class="pre">y)</span></code> is where the model learns: it looks at each row of <code class="docutils literal notranslate"><span class="pre">X</span></code> together with the matching <code class="docutils literal notranslate"><span class="pre">close</span></code> in <code class="docutils literal notranslate"><span class="pre">y</span></code> and works out numbers that turn <code class="docutils literal notranslate"><span class="pre">X</span></code> into a prediction. That only works because <code class="docutils literal notranslate"><span class="pre">X</span></code> is all numbers with nothing missing, and <code class="docutils literal notranslate"><span class="pre">close</span></code> itself is not in <code class="docutils literal notranslate"><span class="pre">X</span></code>. We end with <code class="docutils literal notranslate"><span class="pre">print(&quot;fit</span> <span class="pre">worked&quot;)</span></code> on purpose. A bare <code class="docutils literal notranslate"><span class="pre">model.fit(X,</span> <span class="pre">y)</span></code> as the last line would show a confusing box describing the model; that box is not an error, but it tells us little. The print just confirms that <code class="docutils literal notranslate"><span class="pre">fit</span></code> ran. It does not say the predictions are good.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">stocks</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"ticker"</span><span class="p">])</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">get_dummies</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"sector"</span><span class="p">,</span> <span class="s2">"exchange"</span><span class="p">,</span> <span class="s2">"news"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">"close"</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"close"</span><span class="p">]</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">LinearRegression</span><span class="p">()</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"fit worked"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>fit worked
+</pre></div>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your answer here</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="question-17-hard">
+<h3><span class="section-number">20.2.17. </span>Question 17 (Hard)<a class="headerlink" href="#question-17-hard" title="Link to this heading">#</a></h3>
+<p>Now prepare the data in the filling way, and fit a <code class="docutils literal notranslate"><span class="pre">LinearRegression</span></code> to predict <code class="docutils literal notranslate"><span class="pre">close</span></code>: fill the missing values of <code class="docutils literal notranslate"><span class="pre">open</span></code> with the median, make the dummies, and choose <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>. How many rows does the model learn from this time, and why do we still drop some rows?</p>
+<details class="yr-answer">
+<summary>Answer</summary>
+<p>The order matters. First we drop the 8 rows where <code class="docutils literal notranslate"><span class="pre">close</span></code> is missing, because <code class="docutils literal notranslate"><span class="pre">close</span></code> is the target and we never fill the target: a made-up closing price would teach the model a made-up answer. Then we fill the 5 missing values of <code class="docutils literal notranslate"><span class="pre">open</span></code> with the median, assigning the result back, so those rows stay. That is why the model learns from 1,192 rows this time instead of 1,187. As before, <code class="docutils literal notranslate"><span class="pre">close</span></code> is kept out of <code class="docutils literal notranslate"><span class="pre">X</span></code>, and <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> come from the same <code class="docutils literal notranslate"><span class="pre">df</span></code>, so their rows match.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">stocks</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"close"</span><span class="p">])</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"open"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"open"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"open"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">())</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"ticker"</span><span class="p">])</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">get_dummies</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"sector"</span><span class="p">,</span> <span class="s2">"exchange"</span><span class="p">,</span> <span class="s2">"news"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">"close"</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"close"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">LinearRegression</span><span class="p">()</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"fit worked"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(1192, 9) (1192,)
+fit worked
+</pre></div>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your answer here</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="question-18-challenge">
+<h3><span class="section-number">20.2.18. </span>Question 18 (Challenge)<a class="headerlink" href="#question-18-challenge" title="Link to this heading">#</a></h3>
+<p>Write a function <code class="docutils literal notranslate"><span class="pre">prepare(df)</span></code> that does the filling preparation of the question above on a DataFrame like <code class="docutils literal notranslate"><span class="pre">stocks</span></code> and returns <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>. Test it on <code class="docutils literal notranslate"><span class="pre">stocks</span></code>, and check that <code class="docutils literal notranslate"><span class="pre">X</span></code> has no missing value and that <code class="docutils literal notranslate"><span class="pre">stocks</span></code> itself did not change.</p>
+<details class="yr-answer">
+<summary>Answer</summary>
+<p>The function does the same steps as the question above, but on a copy, so the DataFrame we pass in does not change; that is why <code class="docutils literal notranslate"><span class="pre">stocks</span></code> still has its 13 missing values at the end. Inside the function, <code class="docutils literal notranslate"><span class="pre">df</span></code> is just our name for whatever table was passed in, and the function expects the same column names as <code class="docutils literal notranslate"><span class="pre">stocks</span></code>. <code class="docutils literal notranslate"><span class="pre">return</span> <span class="pre">X,</span> <span class="pre">y</span></code> returns two values, and <code class="docutils literal notranslate"><span class="pre">X,</span> <span class="pre">y</span> <span class="pre">=</span> <span class="pre">prepare(stocks)</span></code> unpacks them in that order; swapping the names would swap <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>. The shapes are (1192, 9) and (1192,), and the check that <code class="docutils literal notranslate"><span class="pre">X</span></code> has no missing value prints <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">prepare</span><span class="p">(</span><span class="n">df</span><span class="p">):</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"close"</span><span class="p">])</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">"open"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"open"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"open"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">())</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"ticker"</span><span class="p">])</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">get_dummies</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"sector"</span><span class="p">,</span> <span class="s2">"exchange"</span><span class="p">,</span> <span class="s2">"news"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">"close"</span><span class="p">)</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"close"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span>
+
+
+<span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">prepare</span><span class="p">(</span><span class="n">stocks</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stocks</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(1192, 9) (1192,)
+True
+13
+</pre></div>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your answer here</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2><span class="section-number">20.3. </span>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>The forms that we practiced:</p>
+<ul class="simple">
+<li><p><strong>Find missing values:</strong> <code class="docutils literal notranslate"><span class="pre">df.isna().sum()</span></code> counts them in each column, <code class="docutils literal notranslate"><span class="pre">df.isna().sum().sum()</span></code> counts them all,
+and <code class="docutils literal notranslate"><span class="pre">df.isna().any(axis=1)</span></code> gives a mask of the rows that have one.</p></li>
+<li><p><strong>Drop rows:</strong> <code class="docutils literal notranslate"><span class="pre">df.dropna()</span></code> drops every row with a missing value, and <code class="docutils literal notranslate"><span class="pre">df.dropna(subset=[&quot;close&quot;])</span></code> looks
+only at the columns in the list.</p></li>
+<li><p><strong>Fill values:</strong> <code class="docutils literal notranslate"><span class="pre">df[&quot;open&quot;]</span> <span class="pre">=</span> <span class="pre">df[&quot;open&quot;].fillna(df[&quot;open&quot;].median())</span></code> fills a number column with its median,
+and <code class="docutils literal notranslate"><span class="pre">df[&quot;sector&quot;]</span> <span class="pre">=</span> <span class="pre">df[&quot;sector&quot;].fillna(&quot;Unknown&quot;)</span></code> fills a text column. Always assign the result back.</p></li>
+<li><p><strong>Drop or fill:</strong> drop when few rows are affected, fill when many would go or when new data will have gaps
+too, and never fill the target.</p></li>
+<li><p><strong>Text to numbers:</strong> <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">=</span> <span class="pre">pd.get_dummies(df,</span> <span class="pre">columns=[&quot;sector&quot;,</span> <span class="pre">&quot;exchange&quot;],</span> <span class="pre">dtype=int)</span></code> makes one 0/1
+column for each value. Columns with very many values, such as <code class="docutils literal notranslate"><span class="pre">date</span></code> and <code class="docutils literal notranslate"><span class="pre">ticker</span></code>, are dropped instead.</p></li>
+<li><p><strong>Choose <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>:</strong> <code class="docutils literal notranslate"><span class="pre">X</span> <span class="pre">=</span> <span class="pre">df.drop(columns=&quot;close&quot;)</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">df[&quot;close&quot;]</span></code>, so the target is not in <code class="docutils literal notranslate"><span class="pre">X</span></code>.</p></li>
+<li><p><strong>Check <code class="docutils literal notranslate"><span class="pre">X</span></code>:</strong> <code class="docutils literal notranslate"><span class="pre">X.isna().sum().sum()</span> <span class="pre">==</span> <span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">X.dtypes</span></code> with numbers only, and <code class="docutils literal notranslate"><span class="pre">X.shape[0]</span> <span class="pre">==</span> <span class="pre">y.shape[0]</span></code>.
+<code class="docutils literal notranslate"><span class="pre">X.to_numpy()</span></code> shows the array that the model gets.</p></li>
+<li><p><strong>Fit:</strong> <code class="docutils literal notranslate"><span class="pre">model</span> <span class="pre">=</span> <span class="pre">LinearRegression()</span></code>, then <code class="docutils literal notranslate"><span class="pre">model.fit(X,</span> <span class="pre">y)</span></code>.</p></li>
+</ul>
+<!-- Meta Muse --></section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./chapters"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="13-preparing-data-for-ml.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">19. </span>Preparing data for machine learning</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="14-guided-project.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">21. </span>Guided project: delivery times</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-data">20.1. The data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#questions">20.2. Questions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-1-easy">20.2.1. Question 1 (Easy)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-2-easy">20.2.2. Question 2 (Easy)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-3-easy">20.2.3. Question 3 (Easy)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-4-easy">20.2.4. Question 4 (Easy)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-5-easy">20.2.5. Question 5 (Easy)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-6-easy">20.2.6. Question 6 (Easy)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-7-medium">20.2.7. Question 7 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-8-medium">20.2.8. Question 8 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-9-medium">20.2.9. Question 9 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-10-medium">20.2.10. Question 10 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-11-medium">20.2.11. Question 11 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-12-medium">20.2.12. Question 12 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-13-medium">20.2.13. Question 13 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-14-hard">20.2.14. Question 14 (Hard)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-15-hard">20.2.15. Question 15 (Hard)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-16-hard">20.2.16. Question 16 (Hard)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-17-hard">20.2.17. Question 17 (Hard)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-18-challenge">20.2.18. Question 18 (Challenge)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">20.3. Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Y. Rosenthal
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <div style="text-align: left;">
+  <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+    <img alt="Creative Commons License" style="border-width:0"
+         src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png" />
+  </a>
+  <br />
+  This work is licensed under a
+  <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+    Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License
+  </a>.
+</div>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
