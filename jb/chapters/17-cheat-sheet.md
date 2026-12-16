@@ -9,7 +9,9 @@ the appendix [*The datasets*](https://y-rosenthal.github.io/yr-pre-ml/chapters/1
 For the meaning of a word, see the appendix [*Glossary*](https://y-rosenthal.github.io/yr-pre-ml/chapters/20-glossary.html).
 
 > **In Thonny:** a notebook shows the value of the last line of a cell; a script shows only what you print. Write
-> `print(df.head())` where Colab needs only `df.head()`.
+> `print(df.head())` where Colab needs only `df.head()`. In Thonny's Shell, after `>>>`, you do not need `print()`.
+> An array looks different with `print()`: `[1 2 3]`, not `array([1, 2, 3])`. This is the same in Colab. The
+> chapter [*Colab, Thonny and other IDEs*](https://y-rosenthal.github.io/yr-pre-ml/chapters/00-colab-thonny-ides.html) explains why a script and the Shell differ.
 
 ## NumPy: creating arrays
 
