@@ -105,12 +105,28 @@ Chapter 11, [*Selecting with loc and iloc*](https://y-rosenthal.github.io/yr-pre
 | Form | Meaning |
 |---|---|
 | `df = df.set_index("store")` | Use a column as the row labels |
-| `df.loc["S3"]`, `df.loc["S3", "employees"]` | A row by its label; one value by row and column labels |
-| `df.loc[["S1", "S4"], ["city", "sales"]]` | Some rows and some columns, by labels |
-| `df.loc["S2":"S4"]` | Rows by labels, **including** the end |
-| `df.iloc[0]`, `df.iloc[0, 2]` | A row by its position; one value by positions |
-| `df.iloc[1:3]`, `df.iloc[:, 0:2]` | Rows by positions, **without** the end; the first two columns |
 | `df.loc["S3", "employees"] = 25` | Change one value |
+
+The forms that select rows and columns, side by side. All the forms on one line give the same result, for the table
+`stores` of the chapter (the columns are `city`, `region`, `employees` and `sales`, and the rows are `S1` to `S5`):
+
+| What you want | By label: `.loc` | By position: `.iloc` | Plain `df[...]` |
+|---|---|---|---|
+| One row | `df.loc["S3"]` | `df.iloc[2]` | — |
+| Several rows | `df.loc[["S1", "S3"]]` | `df.iloc[[0, 2]]` | — |
+| A range of rows | `df.loc["S1":"S3"]` | `df.iloc[0:3]` | `df[0:3]` (by position) |
+| The rows that match a condition | `df.loc[df["sales"] > 50000]` | `df.iloc[(df["sales"] > 50000).to_numpy()]` | `df[df["sales"] > 50000]` |
+| One column | `df.loc[:, "city"]` | `df.iloc[:, 0]` | `df["city"]` |
+| Several columns | `df.loc[:, ["city", "employees"]]` | `df.iloc[:, [0, 2]]` | `df[["city", "employees"]]` |
+| A range of columns | `df.loc[:, "city":"employees"]` | `df.iloc[:, 0:3]` | — |
+| One value | `df.loc["S3", "employees"]` | `df.iloc[2, 2]` | — |
+| Some rows **and** some columns | `df.loc[["S1", "S3"], ["city", "employees"]]` | `df.iloc[[0, 2], [0, 2]]` | — |
+
+- `:` alone means **all** the rows or all the columns. A dash means that there is no such form.
+- `.loc["S1":"S3"]` **includes** `S3`. `.iloc[0:3]` stops **before** position 3.
+- `df["city"]` is a Series; `df[["city"]]` is a DataFrame with one column. `df.loc["S3"]` is a Series;
+  `df.loc[["S3"]]` is a DataFrame with one row.
+- `df.at["S3", "employees"]` and `df.iat[2, 2]` also select one value, by label and by position.
 
 ## pandas: filtering rows
 
