@@ -93,6 +93,7 @@ Chapter 9, [*Reading and describing data*](https://y-rosenthal.github.io/yr-pre-
 |---|---|
 | `DATA_URL = "https://raw.githubusercontent.com/y-rosenthal/yr-pre-ml/main/data/"` | The address of the book's data folder (it opens nothing by itself: add a file name) |
 | `sales = pd.read_csv(DATA_URL + "sales.csv")` | Read a CSV file into a DataFrame |
+| `df.to_csv("cleaned.csv", index=False)` | Write a DataFrame to a CSV file; `index=False` leaves the row labels out |
 | `df.head()`, `df.head(10)`, `df.tail()` | The first 5 rows; the first 10; the last 5 |
 | `df.info()` | Rows, columns, non-null counts and dtypes (it prints itself) |
 | `df.describe()` | Count, mean, std, min, quartiles and max of the number columns |
@@ -231,3 +232,5 @@ for name, model in models:
 | `plot_tree(tree, feature_names=X.columns)`, then `plt.show()` | Draw a tree: yes goes left, and each leaf shows its prediction (`from sklearn.tree import plot_tree`) |
 | `print(export_text(tree, feature_names=X.columns))` | The same tree as text (`from sklearn.tree import export_text`) |
 | `model.intercept_`, `model.coef_` | The `a` and the `b` values that `LinearRegression` learned (chapter 2, [*What does a model learn?*](https://y-rosenthal.github.io/yr-pre-ml/chapters/02-what-a-model-learns.html)) |
+
+<!-- Meta Muse -->
