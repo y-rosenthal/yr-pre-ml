@@ -162,6 +162,8 @@ Decisions of the instructor of 2026-12-16 (the skill has the formats):
   missing value shows that they still work.
 - **One table shows all the forms of `loc`, `iloc` and plain brackets**, in the chapter *Selecting with loc and iloc*
   and in the cheat sheet. Change both together.
+- **Tables of the methods of `.str`, `.cat` and `.dt`** stand near the top of the chapter about text methods and
+  categorical data. When the chapter teaches another method, add it to its table.
 - **"Going deeper" sections** are collapsed `<details class="yr-deeper">` blocks, for explanations that the chapter does
   not need.
 - **Regular expressions are beyond the scope of the book:** `.str.contains()` always has `regex=False`.
