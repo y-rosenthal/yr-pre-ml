@@ -8,6 +8,9 @@ jb/_build/
 # Older files that are kept, not deleted yet (the owner's convention); git does not track them
 oldfiles/
 
+# Written by chapter 08 (to_csv) when the book builds or the chapter runs here (Meta Muse)
+jb/chapters/customers_copy.csv
+
 # Caches
 __pycache__/
 .ipynb_checkpoints/
