@@ -98,6 +98,21 @@ checks the rules that a script can check (its `--help` lists them).
    Do not use MyST directives (`:::{note}`, `{admonition}`) or `<div>` boxes: Colab shows them as raw text.
    The chapters before *Series and DataFrames* have an "In Thonny" box at the first cell whose last line shows a
    value.
+   **"Going deeper"** is a collapsed section, for an explanation that a curious student may want and that the
+   chapter does not need (the instructor, 2026-12-16). The student clicks on its title to open it. Keep the blank
+   lines, as in an answer:
+
+   ````markdown
+   <details class="yr-deeper">
+   <summary>Going deeper: why does <code>iloc</code> need <code>.to_numpy()</code> here?</summary>
+
+   The explanation, with code blocks if it needs them.
+
+   </details>
+   ````
+
+   Do not use the class `yr-answer` for it: the subjexts tutor does not see the answers, but it may see this text.
+   `tools/run_as_script.py` runs its `python` blocks, as it does for an answer.
 5. `## Summary`: a short list of what the chapter taught, with the code forms.
 6. `## Further reading` (optional): one to three links, never needed for the chapter.
 7. `## Practice questions`: about six to ten questions, in this order: Easy, Medium, Hard, and at most one
