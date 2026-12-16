@@ -188,6 +188,7 @@ Chapter 19, [*Preparing data for machine learning*](https://y-rosenthal.github.i
 | Form | Meaning |
 |---|---|
 | `df.isna().sum()` | The number of missing values in each column |
+| `df.convert_dtypes()` | Change columns to the nullable dtypes that fit them; missing values then print as `<NA>` (dates keep `NaT`, categorical columns keep `NaN`) |
 | `df[df.isna().any(axis=1)]` | The rows with at least one missing value |
 | `df = df.dropna()`, `df = df.dropna(subset=["age"])` | Drop the rows with a missing value (anywhere; in `age`) |
 | `df["age"] = df["age"].fillna(df["age"].median())` | Fill the missing numbers with the median |
