@@ -4,13 +4,13 @@ This book teaches the parts of NumPy and pandas that you need before machine lea
 further. None of them is needed for this book; use them when you want another explanation, more examples, or the
 next step.
 
-## NumPy (chapters 3 to 6)
+## NumPy (chapters 4 to 7)
 
 - **"NumPy: the absolute basics for beginners"**, in the NumPy documentation:
   <https://numpy.org/doc/stable/user/absolute_beginners.html>. A short tour of arrays: creating them, indexing,
   arithmetic and summaries along an axis. Good for a second explanation of what the chapters on arrays teach.
 
-## pandas (chapters 7 to 13)
+## pandas (chapters 8 to 14)
 
 - **The pandas "Getting started" tutorials**:
   <https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html>. Ten short lessons, each about one

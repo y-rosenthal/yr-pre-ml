@@ -12,12 +12,16 @@ checks the rules that a script can check (its `--help` lists them).
 
 ## Files
 
-- A chapter is a notebook, `jb/chapters/NN-short-name.ipynb`. **The number of a chapter on the website is the
-  number in its file name** (the instructor, 2026-12-21): `08-...` is chapter 8, and `08b-...` is chapter 8b.
-  Jupyter Book numbers the chapters without a letter itself. A page with a letter (an additions page, a review
-  page, a page added between two others) has its number in its title (`# 8b. Additions: ...`), and `jb/_toc.yml`
-  lists it in a part of its own that is not numbered, right after its chapter. So a new page never changes the
-  number of another chapter. `tools/check_notebooks.py` checks it. The notebook is the source: Colab opens it from GitHub, and the website is built from it.
+- A chapter is a notebook, `jb/chapters/NN-short-name.ipynb`. `NN` gives the order of the files; it is **not**
+  the chapter's number. Jupyter Book numbers the chapters itself, and `02b-decision-tree` is chapter 3, so from
+  there on a chapter's number is one more than its `NN`: `11-new-columns-and-sorting` is chapter 12.
+- **An Additions or Review page shows the number of its chapter and a letter** (the instructor, 2026-12-21, as
+  in yrThinkPython): `# 9b. Additions: ...`, `# 12b. Review: ...`, `# 12c. Additions: ...`, with the letters b,
+  c, ... in the order of `jb/_toc.yml`. The number is typed in the title, and `jb/_toc.yml` lists the page in a
+  part of its own that is not numbered and has no caption, right after its chapter. So these pages take no
+  number, and the chapters keep the numbers that they had when the book was made. The letter in a file name is
+  only for the order (`11b-review` is page 12b). `tools/check_notebooks.py` works the numbers out from
+  `jb/_toc.yml`, and checks the titles. The notebook is the source: Colab opens it from GitHub, and the website is built from it.
   A page with no code (cheat sheet, further reading) is a markdown file, `jb/chapters/NN-short-name.md`.
 - **Never rename a published page.** Colab links and subjexts marks use its address.
 - Every page is in `jb/_toc.yml`, in a part with a topic name.
@@ -40,8 +44,8 @@ checks the rules that a script can check (its `--help` lists them).
 - **No timing:** no dates, semesters, course sections or lecture numbers. Not "in Lecture 3", not "this week".
 - Write new text. **Never copy text** from McKinney's or VanderPlas's books (NoDerivatives licenses). The NumPy and
   pandas documentation (BSD) and Downey's *Elements of Data Science* (CC BY-NC-SA) may be adapted, with a link.
-- When the text gives a chapter's number, give the number in the file name ("Chapter 8b"), in the form
-  `Chapter 8b, [*Title*](link)`: `tools/check_notebooks.py` checks the number in this form. The title in a link has
+- When the text gives a chapter's number, give the number on the website ("Chapter 9b"), in the form
+  `Chapter 9b, [*Title*](link)`: `tools/check_notebooks.py` checks the number in this form. The title in a link has
   no number.
 - Name another chapter by its title in italics: "the chapter *Filtering rows*". Link the first mention of a
   title in each markdown cell (in each section of a `.md` page). Give the full website address, so that the link
@@ -58,7 +62,7 @@ checks the rules that a script can check (its `--help` lists them).
 
 ## The structure of a chapter
 
-1. **The first cell** (markdown): the title line `# Title` (no number; a page with a letter in its file name: `# 8b. Title`), a blank line, the Colab badge for this
+1. **The first cell** (markdown): the title line `# Title` (no number; an Additions or Review page: `# 9b. Additions: Topic`), a blank line, the Colab badge for this
    notebook, a blank line, the download link to the chapter's code for Thonny, a blank line, one or two sentences
    that say what the chapter is about, and the learning goals:
 

@@ -9,9 +9,10 @@ For each notebook (jb/chapters/*.ipynb):
   - valid JSON, nbformat 4.5 or later, a kernelspec;
   - every cell has an id of 8 hexadecimal characters, and the ids are different;
   - no stored outputs: every code cell has "outputs": [] and "execution_count": null;
-  - the first cell is markdown; its first line is "# TITLE". A page with a letter in its file name (08b-...) has
-    its number in the title ("# 8b. TITLE"), and jb/_toc.yml lists it in a part that is not numbered, so that
-    the number of every chapter is the number in its file name; no other notebook has a number in its title. It
+  - the first cell is markdown; its first line is "# TITLE". An Additions or Review page (a page in a part of
+    jb/_toc.yml that is not numbered and has no caption, right after its chapter) has its number in the title:
+    the number of its chapter and a letter b, c, ... in the order of jb/_toc.yml ("# 9b. TITLE"). No other
+    notebook has a number in its title: Jupyter Book numbers the chapters of the numbered parts. It
     has the "Open in Colab" badge with the link to this notebook on main (BADGE below), and the download link to the chapter's code for Thonny (SCRIPT_LINK
     below; tools/make_scripts.py writes that file, and the build puts it into the website);
   - portability (Colab-first, but the code also runs in Thonny): no line that starts with % or ! (except the
@@ -34,9 +35,9 @@ names a page that exists; a link to a data file on the website (SITE + "data/NAM
 on GitHub (DATA_VIEW + "NAME.csv") names a file in data/; the page is in jb/_toc.yml; every dollar sign in the text is written \\$ (the website
 and Colab show the text between two plain $ signs as a mathematical formula, so "$5 and $7" loses its dollar
 signs and its spaces). A dollar sign inside code (`...` or a ``` block) stays plain.
-A chapter number in the form "Chapter 8b, [*TITLE*](link to the page)" is the number in the page's file name.
-For jb/_toc.yml: every file that it names exists; a page with a letter in its file name is in a part that is not
-numbered, and the chapters 01 to 15 without a letter are in numbered parts.
+A chapter number in the form "Chapter 9b, [*TITLE*](link to the page)" is the page's number on the website (worked
+out from jb/_toc.yml; it is not the NN of the file name).
+For jb/_toc.yml: every file that it names exists.
 For the scripts in tools/ and data/: each has --help (it runs them with --help), except the files that are only
 imported (NO_HELP).
 """
@@ -52,7 +53,7 @@ CHAPTERS = ROOT / "jb" / "chapters"
 TOC = ROOT / "jb" / "_toc.yml"
 DATA_PREFIX = "https://raw.githubusercontent.com/y-rosenthal/yr-pre-ml/main/data/"
 SITE = "https://y-rosenthal.github.io/yr-pre-ml/"
-CHAPTER_NUMBER = re.compile(r"[Cc]hapter (\w+), \[\*[^*]+\*\]\(" + re.escape(SITE) + r"chapters/(\d\d[a-z]?)-[\w.-]+?\.html\)")
+CHAPTER_NUMBER = re.compile(r"[Cc]hapter (\w+), \[\*[^*]+\*\]\(" + re.escape(SITE) + r"chapters/([\w.-]+?)\.html\)")
 SITE_LINK = re.compile(re.escape(SITE) + r"chapters/([\w.-]+?)\.html")
 DATA_VIEW = "https://github.com/y-rosenthal/yr-pre-ml/blob/main/data/"
 DATA_LINK = re.compile("(?:" + re.escape(SITE + "data/") + "|" + re.escape(DATA_VIEW) + r")([\w.-]*\w)")
@@ -122,12 +123,12 @@ def check_notebook(path, problems):
     first_src = "".join(first.get("source", []))
     if first.get("cell_type") != "markdown" or not re.match(r"# \S", first_src):
         problems.append(f'{rel}: the first cell must be markdown and start with "# TITLE"')
-    lettered = re.match(r"(\d\d)([a-z])-", path.name)
+    number = chapter_numbers().get(path.stem, "")
     numbered_title = re.match(r"# (\d+[a-z]?)\. ", first_src)
-    if lettered:
-        number = str(int(lettered.group(1))) + lettered.group(2)
+    if number and not number.isdigit():
         if not numbered_title or numbered_title.group(1) != number:
-            problems.append(f'{rel}: the file name has a letter, so the title must start with "# {number}. "')
+            problems.append(f'{rel}: jb/_toc.yml makes this page {number}, so the title must start with '
+                            f'"# {number}. "')
     elif numbered_title:
         problems.append(f"{rel}: no number in the title (Jupyter Book numbers the chapter): "
                         f"{first_src.splitlines()[0]}")
@@ -235,13 +236,37 @@ def check_timing(rel, where, text, problems):
     for name in SITE_LINK.findall(text):
         if not any((CHAPTERS / (name + ext)).is_file() for ext in (".ipynb", ".md")):
             problems.append(f"{rel}: {where}the link to {SITE}chapters/{name}.html names no page in jb/chapters/")
-    for number, file_number in CHAPTER_NUMBER.findall(text):
-        if number != file_number.lstrip("0"):
-            problems.append(f"{rel}: {where}chapter {number} must be chapter {file_number.lstrip('0')}: the number "
-                            f"of a chapter is the number in its file name ({file_number}-...)")
+    for number, page in CHAPTER_NUMBER.findall(text):
+        right = chapter_numbers().get(page)
+        if right and number != right:
+            problems.append(f"{rel}: {where}chapter {number} must be chapter {right}: {page} is {right} on the "
+                            "website (jb/_toc.yml)")
     for name in DATA_LINK.findall(text):
         if not (ROOT / "data" / name).is_file():
             problems.append(f"{rel}: {where}the link to the data file {name} names no file in data/")
+
+
+def chapter_numbers():
+    """The number that each page of jb/chapters/ has on the website, from jb/_toc.yml: {"08b-...": "9b", ...}.
+    Jupyter Book counts the pages of the numbered parts 1, 2, 3, ... across the parts. The pages of a part that
+    is not numbered and has no caption, after a chapter, are that chapter's Additions and Review pages: they get
+    its number and a letter b, c, ... in order. A page with no number (an appendix) is not in the result."""
+    numbers, count, letter, numbered, caption = {}, 0, "b", False, True
+    for line in TOC.read_text(encoding="utf-8").split("\n"):
+        if line.startswith("- "):    # a new part
+            numbered, caption = False, False
+        if re.match(r"-?\s*caption:", line.strip()):
+            caption = True
+        if re.match(r"-?\s*numbered:\s*true\s*$", line.strip(), flags=re.IGNORECASE):
+            numbered = True
+        match = re.match(r"\s*-\s*file:\s*chapters/(\S+)\s*$", line)
+        if match and numbered:
+            count, letter = count + 1, "b"
+            numbers[match.group(1)] = str(count)
+        elif match and not caption and count:
+            numbers[match.group(1)] = str(count) + letter
+            letter = chr(ord(letter) + 1)
+    return numbers
 
 
 def toc_files():
@@ -257,18 +282,6 @@ def check_toc(pages, problems):
         name = page.relative_to(ROOT / "jb").with_suffix("").as_posix()
         if name not in listed:
             problems.append(f"{page.relative_to(ROOT).as_posix()}: not in jb/_toc.yml")
-    numbered = False    # is the part that holds the line numbered?
-    for line in TOC.read_text(encoding="utf-8").split("\n"):
-        if line.startswith("- "):
-            numbered = False
-        if re.match(r"\s*-?\s*numbered:\s*true\s*$", line, flags=re.IGNORECASE):
-            numbered = True
-        match = re.match(r"\s*-\s*file:\s*chapters/(\d\d)([a-z]?)-", line)
-        if match and match.group(2) and numbered:
-            problems.append(f"jb/_toc.yml: {line.strip()[8:]} has a letter in its name: put it in a part of its own "
-                            "that is not numbered, right after its chapter")
-        elif match and not match.group(2) and 1 <= int(match.group(1)) <= 15 and not numbered:
-            problems.append(f"jb/_toc.yml: {line.strip()[8:]} is a chapter: put it in a part with numbered: true")
 
 
 def check_help(problems):

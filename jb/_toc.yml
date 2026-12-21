@@ -7,12 +7,14 @@ parts:
   chapters:
   - file: subjexts-labels
 # One part for each topic, with topic names only: no lecture numbers or dates (docs/PLANNING-v001.qmd, D4).
-# The number of a chapter is the number in its file name (docs/PLANNING-v001.qmd, D10): 08-... is chapter 8, and
-# 08b-... is chapter 8b. Jupyter Book numbers the chapters of the numbered parts 1, 2, 3, ... across the parts. A page
-# with a letter in its file name (02b, 08b, 10b, ...) is in a part of its own that is NOT numbered and has no caption,
-# right after its chapter, and its title holds its number ("# 8b. Additions: ..."). So it takes no number, and the
-# numbers of the later chapters stay the same. The sidebar shows it under the caption of the part before it.
-# tools/check_notebooks.py checks all this. Never rename a published page.
+# Chapter numbers (docs/PLANNING-v001.qmd, D10). Jupyter Book numbers the chapters of the numbered parts 1, 2, 3, ...
+# across the parts. An "Additions" or "Review" page is NOT a numbered chapter: it is in a part of its own that is not
+# numbered and has no caption, right after its chapter, and its title holds its number: the number of that chapter
+# and a letter, b, c, ... in the order of this file ("# 9b. Additions: ..."). So it takes no number, and the numbers
+# of the chapters stay the same. The sidebar shows it under the caption of the part before it.
+# The number is NOT the NN of the file name. 02b-decision-tree is chapter 3, so from there on a chapter's number is
+# one more than its NN: 11-new-columns-and-sorting is chapter 12, and 11b-review is 12b. File names never change
+# (the Colab links and the subjexts marks use them). tools/check_notebooks.py checks the titles and the numbers.
 - caption: Using this book
   chapters:
   - file: chapters/00-colab-thonny-ides
@@ -21,7 +23,6 @@ parts:
   chapters:
   - file: chapters/01-first-ml-example
   - file: chapters/02-what-a-model-learns
-- chapters:
   - file: chapters/02b-decision-tree
 - caption: NumPy arrays
   numbered: true
