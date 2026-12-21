@@ -11,7 +11,8 @@ parts:
 # across the parts. An "Additions" or "Review" page is NOT a numbered chapter: it is in a part of its own that is not
 # numbered and has no caption, right after its chapter, and its title holds its number: the number of that chapter
 # and a letter, b, c, ... in the order of this file ("# 9b. Additions: ..."). So it takes no number, and the numbers
-# of the chapters stay the same. The sidebar shows it under the caption of the part before it.
+# of the chapters stay the same. The sidebar shows it under the caption of the part before it. Its sections get the
+# numbers 9b.1, 9b.2, ... from the extension jb/_ext/yr_section_numbers.py (jb/_config.yml loads it).
 # The number is NOT the NN of the file name. 02b-decision-tree is chapter 3, so from there on a chapter's number is
 # one more than its NN: 11-new-columns-and-sorting is chapter 12, and 11b-review is 12b. File names never change
 # (the Colab links and the subjexts marks use them). tools/check_notebooks.py checks the titles and the numbers.

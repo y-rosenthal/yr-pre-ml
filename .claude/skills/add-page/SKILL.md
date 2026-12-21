@@ -19,7 +19,8 @@ argument-hint: "[NN-short-name] [title]"
    structure of a chapter in the same part.
 3. **List it in `jb/_toc.yml`**. An Additions or Review page goes into a part of its own that is not numbered and
    has no caption, right after its chapter (the comment at the top of the file shows how; the pages 12b and 12c
-   share one such part). Every other page goes into the part of its topic (a part's caption names a topic, never a lecture or a
+   share one such part). The build numbers its sections (`12b.1.`) by itself. Every other page goes into the part
+   of its topic (a part's caption names a topic, never a lecture or a
    date). A data file that it needs goes into `data/make_data.py` (then `python data/make_data.py`), and its
    columns, its download link and its view link into `jb/chapters/18-datasets.md`.
 4. **Check it** (`check-notebooks` skill), and **build** the book (`build-book` skill). Look at the page.

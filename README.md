@@ -14,6 +14,7 @@ the same code in Thonny and in other Python editors.
 | Path | What it holds |
 |---|---|
 | `jb/_config.yml`, `jb/_toc.yml`, `jb/intro.md` | The Jupyter Book (v1) |
+| `jb/_ext/yr_section_numbers.py` | An extension for the build: it numbers the sections of the Additions and Review pages (`9b.1.`) |
 | `jb/chapters/NN-short-name.ipynb` | The chapters, one notebook each, with no stored outputs; `.md` pages for the appendices without code |
 | `data/` | The datasets (CSV files) and `make_data.py`, which makes them (except `stocks.csv`). The build copies the CSV files into the website (`data/NAME.csv`), for the book's download links. It also puts each chapter's code as a Python file for Thonny there (`scripts/NN-name.py`, written by `tools/make_scripts.py`) |
 | `tools/` | The checks (`check_notebooks.py`, `run_as_script.py`), the build (`build_book.sh`), `make_scripts.py`, which writes each chapter's code as a file for Thonny, and `nbtext.py` for drafting a chapter |

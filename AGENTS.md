@@ -56,6 +56,11 @@ rules here, outside the yrProject blocks. The shared rules below come from yrPro
 - **The rules of the chapters are in the `notebook-conventions` skill** (`.claude/skills/notebook-conventions/SKILL.md`):
   the audience, the style, the structure of a chapter, the answer and box formats, the Colab-first code that also
   runs in Thonny, pandas 2 and 3. Read it before you write or change a chapter.
+- **An Additions or Review page shows the number of its chapter and a letter** (`9b. Additions: ...`), and takes
+  no chapter number: the chapters keep the numbers 1 to 16. A chapter's number is not the number in its file name
+  (`02b-decision-tree` is chapter 3; `11b-review` is page 12b). Before you add such a page, follow the `add-page`
+  skill; the comment at the top of `jb/_toc.yml` shows where it goes. `tools/check_notebooks.py` refuses a wrong
+  title or place.
 - No exam questions in this public repository: they go to the private `yrQuestionBank` repository.
 - The package versions are Colab's, pinned in `requirements.txt` (`docs/PLANNING-v001.qmd`, D7).
 

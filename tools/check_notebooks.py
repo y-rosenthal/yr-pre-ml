@@ -12,7 +12,9 @@ For each notebook (jb/chapters/*.ipynb):
   - the first cell is markdown; its first line is "# TITLE". An Additions or Review page (a page in a part of
     jb/_toc.yml that is not numbered and has no caption, right after its chapter) has its number in the title:
     the number of its chapter and a letter b, c, ... in the order of jb/_toc.yml ("# 9b. TITLE"). No other
-    notebook has a number in its title: Jupyter Book numbers the chapters of the numbered parts. It
+    notebook has a number in its title: Jupyter Book numbers the chapters of the numbered parts. A page whose
+    title is "Additions: ..." or "Review: ..." must be such a page: in a numbered part it would take a chapter
+    number and move the numbers of all the later chapters. It
     has the "Open in Colab" badge with the link to this notebook on main (BADGE below), and the download link to the chapter's code for Thonny (SCRIPT_LINK
     below; tools/make_scripts.py writes that file, and the build puts it into the website);
   - portability (Colab-first, but the code also runs in Thonny): no line that starts with % or ! (except the
@@ -38,6 +40,8 @@ signs and its spaces). A dollar sign inside code (`...` or a ``` block) stays pl
 A chapter number in the form "Chapter 9b, [*TITLE*](link to the page)" is the page's number on the website (worked
 out from jb/_toc.yml; it is not the NN of the file name).
 For jb/_toc.yml: every file that it names exists.
+For jb/_config.yml: it loads the extension yr_section_numbers (jb/_ext/), which numbers the sections of the
+Additions and Review pages ("9b.1.").
 For the scripts in tools/ and data/: each has --help (it runs them with --help), except the files that are only
 imported (NO_HELP).
 """
@@ -60,6 +64,7 @@ DATA_LINK = re.compile("(?:" + re.escape(SITE + "data/") + "|" + re.escape(DATA_
 COLAB = "https://colab.research.google.com/github/y-rosenthal/yr-pre-ml/blob/main/jb/chapters/"
 BADGE = "[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](" + COLAB + "{name})"
 SCRIPT_LINK = '<a href="' + SITE + 'scripts/{stem}.py" download>'
+SECTION_NUMBERS = "yr_section_numbers: ./_ext"
 NO_HELP = {"tools/localdata/sitecustomize.py"}
 TIMING = re.compile(r"\b(lectures?|semesters?|(fall|spring|summer|winter)\s+(term\s+)?20\d\d)\b", re.IGNORECASE)
 FENCE = re.compile(r"[ \t>]*(`{3,}|~{3,})")
@@ -129,6 +134,13 @@ def check_notebook(path, problems):
         if not numbered_title or numbered_title.group(1) != number:
             problems.append(f'{rel}: jb/_toc.yml makes this page {number}, so the title must start with '
                             f'"# {number}. "')
+        if SECTION_NUMBERS not in (ROOT / "jb" / "_config.yml").read_text(encoding="utf-8"):
+            problems.append(f"jb/_config.yml: sphinx: local_extensions must load {SECTION_NUMBERS}, or the sections "
+                            f"of {rel} get no numbers")
+    elif re.match(r"# (\d+[a-z]?\. )?(Additions|Review):", first_src):
+        problems.append(f"{rel}: an Additions or Review page must not take a chapter number: in jb/_toc.yml, put it "
+                        "in a part of its own that is not numbered and has no caption, right after its chapter, "
+                        'and start its title with the number of that chapter and a letter ("# 9b. ")')
     elif numbered_title:
         problems.append(f"{rel}: no number in the title (Jupyter Book numbers the chapter): "
                         f"{first_src.splitlines()[0]}")

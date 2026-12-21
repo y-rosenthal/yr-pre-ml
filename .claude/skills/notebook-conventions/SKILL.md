@@ -21,7 +21,9 @@ checks the rules that a script can check (its `--help` lists them).
   part of its own that is not numbered and has no caption, right after its chapter. So these pages take no
   number, and the chapters keep the numbers that they had when the book was made. The letter in a file name is
   only for the order (`11b-review` is page 12b). `tools/check_notebooks.py` works the numbers out from
-  `jb/_toc.yml`, and checks the titles. The notebook is the source: Colab opens it from GitHub, and the website is built from it.
+  `jb/_toc.yml`, and checks the titles. It refuses an Additions or Review page in a numbered part.
+- The sections of such a page get their numbers (`9b.1.`, `9b.2.`) when the book is built, from the extension
+  `jb/_ext/yr_section_numbers.py`, which reads the number in the title. Do not type section numbers in headings. The notebook is the source: Colab opens it from GitHub, and the website is built from it.
   A page with no code (cheat sheet, further reading) is a markdown file, `jb/chapters/NN-short-name.md`.
 - **Never rename a published page.** Colab links and subjexts marks use its address.
 - Every page is in `jb/_toc.yml`, in a part with a topic name.
