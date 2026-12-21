@@ -61,6 +61,15 @@ sphinx:
     yr_section_numbers: ./_ext
   config:
     html_baseurl: https://y-rosenthal.github.io/yr-pre-ml/
+    # No bar across the top of the page. Without this setting, the theme (sphinx-book-theme 1.3.0 on
+    # pydata-sphinx-theme 0.17.1) puts a second search field into such a bar. The bar also holds a hidden button
+    # with the class primary-toggle, and the theme's script connects only the first button of that class. Then the
+    # button that the reader sees, the three lines at the top of the text, does not hide the sidebar. With the
+    # empty list, a page has one such button, and it works. The search field stays at the top of the sidebar.
+    # recursive_update (above) must stay true: it adds this option to the theme options that Jupyter Book sets.
+    # tools/build_book.sh checks the built home page.
+    html_theme_options:
+      navbar_persistent: []
     # subjexts (yrS4) teaching overlay: labels, margin lines and the panel on every page of the book.
     # The script comes from https://subjexts.github.io/, holds no key, fails silently, and does nothing
     # if the package is disabled on the platform. Comment the two lines out to remove it.

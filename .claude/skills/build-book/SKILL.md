@@ -34,6 +34,12 @@ tools/build_book.sh            # add --clean after a change to jb/_toc.yml or jb
   package weasyprint (`requirements.txt`) and, on Linux, the system library Pango (`--help` names the packages).
 - The result is `jb/_build/html/index.html`; a chapter is `jb/_build/html/chapters/NN-name.html`. To check that a
   change is there: `grep -c "a phrase" jb/_build/html/chapters/NN-name.html`.
+- Right after the build, the script checks that the home page has exactly one button with the class
+  `primary-toggle`, the button that hides the sidebar (the three lines at the top of the text). With two, the
+  theme's script connects only the hidden one, and the button that the reader sees does nothing. The option
+  `html_theme_options: navbar_persistent: []` in `jb/_config.yml` keeps it at one (`docs/PLANNING-v001.qmd`, D15).
+  If the check fails after a new theme version, read how that version makes its top bar, and test the button in
+  a browser at a wide and at a narrow window.
 - A full build takes about a minute. Never commit `jb/_build/` (git ignores it).
 
 Run the checks first (`check-notebooks` skill). Publishing is the `deploy-book` skill.
