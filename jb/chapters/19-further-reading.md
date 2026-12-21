@@ -10,7 +10,7 @@ next step.
   <https://numpy.org/doc/stable/user/absolute_beginners.html>. A short tour of arrays: creating them, indexing,
   arithmetic and summaries along an axis. Good for a second explanation of what the chapters on arrays teach.
 
-## pandas (chapters 8 to 14)
+## pandas (chapters 8 to 20)
 
 - **The pandas "Getting started" tutorials**:
   <https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html>. Ten short lessons, each about one
