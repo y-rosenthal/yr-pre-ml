@@ -16,6 +16,9 @@
 # Last, it writes the cheat sheet as a PDF into jb/_build/html/pdf/ (tools/make_cheat_sheet_pdf.py): the website
 # serves it at https://y-rosenthal.github.io/yr-pre-ml/pdf/cheat-sheet.pdf, the address of the link "Download the
 # cheat sheet as a PDF" on the cheat sheet page. A problem with the PDF fails the build.
+# Right after the build, it checks that the home page has exactly one button with the class primary-toggle, the
+# button that hides the sidebar: with two, the theme's script connects only the hidden one, and the button that
+# the reader sees does nothing (jb/_config.yml, navbar_persistent). Another count fails the build.
 set -euo pipefail
 case "${1:-}" in -h|--help) sed -n '2,/^[^#]/{/^#/s/^# \{0,1\}//p}' "$0"; exit 0 ;; esac
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -34,6 +37,8 @@ done
 export PYTHONPATH="$ROOT/tools/localdata${PYTHONPATH:+:$PYTHONPATH}"
 [ "$CLEAN" = 1 ] && "$JB" clean "$ROOT/jb"
 "$JB" build "$ROOT/jb" -W -n --keep-going
+TOGGLES="$(grep -o 'class="[^"]*primary-toggle' "$ROOT/jb/_build/html/intro.html" | wc -l)"
+[ "$TOGGLES" -eq 1 ] || { echo "build_book.sh: the home page has $TOGGLES buttons with the class primary-toggle, not 1: the button that hides the sidebar does not work (jb/_config.yml, navbar_persistent)" >&2; exit 1; }
 mkdir -p "$ROOT/jb/_build/html/data"
 cp "$ROOT"/data/*.csv "$ROOT/jb/_build/html/data/"
 PY="$VENV/bin/python"
