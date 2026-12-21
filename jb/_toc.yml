@@ -7,11 +7,15 @@ parts:
   chapters:
   - file: subjexts-labels
 # One part for each topic, with topic names only: no lecture numbers or dates (docs/PLANNING-v001.qmd, D4).
-# Jupyter Book numbers the chapters of the numbered parts 1, 2, 3, ... across the parts. The NN of a file name
-# gives the order of the files, not the chapter's number: 02b-decision-tree is chapter 3, and a page
-# between two others moves every later number. The cheat sheet (17-cheat-sheet.md) gives chapter numbers: correct them
-# when you add a page. Never rename a published page: a new page between two others gets a
-# letter (docs/PLANNING-v001.qmd, D10).
+# Chapter numbers (docs/PLANNING-v001.qmd, D10). Jupyter Book numbers the chapters of the numbered parts 1, 2, 3, ...
+# across the parts. An "Additions" or "Review" page is NOT a numbered chapter: it is in a part of its own that is not
+# numbered and has no caption, right after its chapter, and its title holds its number: the number of that chapter
+# and a letter, b, c, ... in the order of this file ("# 9b. Additions: ..."). So it takes no number, and the numbers
+# of the chapters stay the same. The sidebar shows it under the caption of the part before it. Its sections get the
+# numbers 9b.1, 9b.2, ... from the extension jb/_ext/yr_section_numbers.py (jb/_config.yml loads it).
+# The number is NOT the NN of the file name. 02b-decision-tree is chapter 3, so from there on a chapter's number is
+# one more than its NN: 11-new-columns-and-sorting is chapter 12, and 11b-review is 12b. File names never change
+# (the Colab links and the subjexts marks use them). tools/check_notebooks.py checks the titles and the numbers.
 - caption: Using this book
   chapters:
   - file: chapters/00-colab-thonny-ides
@@ -36,24 +40,31 @@ parts:
   chapters:
   - file: chapters/07-series-and-dataframes
   - file: chapters/08-reading-and-describing-data
-  # Meta Muse: additions chapters 08b, 11c
+- chapters:
   - file: chapters/08b-additions-missing-values
 - caption: "pandas: selecting and changing data"
   numbered: true
   chapters:
   - file: chapters/09-loc-and-iloc
   - file: chapters/10-filtering-rows
-  # Meta Muse: review chapters 10b, 11b, 12b, 13b
+- chapters:
   - file: chapters/10b-review
+- numbered: true
+  chapters:
   - file: chapters/11-new-columns-and-sorting
+- chapters:
   - file: chapters/11b-review
   - file: chapters/11c-additions-text-and-categorical
 - caption: "pandas: summarizing and preparing data"
   numbered: true
   chapters:
   - file: chapters/12-grouping-and-summarizing
+- chapters:
   - file: chapters/12b-review
+- numbered: true
+  chapters:
   - file: chapters/13-preparing-data-for-ml
+- chapters:
   - file: chapters/13b-review
 - caption: Putting it together
   numbered: true

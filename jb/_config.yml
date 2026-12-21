@@ -55,6 +55,10 @@ parse:
 sphinx:
   # Merge the settings below into the ones that Jupyter Book sets, instead of replacing them.
   recursive_update: true
+  # jb/_ext/yr_section_numbers.py numbers the sections of the Additions and Review pages ("9b.1.", "9b.2."): Sphinx
+  # numbers the sections only of the pages that it numbers itself (the comment at the top of jb/_toc.yml).
+  local_extensions:
+    yr_section_numbers: ./_ext
   config:
     html_baseurl: https://y-rosenthal.github.io/yr-pre-ml/
     # subjexts (yrS4) teaching overlay: labels, margin lines and the panel on every page of the book.

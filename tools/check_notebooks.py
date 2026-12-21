@@ -9,8 +9,13 @@ For each notebook (jb/chapters/*.ipynb):
   - valid JSON, nbformat 4.5 or later, a kernelspec;
   - every cell has an id of 8 hexadecimal characters, and the ids are different;
   - no stored outputs: every code cell has "outputs": [] and "execution_count": null;
-  - the first cell is markdown; its first line is "# TITLE"; it has the "Open in Colab" badge with the link to
-    this notebook on main (BADGE below), and the download link to the chapter's code for Thonny (SCRIPT_LINK
+  - the first cell is markdown; its first line is "# TITLE". An Additions or Review page (a page in a part of
+    jb/_toc.yml that is not numbered and has no caption, right after its chapter) has its number in the title:
+    the number of its chapter and a letter b, c, ... in the order of jb/_toc.yml ("# 9b. TITLE"). No other
+    notebook has a number in its title: Jupyter Book numbers the chapters of the numbered parts. A page whose
+    title is "Additions: ..." or "Review: ..." must be such a page: in a numbered part it would take a chapter
+    number and move the numbers of all the later chapters. It
+    has the "Open in Colab" badge with the link to this notebook on main (BADGE below), and the download link to the chapter's code for Thonny (SCRIPT_LINK
     below; tools/make_scripts.py writes that file, and the build puts it into the website);
   - portability (Colab-first, but the code also runs in Thonny): no line that starts with % or ! (except the
     first line %%expect_error of a cell tagged raises-exception), no
@@ -32,7 +37,11 @@ names a page that exists; a link to a data file on the website (SITE + "data/NAM
 on GitHub (DATA_VIEW + "NAME.csv") names a file in data/; the page is in jb/_toc.yml; every dollar sign in the text is written \\$ (the website
 and Colab show the text between two plain $ signs as a mathematical formula, so "$5 and $7" loses its dollar
 signs and its spaces). A dollar sign inside code (`...` or a ``` block) stays plain.
+A chapter number in the form "Chapter 9b, [*TITLE*](link to the page)" is the page's number on the website (worked
+out from jb/_toc.yml; it is not the NN of the file name).
 For jb/_toc.yml: every file that it names exists.
+For jb/_config.yml: it loads the extension yr_section_numbers (jb/_ext/), which numbers the sections of the
+Additions and Review pages ("9b.1.").
 For the scripts in tools/ and data/: each has --help (it runs them with --help), except the files that are only
 imported (NO_HELP).
 """
@@ -48,12 +57,14 @@ CHAPTERS = ROOT / "jb" / "chapters"
 TOC = ROOT / "jb" / "_toc.yml"
 DATA_PREFIX = "https://raw.githubusercontent.com/y-rosenthal/yr-pre-ml/main/data/"
 SITE = "https://y-rosenthal.github.io/yr-pre-ml/"
+CHAPTER_NUMBER = re.compile(r"[Cc]hapter (\w+), \[\*[^*]+\*\]\(" + re.escape(SITE) + r"chapters/([\w.-]+?)\.html\)")
 SITE_LINK = re.compile(re.escape(SITE) + r"chapters/([\w.-]+?)\.html")
 DATA_VIEW = "https://github.com/y-rosenthal/yr-pre-ml/blob/main/data/"
 DATA_LINK = re.compile("(?:" + re.escape(SITE + "data/") + "|" + re.escape(DATA_VIEW) + r")([\w.-]*\w)")
 COLAB = "https://colab.research.google.com/github/y-rosenthal/yr-pre-ml/blob/main/jb/chapters/"
 BADGE = "[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](" + COLAB + "{name})"
 SCRIPT_LINK = '<a href="' + SITE + 'scripts/{stem}.py" download>'
+SECTION_NUMBERS = "yr_section_numbers: ./_ext"
 NO_HELP = {"tools/localdata/sitecustomize.py"}
 TIMING = re.compile(r"\b(lectures?|semesters?|(fall|spring|summer|winter)\s+(term\s+)?20\d\d)\b", re.IGNORECASE)
 FENCE = re.compile(r"[ \t>]*(`{3,}|~{3,})")
@@ -117,6 +128,22 @@ def check_notebook(path, problems):
     first_src = "".join(first.get("source", []))
     if first.get("cell_type") != "markdown" or not re.match(r"# \S", first_src):
         problems.append(f'{rel}: the first cell must be markdown and start with "# TITLE"')
+    number = chapter_numbers().get(path.stem, "")
+    numbered_title = re.match(r"# (\d+[a-z]?)\. ", first_src)
+    if number and not number.isdigit():
+        if not numbered_title or numbered_title.group(1) != number:
+            problems.append(f'{rel}: jb/_toc.yml makes this page {number}, so the title must start with '
+                            f'"# {number}. "')
+        if SECTION_NUMBERS not in (ROOT / "jb" / "_config.yml").read_text(encoding="utf-8"):
+            problems.append(f"jb/_config.yml: sphinx: local_extensions must load {SECTION_NUMBERS}, or the sections "
+                            f"of {rel} get no numbers")
+    elif re.match(r"# (\d+[a-z]?\. )?(Additions|Review):", first_src):
+        problems.append(f"{rel}: an Additions or Review page must not take a chapter number: in jb/_toc.yml, put it "
+                        "in a part of its own that is not numbered and has no caption, right after its chapter, "
+                        'and start its title with the number of that chapter and a letter ("# 9b. ")')
+    elif numbered_title:
+        problems.append(f"{rel}: no number in the title (Jupyter Book numbers the chapter): "
+                        f"{first_src.splitlines()[0]}")
     if BADGE.format(name=path.name) not in first_src:
         problems.append(f"{rel}: the first cell has no Colab badge for this notebook: {BADGE.format(name=path.name)}")
     if SCRIPT_LINK.format(stem=path.stem) not in first_src:
@@ -221,9 +248,37 @@ def check_timing(rel, where, text, problems):
     for name in SITE_LINK.findall(text):
         if not any((CHAPTERS / (name + ext)).is_file() for ext in (".ipynb", ".md")):
             problems.append(f"{rel}: {where}the link to {SITE}chapters/{name}.html names no page in jb/chapters/")
+    for number, page in CHAPTER_NUMBER.findall(text):
+        right = chapter_numbers().get(page)
+        if right and number != right:
+            problems.append(f"{rel}: {where}chapter {number} must be chapter {right}: {page} is {right} on the "
+                            "website (jb/_toc.yml)")
     for name in DATA_LINK.findall(text):
         if not (ROOT / "data" / name).is_file():
             problems.append(f"{rel}: {where}the link to the data file {name} names no file in data/")
+
+
+def chapter_numbers():
+    """The number that each page of jb/chapters/ has on the website, from jb/_toc.yml: {"08b-...": "9b", ...}.
+    Jupyter Book counts the pages of the numbered parts 1, 2, 3, ... across the parts. The pages of a part that
+    is not numbered and has no caption, after a chapter, are that chapter's Additions and Review pages: they get
+    its number and a letter b, c, ... in order. A page with no number (an appendix) is not in the result."""
+    numbers, count, letter, numbered, caption = {}, 0, "b", False, True
+    for line in TOC.read_text(encoding="utf-8").split("\n"):
+        if line.startswith("- "):    # a new part
+            numbered, caption = False, False
+        if re.match(r"-?\s*caption:", line.strip()):
+            caption = True
+        if re.match(r"-?\s*numbered:\s*true\s*$", line.strip(), flags=re.IGNORECASE):
+            numbered = True
+        match = re.match(r"\s*-\s*file:\s*chapters/(\S+)\s*$", line)
+        if match and numbered:
+            count, letter = count + 1, "b"
+            numbers[match.group(1)] = str(count)
+        elif match and not caption and count:
+            numbers[match.group(1)] = str(count) + letter
+            letter = chr(ord(letter) + 1)
+    return numbers
 
 
 def toc_files():

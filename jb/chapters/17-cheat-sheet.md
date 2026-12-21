@@ -99,9 +99,25 @@ Chapter 9, [*Reading and describing data*](https://y-rosenthal.github.io/yr-pre-
 | `df.describe()` | Count, mean, std, min, quartiles and max of the number columns |
 | `df["region"].unique()`, `df["region"].nunique()` | The different values of a column; how many there are |
 
+## pandas: missing values
+
+Chapter 9b, [*Additions: missing values — NaN, NaT, and friends*](https://y-rosenthal.github.io/yr-pre-ml/chapters/08b-additions-missing-values.html).
+
+| Form | Meaning |
+|---|---|
+| `s.isna()`, `s.notna()` | `True` where a value is missing; `True` where a value is present. They find every kind of missing value |
+| `df.isna().sum()`, `df.notna().sum()` | The number of missing values in each column; the number of present values |
+| `s == np.nan` | Never finds a missing value: the answer is always `False`. Use `s.isna()` |
+| `np.nan`, `None`, `pd.NaT`, `pd.NA` | The missing value of a number column (`NaN`); Python's "nothing"; of a date column (`NaT`); of the nullable dtypes (`<NA>`) |
+| `s.astype("Int64")` | Whole numbers that can have missing values (capital `I`); without it, the column is `float64` |
+| `pd.Series([True, None], dtype="boolean")` | `True`/`False` values that can have missing values |
+| `df.convert_dtypes()` | Change columns to the nullable dtypes that fit them; missing values then print as `<NA>` (dates keep `NaT`, categorical columns keep `NaN`) |
+| `s.mean()`, `s.sum()` | They skip the missing values (but `s + 1` keeps them missing) |
+| `""`, `"NA"` (typed in the code), `np.inf` | **Not** missing: empty text, ordinary text, infinity. `read_csv` reads `NA` and an empty field in a file as missing |
+
 ## pandas: selecting with loc and iloc
 
-Chapter 11, [*Selecting with loc and iloc*](https://y-rosenthal.github.io/yr-pre-ml/chapters/09-loc-and-iloc.html).
+Chapter 10, [*Selecting with loc and iloc*](https://y-rosenthal.github.io/yr-pre-ml/chapters/09-loc-and-iloc.html).
 
 | Form | Meaning |
 |---|---|
@@ -131,7 +147,7 @@ The forms that select rows and columns, side by side. All the forms on one line 
 
 ## pandas: filtering rows
 
-Chapter 12, [*Filtering rows*](https://y-rosenthal.github.io/yr-pre-ml/chapters/10-filtering-rows.html).
+Chapter 11, [*Filtering rows*](https://y-rosenthal.github.io/yr-pre-ml/chapters/10-filtering-rows.html).
 
 | Form | Meaning |
 |---|---|
@@ -146,7 +162,7 @@ Chapter 12, [*Filtering rows*](https://y-rosenthal.github.io/yr-pre-ml/chapters/
 
 ## pandas: new columns and sorting
 
-Chapter 14, [*New columns and sorting*](https://y-rosenthal.github.io/yr-pre-ml/chapters/11-new-columns-and-sorting.html).
+Chapter 12, [*New columns and sorting*](https://y-rosenthal.github.io/yr-pre-ml/chapters/11-new-columns-and-sorting.html).
 
 | Form | Meaning |
 |---|---|
@@ -162,9 +178,31 @@ Chapter 14, [*New columns and sorting*](https://y-rosenthal.github.io/yr-pre-ml/
 | `df = df.reset_index(drop=True)` | Number the rows 0, 1, 2, ... again |
 | `sales.nlargest(5, "revenue")` | The 5 rows with the largest revenue |
 
+## pandas: text, categories and dates
+
+Chapter 12c, [*Additions: text methods and categorical data*](https://y-rosenthal.github.io/yr-pre-ml/chapters/11c-additions-text-and-categorical.html). The chapter has a table with an example of each form.
+
+| Form | Meaning |
+|---|---|
+| `s.str[:7]` | A slice of each text value |
+| `s.str.upper()`, `s.str.lower()`, `s.str.title()` | Capitals; lower case; a capital at the start of each word |
+| `s.str.strip()` | Remove the spaces at both ends |
+| `s.str.contains("X", regex=False)` | A mask: is this text anywhere in the value? Always write `regex=False` |
+| `s.str.startswith("A")`, `s.str.endswith("U")` | A mask: does the value start, or end, with this text? |
+| `s.str.replace("-", "/")` | Put one piece of text in place of another |
+| `s.str.split("-")`, `s.str.split("-").str.get(0)` | Cut each value into a list of pieces; the first piece of each list |
+| `s.str.len()`, `s.str.cat(other, sep=" ")` | The number of characters; join two text columns, row by row |
+| `s = s.astype("category")` | Make a categorical column: a fixed list of labels |
+| `s.cat.categories`, `s.cat.codes` | The list of labels; the position of each row's label in the list (no parentheses) |
+| `s.cat.rename_categories({"nyse": "NYSE"})`, `s.cat.add_categories(["amex"])` | Change the spelling of labels; add labels to the list |
+| `s.cat.reorder_categories([...], ordered=True)` | Put the labels in an order, for `<`, `>` and sorting |
+| `dates = pd.to_datetime(s)` | Turn date text into real dates |
+| `dates.dt.year`, `dates.dt.month`, `dates.dt.day` | The parts of each date, as numbers (no parentheses) |
+| `dates.dt.day_name()`, `dates.dt.month_name()` | The name of the weekday; the name of the month |
+
 ## pandas: grouping and charts
 
-Chapter 17, [*Grouping and summarizing*](https://y-rosenthal.github.io/yr-pre-ml/chapters/12-grouping-and-summarizing.html).
+Chapter 13, [*Grouping and summarizing*](https://y-rosenthal.github.io/yr-pre-ml/chapters/12-grouping-and-summarizing.html).
 
 | Form | Meaning |
 |---|---|
@@ -183,12 +221,11 @@ Chapter 17, [*Grouping and summarizing*](https://y-rosenthal.github.io/yr-pre-ml
 
 ## pandas: preparing data for machine learning
 
-Chapter 19, [*Preparing data for machine learning*](https://y-rosenthal.github.io/yr-pre-ml/chapters/13-preparing-data-for-ml.html).
+Chapter 14, [*Preparing data for machine learning*](https://y-rosenthal.github.io/yr-pre-ml/chapters/13-preparing-data-for-ml.html).
 
 | Form | Meaning |
 |---|---|
 | `df.isna().sum()` | The number of missing values in each column |
-| `df.convert_dtypes()` | Change columns to the nullable dtypes that fit them; missing values then print as `<NA>` (dates keep `NaT`, categorical columns keep `NaN`) |
 | `df[df.isna().any(axis=1)]` | The rows with at least one missing value |
 | `df = df.dropna()`, `df = df.dropna(subset=["age"])` | Drop the rows with a missing value (anywhere; in `age`) |
 | `df["age"] = df["age"].fillna(df["age"].median())` | Fill the missing numbers with the median |
@@ -202,7 +239,7 @@ Chapter 19, [*Preparing data for machine learning*](https://y-rosenthal.github.i
 
 ## The model code
 
-Chapter 1, [*A first machine-learning example*](https://y-rosenthal.github.io/yr-pre-ml/chapters/01-first-ml-example.html), and the projects of chapters 21 and 22. `X` and `y` must be ready:
+Chapter 1, [*A first machine-learning example*](https://y-rosenthal.github.io/yr-pre-ml/chapters/01-first-ml-example.html), and the projects of chapters 15 and 16. `X` and `y` must be ready:
 numbers only, no missing values.
 
 ```python

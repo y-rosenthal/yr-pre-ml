@@ -19,6 +19,8 @@ statements, functions and dictionaries. You need no statistics beyond an average
   masks, summaries, and two-dimensional arrays, the shape of the data that models use.
 - The three **pandas** parts teach tables of data: reading a file, describing it, selecting and filtering rows,
   making new columns, sorting, grouping, charts, and preparing data for a model.
+- Some chapters have a **Review** chapter after them, with more practice questions about stock prices. Two
+  **Additions** chapters go further into one topic each: missing values, and text, categories and dates.
 - **Putting it together** has two projects with new data: one guided, one on your own.
 - The **appendices** have the common errors and their fixes, a cheat sheet, the datasets, further reading, and a
   glossary of the words that the book uses.
