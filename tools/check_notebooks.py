@@ -42,6 +42,9 @@ out from jb/_toc.yml; it is not the NN of the file name).
 For jb/_toc.yml: every file that it names exists.
 For jb/_config.yml: it loads the extension yr_section_numbers (jb/_ext/), which numbers the sections of the
 Additions and Review pages ("9b.1.").
+For the cheat sheet (jb/chapters/17-cheat-sheet.md): it has the download link to its PDF (PDF_LINK below);
+tools/build_book.sh runs tools/make_cheat_sheet_pdf.py, which writes that file into the website; and every "## "
+section of the page is in SHEETS, the layout of the PDF in that script (and the other way around).
 For the scripts in tools/ and data/: each has --help (it runs them with --help), except the files that are only
 imported (NO_HELP).
 """
@@ -65,6 +68,9 @@ COLAB = "https://colab.research.google.com/github/y-rosenthal/yr-pre-ml/blob/mai
 BADGE = "[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](" + COLAB + "{name})"
 SCRIPT_LINK = '<a href="' + SITE + 'scripts/{stem}.py" download>'
 SECTION_NUMBERS = "yr_section_numbers: ./_ext"
+CHEAT_SHEET = CHAPTERS / "17-cheat-sheet.md"
+PDF_TOOL = "make_cheat_sheet_pdf.py"
+PDF_LINK = '<a href="' + SITE + 'pdf/cheat-sheet.pdf" download>'
 NO_HELP = {"tools/localdata/sitecustomize.py"}
 TIMING = re.compile(r"\b(lectures?|semesters?|(fall|spring|summer|winter)\s+(term\s+)?20\d\d)\b", re.IGNORECASE)
 FENCE = re.compile(r"[ \t>]*(`{3,}|~{3,})")
@@ -296,6 +302,24 @@ def check_toc(pages, problems):
             problems.append(f"{page.relative_to(ROOT).as_posix()}: not in jb/_toc.yml")
 
 
+def check_cheat_sheet_pdf(problems):
+    """The cheat sheet links to its PDF, the build writes the PDF, and the layout of the PDF has every section."""
+    rel = CHEAT_SHEET.relative_to(ROOT).as_posix()
+    if PDF_LINK not in CHEAT_SHEET.read_text(encoding="utf-8"):
+        problems.append(f"{rel}: no download link to the PDF of the cheat sheet: {PDF_LINK}...</a>")
+    if PDF_TOOL not in (ROOT / "tools" / "build_book.sh").read_text(encoding="utf-8"):
+        problems.append(f"tools/build_book.sh: it must run tools/{PDF_TOOL}, or the download link of {rel} opens "
+                        "no file")
+    sys.path.insert(0, str(ROOT / "tools"))
+    try:
+        import make_cheat_sheet_pdf       # its top level imports the standard library only
+        problems.extend(make_cheat_sheet_pdf.layout_problems())
+    except Exception as err:              # a mistake in SHEETS, for example a sheet without "sections"
+        problems.append(f"tools/{PDF_TOOL}: cannot check SHEETS against {rel} ({type(err).__name__}: {err})")
+    finally:
+        sys.path.pop(0)
+
+
 def check_help(problems):
     scripts = sorted(list((ROOT / "tools").rglob("*.py")) + list((ROOT / "tools").rglob("*.sh"))
                      + list((ROOT / "data").glob("*.py")))
@@ -327,6 +351,7 @@ def main(argv):
             check_timing(page.relative_to(ROOT).as_posix(), "", page.read_text(encoding="utf-8"), problems)
         check_toc(pages, problems)
         check_help(problems)
+        check_cheat_sheet_pdf(problems)
         check_timing("jb/intro.md", "", (ROOT / "jb" / "intro.md").read_text(encoding="utf-8"), problems)
     for nb in notebooks:
         check_notebook(nb, problems)

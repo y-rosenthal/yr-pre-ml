@@ -25,6 +25,14 @@ checks the rules that a script can check (its `--help` lists them).
 - The sections of such a page get their numbers (`9b.1.`, `9b.2.`) when the book is built, from the extension
   `jb/_ext/yr_section_numbers.py`, which reads the number in the title. Do not type section numbers in headings. The notebook is the source: Colab opens it from GitHub, and the website is built from it.
   A page with no code (cheat sheet, further reading) is a markdown file, `jb/chapters/NN-short-name.md`.
+- **The cheat sheet has a PDF to print** (the link "Download the cheat sheet as a PDF" under its title). The PDF
+  is not in the repository: `tools/make_cheat_sheet_pdf.py` writes it from `jb/chapters/17-cheat-sheet.md` when the
+  book is built. Change the page, never the PDF. A section of the page is `## Topic`, a line "Chapter N,
+  [*Title*](link)", then a table with the columns `Form` and `Meaning`. After you add, remove or rename a section,
+  change `SHEETS` in that script: it gives each page of the PDF its sections, its page direction, its columns and
+  its text size (`--help` explains it). `tools/check_notebooks.py` refuses a section that `SHEETS` does not have.
+  Then make the PDF and look at its pages (`build-book` skill): a line `note:` means that a sheet no longer fits
+  on one page.
 - **Never rename a published page.** Colab links and subjexts marks use its address.
 - Every page is in `jb/_toc.yml`, in a part with a topic name.
 - The notebooks have **no stored outputs** (`"outputs": []`, `"execution_count": null`). The build runs them.

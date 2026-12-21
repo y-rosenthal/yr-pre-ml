@@ -13,6 +13,9 @@
 # It also writes each chapter's code as a Python file for Thonny into jb/_build/html/scripts/
 # (tools/make_scripts.py): the website serves it at https://y-rosenthal.github.io/yr-pre-ml/scripts/NAME.py, the
 # address of the link "Download the code of this chapter for Thonny" in each chapter.
+# Last, it writes the cheat sheet as a PDF into jb/_build/html/pdf/ (tools/make_cheat_sheet_pdf.py): the website
+# serves it at https://y-rosenthal.github.io/yr-pre-ml/pdf/cheat-sheet.pdf, the address of the link "Download the
+# cheat sheet as a PDF" on the cheat sheet page. A problem with the PDF fails the build.
 set -euo pipefail
 case "${1:-}" in -h|--help) sed -n '2,/^[^#]/{/^#/s/^# \{0,1\}//p}' "$0"; exit 0 ;; esac
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -36,5 +39,6 @@ cp "$ROOT"/data/*.csv "$ROOT/jb/_build/html/data/"
 PY="$VENV/bin/python"
 [ -x "$PY" ] || PY="$(command -v python3 || command -v python)"
 "$PY" "$ROOT/tools/make_scripts.py" --out "$ROOT/jb/_build/html/scripts"
+"$PY" "$ROOT/tools/make_cheat_sheet_pdf.py" --out "$ROOT/jb/_build/html/pdf/cheat-sheet.pdf"
 echo "The book: $ROOT/jb/_build/html/index.html"
 [ "$OPEN" = 1 ] && xdg-open "$ROOT/jb/_build/html/index.html" >/dev/null 2>&1 || true
