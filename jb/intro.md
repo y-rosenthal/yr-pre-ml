@@ -22,8 +22,8 @@ statements, functions and dictionaries. You need no statistics beyond an average
 - Some chapters have a **Review** chapter after them, with more practice questions about stock prices. Two
   **Additions** chapters go further into one topic each: missing values, and text, categories and dates.
 - **Putting it together** has two projects with new data: one guided, one on your own.
-- The **appendices** have the common errors and their fixes, a cheat sheet, the datasets, further reading, and a
-  glossary of the words that the book uses.
+- The **appendices** have the common errors and their fixes, a cheat sheet (also as a PDF to print), the datasets,
+  further reading, and a glossary of the words that the book uses.
 
 ## How to use a chapter
 

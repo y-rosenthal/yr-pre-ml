@@ -61,6 +61,12 @@ rules here, outside the yrProject blocks. The shared rules below come from yrPro
   (`02b-decision-tree` is chapter 3; `11b-review` is page 12b). Before you add such a page, follow the `add-page`
   skill; the comment at the top of `jb/_toc.yml` shows where it goes. `tools/check_notebooks.py` refuses a wrong
   title or place.
+- **The cheat sheet's PDF** (the link "Download the cheat sheet as a PDF") is not in the repository:
+  `tools/make_cheat_sheet_pdf.py` writes it from `jb/chapters/17-cheat-sheet.md` when the book is built. Change the
+  page, not the PDF. The list `SHEETS` in that script gives each page of the PDF its sections, its page direction
+  (portrait or landscape), its columns and its text size. After you add, remove or rename a `## ` section of the
+  page, change `SHEETS` too: `tools/check_notebooks.py` refuses a section that it does not have
+  (`docs/PLANNING-v001.qmd`, D14).
 - No exam questions in this public repository: they go to the private `yrQuestionBank` repository.
 - The package versions are Colab's, pinned in `requirements.txt` (`docs/PLANNING-v001.qmd`, D7).
 

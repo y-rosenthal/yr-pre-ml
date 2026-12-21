@@ -37,6 +37,7 @@ GitHub Pages serves the new version a minute or two after the run.
 ```bash
 curl -s -o /dev/null -w "%{http_code}\n" https://y-rosenthal.github.io/yr-pre-ml/
 curl -s https://y-rosenthal.github.io/yr-pre-ml/chapters/NN-name.html | grep -c "a phrase you changed"
+curl -s -o /dev/null -w "%{http_code} %{content_type}\n" https://y-rosenthal.github.io/yr-pre-ml/pdf/cheat-sheet.pdf   # the cheat sheet's PDF
 ```
 
 After each publish, the subjexts scan learns the new pages and reports orphaned marks (the `subjexts` skill;

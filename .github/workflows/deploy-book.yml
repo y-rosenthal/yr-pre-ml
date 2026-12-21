@@ -2,7 +2,8 @@
 # GitHub Pages serves at https://y-rosenthal.github.io/yr-pre-ml/.
 # Runs on every push to main, and by hand from the Actions tab (workflow_dispatch).
 #   build-and-deploy: the checks with Colab's versions (requirements.txt), then the build, then the publish.
-#                     A failed check or a build warning stops it: nothing is published.
+#                     A failed check or a build warning stops it: nothing is published. The build also writes
+#                     each chapter's code file for Thonny and the cheat sheet's PDF into the website.
 #   newest-versions:  the Thonny and answers check with the newest numpy, pandas, scikit-learn and matplotlib
 #                     (students who install the newest versions). It does not stop the publish; a failure shows
 #                     what to fix.
@@ -34,6 +35,9 @@ jobs:
       - name: Install the packages of the book and the tools that build it
         run: pip install -r requirements.txt ghp-import
 
+      - name: Install Pango, the system library that weasyprint needs to write the cheat sheet's PDF
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
+
       - name: Static checks of the notebooks, the table of contents and the scripts
         run: python tools/check_notebooks.py
 
@@ -46,7 +50,7 @@ jobs:
       - name: Make each chapter's code file for Thonny (the download link of the chapter), and run it
         run: python tools/make_scripts.py --out jb/_build/scripts-check --check
 
-      - name: Build the HTML book (runs every notebook; a warning fails the build)
+      - name: Build the HTML book (runs every notebook; a warning fails the build), then the code files and the cheat sheet's PDF
         run: bash tools/build_book.sh
 
       - name: Publish to the gh-pages branch

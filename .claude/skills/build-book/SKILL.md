@@ -22,8 +22,16 @@ tools/build_book.sh            # add --clean after a change to jb/_toc.yml or jb
   `https://y-rosenthal.github.io/yr-pre-ml/data/NAME.csv`: the book's download links use that address. It also runs
   `tools/make_scripts.py`, which writes each chapter's code as a Python file for Thonny into
   `jb/_build/html/scripts/`: the link "Download the code of this chapter for Thonny" in each chapter uses
-  `https://y-rosenthal.github.io/yr-pre-ml/scripts/NN-name.py`. A plain `jb build jb` does neither, so build with
-  the script.
+  `https://y-rosenthal.github.io/yr-pre-ml/scripts/NN-name.py`. Last, it runs `tools/make_cheat_sheet_pdf.py`,
+  which writes the cheat sheet page as a PDF into `jb/_build/html/pdf/cheat-sheet.pdf`: the link "Download the
+  cheat sheet as a PDF" on that page uses `https://y-rosenthal.github.io/yr-pre-ml/pdf/cheat-sheet.pdf`. A plain
+  `jb build jb` does none of the three, so build with the script.
+- **The cheat sheet's PDF.** To make only the PDF (seconds): `.venv/bin/python tools/make_cheat_sheet_pdf.py`. It
+  prints `OK` and the number of pages. Each page of the PDF has its own page direction, columns and text size:
+  the list `SHEETS` in the script (its `--help` explains it). A line `note:` names a sheet that takes more than
+  one page: change `SHEETS`. To look at the pages as pictures:
+  `pdftoppm -r 110 -png jb/_build/html/pdf/cheat-sheet.pdf jb/_build/cheat-sheet-page`. The script needs the
+  package weasyprint (`requirements.txt`) and, on Linux, the system library Pango (`--help` names the packages).
 - The result is `jb/_build/html/index.html`; a chapter is `jb/_build/html/chapters/NN-name.html`. To check that a
   change is there: `grep -c "a phrase" jb/_build/html/chapters/NN-name.html`.
 - A full build takes about a minute. Never commit `jb/_build/` (git ignores it).

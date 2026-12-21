@@ -1,6 +1,8 @@
 # Cheat sheet
 
-The NumPy and pandas forms that this book teaches, on one page. Each table gives the forms of one chapter, with
+<a href="https://y-rosenthal.github.io/yr-pre-ml/pdf/cheat-sheet.pdf" download>Download the cheat sheet as a PDF</a> (to print it, or to keep it on your computer)
+
+The NumPy and pandas forms that this book teaches, in one place. Each table gives the forms of one chapter, with
 the chapter's number and title, and what each form means in one line. In the tables, `a` stands for a NumPy array,
 `s` for a pandas Series, `df` for a DataFrame, `mask` for a Boolean mask and `totals` for a grouped result, such as
 `sales.groupby("store")["revenue"].sum()`. `rename`, `drop`, `dropna`, `fillna`, `reset_index`, `sort_values` and

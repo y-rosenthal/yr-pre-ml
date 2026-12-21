@@ -10,3 +10,8 @@ matplotlib==3.10.0
 # The tools that build the book.
 jupyter-book<2
 ipykernel
+# weasyprint writes the cheat sheet's PDF (tools/make_cheat_sheet_pdf.py; the script also uses markdown-it-py and
+# PyYAML, which come with jupyter-book). One fixed version, so that the PDF has the same line breaks on every
+# computer and in the GitHub Action. On Linux it needs the system library Pango (the script's --help names the
+# packages).
+weasyprint==70.0

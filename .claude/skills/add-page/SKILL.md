@@ -25,7 +25,8 @@ argument-hint: "[NN-short-name] [title]"
    columns, its download link and its view link into `jb/chapters/18-datasets.md`.
 4. **Check it** (`check-notebooks` skill), and **build** the book (`build-book` skill). Look at the page.
 5. If the page changes the outline of the book, update "The book's content" in `docs/PLANNING-v001.qmd`, the
-   cheat sheet (`jb/chapters/17-cheat-sheet.md`) if it teaches new forms, the glossary
+   cheat sheet (`jb/chapters/17-cheat-sheet.md`) if it teaches new forms (a new section of the cheat sheet also
+   goes into `SHEETS` in `tools/make_cheat_sheet_pdf.py`, the layout of the cheat sheet's PDF), the glossary
    (`jb/chapters/20-glossary.md`) if it defines new words, and the list of the parts on the home page
    (`jb/intro.md`).
 6. **A new numbered chapter between two others** moves every later number, also the numbers in the titles of the

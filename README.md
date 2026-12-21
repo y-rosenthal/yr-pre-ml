@@ -16,8 +16,8 @@ the same code in Thonny and in other Python editors.
 | `jb/_config.yml`, `jb/_toc.yml`, `jb/intro.md` | The Jupyter Book (v1) |
 | `jb/_ext/yr_section_numbers.py` | An extension for the build: it numbers the sections of the Additions and Review pages (`9b.1.`) |
 | `jb/chapters/NN-short-name.ipynb` | The chapters, one notebook each, with no stored outputs; `.md` pages for the appendices without code |
-| `data/` | The datasets (CSV files) and `make_data.py`, which makes them (except `stocks.csv`). The build copies the CSV files into the website (`data/NAME.csv`), for the book's download links. It also puts each chapter's code as a Python file for Thonny there (`scripts/NN-name.py`, written by `tools/make_scripts.py`) |
-| `tools/` | The checks (`check_notebooks.py`, `run_as_script.py`), the build (`build_book.sh`), `make_scripts.py`, which writes each chapter's code as a file for Thonny, and `nbtext.py` for drafting a chapter |
+| `data/` | The datasets (CSV files) and `make_data.py`, which makes them (except `stocks.csv`). The build copies the CSV files into the website (`data/NAME.csv`), for the book's download links. It also puts each chapter's code as a Python file for Thonny there (`scripts/NN-name.py`, written by `tools/make_scripts.py`), and the cheat sheet as a PDF (`pdf/cheat-sheet.pdf`, written by `tools/make_cheat_sheet_pdf.py`) |
+| `tools/` | The checks (`check_notebooks.py`, `run_as_script.py`), the build (`build_book.sh`), `make_scripts.py`, which writes each chapter's code as a file for Thonny, `make_cheat_sheet_pdf.py`, which writes the cheat sheet page as a PDF to print (it holds the layout of the PDF's pages), and `nbtext.py` for drafting a chapter |
 | `.claude/skills/` | The procedures, for people and AI agents: `notebook-conventions` (the rules of the chapters), `check-notebooks`, `build-book`, `add-page`, `deploy-book`, and the yrProject skills |
 | `requirements.txt` | The Python packages: Colab's versions of the packages that the chapters use, and the tools that build the book |
 | `.github/workflows/deploy-book.yml` | Checks, builds and publishes the book to GitHub Pages on every push to `main` |
@@ -34,6 +34,11 @@ python3 -m venv .venv && .venv/bin/pip install --no-cache-dir -r requirements.tx
 .venv/bin/python tools/make_scripts.py --out jb/_build/scripts-check --check   # each chapter's code file for Thonny runs
 tools/build_book.sh                             # the website, in jb/_build/html/index.html
 ```
+
+`tools/build_book.sh` also writes the cheat sheet's PDF (`jb/_build/html/pdf/cheat-sheet.pdf`), with the package
+weasyprint. On Linux, weasyprint needs the system library Pango, which a desktop Ubuntu has
+(`sudo apt install libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0`). For macOS and Windows, see
+<https://doc.courtbouillon.org/weasyprint/stable/first_steps.html>.
 
 The `check-notebooks` and `build-book` skills give the details.
 

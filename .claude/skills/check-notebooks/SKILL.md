@@ -32,6 +32,9 @@ in its `--help`; the rules it checks are in the `notebook-conventions` skill.
   `jb/_build/scripts-check/` to see what the student gets. A line `None` in its output fails the check: a cell
   ends with a call that returns nothing, and its name goes into `RETURNS_NONE` in the script.
 - A `note:` line names a warning that a chapter's code printed. Change the code so that it prints no warning.
+- The static checks also check the cheat sheet's PDF without making it: the page has the download link, and each
+  `## ` section of `jb/chapters/17-cheat-sheet.md` is in `SHEETS`, the layout list of
+  `tools/make_cheat_sheet_pdf.py`. The build makes the PDF (`build-book` skill).
 - Then build the book (`build-book` skill): the build runs every notebook again, as Jupyter does.
 
 The GitHub Action runs the same checks before it publishes (`.github/workflows/deploy-book.yml`).
