@@ -19,6 +19,10 @@
 # Right after the build, it checks that the home page has exactly one button with the class primary-toggle, the
 # button that hides the sidebar: with two, the theme's script connects only the hidden one, and the button that
 # the reader sees does nothing (jb/_config.yml, navbar_persistent). Another count fails the build.
+# It also checks the answers. In the built chapters, every answer of the notebooks (<details class="yr-answer">) must
+# be a dropdown, no <details> block of an answer or of a "Going deeper" section may be left, and no code cell
+# "# Write your answer here" may show (jb/_ext/yr_answers.py makes the dropdowns and leaves the cells out;
+# jb/_static/yr.js and yr.css add and style their buttons). A difference fails the build.
 set -euo pipefail
 case "${1:-}" in -h|--help) sed -n '2,/^[^#]/{/^#/s/^# \{0,1\}//p}' "$0"; exit 0 ;; esac
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -39,6 +43,10 @@ export PYTHONPATH="$ROOT/tools/localdata${PYTHONPATH:+:$PYTHONPATH}"
 "$JB" build "$ROOT/jb" -W -n --keep-going
 TOGGLES="$(grep -o 'class="[^"]*primary-toggle' "$ROOT/jb/_build/html/intro.html" | wc -l)"
 [ "$TOGGLES" -eq 1 ] || { echo "build_book.sh: the home page has $TOGGLES buttons with the class primary-toggle, not 1: the button that hides the sidebar does not work (jb/_config.yml, navbar_persistent)" >&2; exit 1; }
+ANSWERS="$(cat "$ROOT"/jb/chapters/*.ipynb | grep -o 'details class=\\"yr-answer\\"' | wc -l || true)"
+DROPDOWNS="$(cat "$ROOT"/jb/_build/html/chapters/*.html | grep -o 'class="dropdown yr-answer admonition"' | wc -l || true)"
+LEFT="$(cat "$ROOT"/jb/_build/html/chapters/*.html | grep -c -e '<details class="yr-' -e '# Write your answer here' || true)"
+[ "$ANSWERS" -eq "$DROPDOWNS" ] && [ "$LEFT" -eq 0 ] || { echo "build_book.sh: the notebooks have $ANSWERS answers, and the built chapters have $DROPDOWNS answer dropdowns and $LEFT lines with a <details> block or a cell '# Write your answer here': jb/_ext/yr_answers.py did not change every answer (jb/_config.yml, local_extensions)" >&2; exit 1; }
 mkdir -p "$ROOT/jb/_build/html/data"
 cp "$ROOT"/data/*.csv "$ROOT/jb/_build/html/data/"
 PY="$VENV/bin/python"

@@ -61,6 +61,13 @@ rules here, outside the yrProject blocks. The shared rules below come from yrPro
   (`02b-decision-tree` is chapter 3; `11b-review` is page 12b). Before you add such a page, follow the `add-page`
   skill; the comment at the top of `jb/_toc.yml` shows where it goes. `tools/check_notebooks.py` refuses a wrong
   title or place.
+- **An answer looks different in the notebook and on the website.** In the notebook it is a
+  `<details class="yr-answer">` block, and a code cell `# Write your answer here` follows it, for the student in
+  Colab. On the website, the build makes it a closed dropdown with the buttons "Expand/Collapse", "Expand all" and
+  "Collapse all", the same as in yrThinkPython, and leaves the code cell out (the instructor, 2026-12-23). The
+  build does this, not the notebook: `jb/_ext/yr_answers.py`, `jb/_static/yr.js`, `jb/_static/yr.css`
+  (`docs/PLANNING-v001.qmd`, D16). Do not write MyST dropdowns in a notebook. On subjexts, the package's
+  `overlay.hide_from_tutor` must hold `.yr-answer`, or the tutor sees the answers.
 - **The cheat sheet's PDF** (the link "Download the cheat sheet as a PDF") is not in the repository:
   `tools/make_cheat_sheet_pdf.py` writes it from `jb/chapters/17-cheat-sheet.md` when the book is built. Change the
   page, not the PDF. The list `SHEETS` in that script gives each page of the PDF its sections, its page direction

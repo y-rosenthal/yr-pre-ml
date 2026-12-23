@@ -157,9 +157,20 @@ checks the rules that a script can check (its `--help` lists them).
    </details>
    ````
 
-   The code cell after it holds only `# Write your answer here`. Keep the blank lines exactly as shown: they let
-   the website and Colab format the text inside. On the website and in Colab the answer stays closed until the
-   student clicks "Answer". The subjexts tutor does not see the answers.
+   The code cell after it holds only `# Write your answer here`: in Colab, the student writes an answer there.
+   Keep the blank lines exactly as shown: they let the website and Colab format the text inside. On the website
+   and in Colab the answer stays closed until the student clicks "Answer". The subjexts tutor does not see the
+   answers.
+   **On the website, each answer and each "Going deeper" section is a closed dropdown** (the instructor,
+   2026-12-23: the same look and buttons as in yrThinkPython). It is a box with a title bar. The title bar has
+   the button "Expand/Collapse", and on an answer also "Expand all" and "Collapse all", which open or close all
+   the answers of the page. The website does not show the cells `# Write your answer here`: a reader cannot type
+   in them there. The build does both, and does not change the notebook: `jb/_ext/yr_answers.py` changes each
+   `<details>` block into a MyST dropdown and leaves the cells out, and `jb/_static/yr.js` and `jb/_static/yr.css`
+   add and style the buttons. So write `<details>` blocks in the notebooks, never a MyST dropdown: Colab shows a
+   MyST directive as raw text. When the text of a page names the empty cell, say "in Colab" ("in Colab, in the
+   empty cell under it"): the website has no such cell. `tools/build_book.sh` fails the build when a built
+   chapter has an answer that is not a dropdown.
    `tools/run_as_script.py` runs the code of every answer after the chapter's code, in a copy of the chapter's
    variables: an answer may use the chapter's variables, and must define everything else that it uses. An answer
    must not need the output of another answer.

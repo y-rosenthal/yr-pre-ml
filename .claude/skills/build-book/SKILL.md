@@ -40,6 +40,13 @@ tools/build_book.sh            # add --clean after a change to jb/_toc.yml or jb
   `html_theme_options: navbar_persistent: []` in `jb/_config.yml` keeps it at one (`docs/PLANNING-v001.qmd`, D15).
   If the check fails after a new theme version, read how that version makes its top bar, and test the button in
   a browser at a wide and at a narrow window.
+- The script also checks the answers in the built chapters: each answer of the notebooks
+  (`<details class="yr-answer">`) is a dropdown, no `<details>` block of an answer or of a "Going deeper" section
+  is left, and no cell `# Write your answer here` shows. `jb/_ext/yr_answers.py` makes the dropdowns when the book
+  is built, and `jb/_static/yr.js` and `jb/_static/yr.css` add and style their buttons ("Expand/Collapse",
+  "Expand all", "Collapse all"); `jb/_config.yml` loads the extension (`docs/PLANNING-v001.qmd`, D16). To test the
+  buttons, serve the built book (`.venv/bin/python -m http.server 8765 --directory jb/_build/html`) and open a
+  chapter in a browser: the buttons need the script of sphinx-togglebutton, which the build puts on every page.
 - A full build takes about a minute. Never commit `jb/_build/` (git ignores it).
 
 Run the checks first (`check-notebooks` skill). Publishing is the `deploy-book` skill.

@@ -76,6 +76,7 @@ file is now in `oldfiles/`, which git does not track. This document replaces it:
 | D13 | **The code of a chapter as a file for Thonny** (the instructor asked for it, 2026-12-09). The first cell of every chapter has the link "Download the code of this chapter for Thonny", under the Colab badge: `https://y-rosenthal.github.io/yr-pre-ml/scripts/NN-name.py`. The file is not in the repository: `tools/make_scripts.py` writes it from the notebook, and `tools/build_book.sh` runs that script after the build, so the file always matches the chapter. It runs in Thonny as it is: the code cells in order, the last expression of a cell inside `print()`, the statement that raises an error on purpose commented out, the setup cell of `%%expect_error` left out, the headings as comments, no answers. It reads the data from `DATA_URL`, as the chapter does | Decided 2026-12-09 |
 | D14 | **The cheat sheet as a PDF to print** (the instructor asked for it, 2026-12-21). The cheat sheet page has the link "Download the cheat sheet as a PDF": `https://y-rosenthal.github.io/yr-pre-ml/pdf/cheat-sheet.pdf`. The file is not in the repository: `tools/make_cheat_sheet_pdf.py` writes it from `jb/chapters/17-cheat-sheet.md`, and `tools/build_book.sh` runs that script after the build, so the PDF always has the words and the tables of the page. **Each page of the PDF has its own layout** (the instructor: a page direction that lets more fit on a page, or that makes the material easier to read): the list `SHEETS` in the script gives each group of sections its page direction, its number of columns, its text size and the width of the "Form" column. On 2026-12-21: six pages on letter paper. NumPy is one landscape page in two columns (short forms); *pandas: first steps* is the one portrait page (many rows with long explanations); the other pages are landscape in one column, so that a long form and its meaning are on one line, and the table of `loc`, `iloc` and plain brackets has its four columns side by side. A section that `SHEETS` does not name fails `tools/check_notebooks.py` and the build; a sheet that takes more than one page prints a line `note:`. The package is weasyprint, with one fixed version in `requirements.txt`; the fonts are the DejaVu fonts that matplotlib brings, so the PDF is the same on every computer. The GitHub Action installs the system library Pango for it | Decided 2026-12-21 |
 | D15 | **No bar across the top of the page, so that the button that hides the sidebar works** (the instructor reported on 2026-12-21 that the button did nothing, in Chrome on Ubuntu). The cause was the theme, not the book: with sphinx-book-theme 1.3.0 on pydata-sphinx-theme 0.17.1 (the versions that `jupyter-book<2` installs now), every page got a bar across the top with a second search field and a hidden button of the class `primary-toggle`. The theme's script connects only the first button of that class, the hidden one, so the button that the reader sees (the three lines at the top of the text) did nothing: on a wide screen it did not hide the sidebar, and on a phone it did not open it. The fix is one theme option in `jb/_config.yml`, `html_theme_options: navbar_persistent: []`: no bar, one button, and the search field stays at the top of the sidebar. `sphinx: recursive_update: true` must stay, or the option replaces the theme options that Jupyter Book sets. `tools/build_book.sh` fails the build when the home page does not have exactly one such button, because a new theme version can bring the fault back. Tested in headless Chrome at a wide and at a narrow window | Decided 2026-12-21 |
+| D16 | **On the website, an answer is a closed dropdown with buttons, as in yrThinkPython** (the instructor asked for it, 2026-12-23: the same colors and buttons as the Answer boxes of the yrThinkPython website, and no "# Write your answer here" boxes, which do nothing on a website). The notebooks do not change: an answer stays a `<details class="yr-answer">` block and a "Going deeper" section a `<details class="yr-deeper">` block, because Colab shows a MyST directive as raw text, and the cell `# Write your answer here` stays for the student in Colab. yrThinkPython changes copies of its notebooks before the build (`jb/prep_notebooks.py`); this book builds from the notebooks themselves, so the extension `jb/_ext/yr_answers.py` makes the same change to the text that Sphinx reads (the event `source-read`): each block becomes a MyST admonition with the classes `dropdown` and `yr-answer` (or `yr-deeper`), and each code cell that holds only `# Write your answer here` is left out. sphinx-togglebutton, which Jupyter Book installs, closes the dropdown. `jb/_static/yr.js` adds the buttons to its title bar: "Expand/Collapse" on every dropdown, and on each answer also "Expand all" and "Collapse all" (all the answers of the page). `jb/_static/yr.css` styles them in the primary color of the site. `tools/build_book.sh` fails the build when a built chapter has an answer that is not a dropdown, or shows such a cell. **subjexts:** an answer on the website is now a `div` with the class `yr-answer`, not a `details` element, so the package's `overlay.hide_from_tutor` must be `[".yr-answer"]` (yrS4, `packages/pre-ml.yml`, then `packages push`); with the older `details.yr-answer`, the tutor sees the answers. Tested in headless Chromium: the three buttons, and a click on the title bar | Decided 2026-12-23 |
 
 ## The book's content {#sec-content}
 
@@ -138,9 +139,10 @@ practice questions (Easy, Medium, Hard, Challenge) with collapsed answers; code 
 
 Two decisions of 2026-11-23, tested in a build (the skill has the formats):
 
-- **Answers are HTML `<details class="yr-answer">` blocks, not MyST dropdowns.** Colab shows a MyST directive
-  (`:::{admonition}`) as raw text, so students would see every answer at once. `<details>` stays closed on the
-  website and in Colab.
+- **Answers are HTML `<details class="yr-answer">` blocks in the notebooks, not MyST dropdowns.** Colab shows a
+  MyST directive (`:::{admonition}`) as raw text, so students would see every answer at once. `<details>` stays
+  closed in Colab. On the website, the build makes each block a closed dropdown with buttons, and leaves out the
+  cells `# Write your answer here` (D16, 2026-12-23).
 - **Boxes ("Try it", "Common mistake", "In Thonny", "Note") are markdown block quotes.** MyST admonitions show as raw
   text in Colab, and HTML admonitions do not format markdown in Colab.
 
@@ -167,7 +169,7 @@ Decisions of the instructor of 2026-12-16 (the skill has the formats):
 - **Tables of the methods of `.str`, `.cat` and `.dt`** stand near the top of the chapter about text methods and
   categorical data. When the chapter teaches another method, add it to its table.
 - **"Going deeper" sections** are collapsed `<details class="yr-deeper">` blocks, for explanations that the chapter does
-  not need.
+  not need. On the website, the build makes each one a closed dropdown, as it does for an answer (D16).
 - **Regular expressions are beyond the scope of the book:** `.str.contains()` always has `regex=False`.
 
 ## Step 0: the shared book tools (yrProject) {#sec-step0}
@@ -263,7 +265,7 @@ files in the yrS4 repository: **do them only with the instructor's OK**, or let 
 
 2. Check `packages/pre-ml.yml` against `packages/thinkpython.yml`: `generator: jupyter-book`;
    `license: CC-BY-NC-SA-4.0`; `source.repo: y-rosenthal/yr-pre-ml`; `source.local`; `source.toc: jb/_toc.yml`;
-   `overlay.hide_from_tutor: ["details.yr-answer"]` (the answers, @sec-writing); no `page_version_suffix`; `ai.tutor: true`. Commit that
+   `overlay.hide_from_tutor: [".yr-answer"]` (the answers, @sec-writing; since D16 an answer on the website is a `div` with that class, and `details.yr-answer` no longer matches it); no `page_version_suffix`; `ai.tutor: true`. Commit that
    one file in yrS4 by path.
 3. **(instructor runs)** `node cli/bin/yrS4.mjs packages push pre-ml`.
 4. **Sections.** The course sections must list the package, or students see only the instructor's own labels.
@@ -318,6 +320,8 @@ A later `yrProject.sh update` with yrProject's book tools can replace these copi
 |---|---|---|
 | `jb/_config.yml` | yrThinkPython `jb/_config.yml` | The license footer and the MyST extensions |
 | `.github/workflows/deploy-book.yml` | yrThinkPython `.github/workflows/deploy-book.yml` | Without its Think Python steps; installs `requirements.txt` |
+| `jb/_static/yr.js`, `jb/_static/yr.css` | yrThinkPython `jb/_static/yr.js`, `jb/_static/yr.css` | Only the part about the buttons of the dropdowns ("Expand/Collapse", "Expand all", "Collapse all"). Here the buttons are on every page, and an answer is known by its class `yr-answer`, not by its title (D16) |
+| `jb/_ext/yr_answers.py` | yrThinkPython `jb/prep_notebooks.py` (`details_to_dropdown`, `process_additions`) | The same change of a `<details>` block into a MyST dropdown, and the same leaving out of the student's empty code cells. There it changes copies of the notebooks before the build; here it is a Sphinx extension that changes the text that the build reads (D16) |
 | The setup cell that defines `%%expect_error` (the first code cell of each chapter that shows an error on purpose) | The cell magic `expect_error` in yrThinkPython `thinkpython.py` | Colab does not obey the tag `raises-exception`: its "Run all" stopped at the error. A cell that starts with `%%expect_error` shows its error, and "Run all" goes on. The code is in the notebook: nothing is downloaded (rules: `notebook-conventions` skill) |
 
 ## Later (not now) {#sec-later}

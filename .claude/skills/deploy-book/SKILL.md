@@ -38,7 +38,11 @@ GitHub Pages serves the new version a minute or two after the run.
 curl -s -o /dev/null -w "%{http_code}\n" https://y-rosenthal.github.io/yr-pre-ml/
 curl -s https://y-rosenthal.github.io/yr-pre-ml/chapters/NN-name.html | grep -c "a phrase you changed"
 curl -s -o /dev/null -w "%{http_code} %{content_type}\n" https://y-rosenthal.github.io/yr-pre-ml/pdf/cheat-sheet.pdf   # the cheat sheet's PDF
+curl -s https://y-rosenthal.github.io/yr-pre-ml/chapters/03-lists-and-arrays.html | grep -c 'class="dropdown yr-answer admonition"'   # the answers are dropdowns: 8
 ```
+
+The answers on the website are `div` elements with the class `yr-answer` (`docs/PLANNING-v001.qmd`, D16). The
+subjexts package must hide `.yr-answer` from the tutor (`overlay.hide_from_tutor` in yrS4's `packages/pre-ml.yml`).
 
 After each publish, the subjexts scan learns the new pages and reports orphaned marks (the `subjexts` skill;
 **the instructor runs** `node cli/bin/yrS4.mjs scan y-rosenthal/pre-ml` in yrS4).
