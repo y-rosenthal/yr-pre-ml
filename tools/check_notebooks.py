@@ -41,7 +41,9 @@ A chapter number in the form "Chapter 9b, [*TITLE*](link to the page)" is the pa
 out from jb/_toc.yml; it is not the NN of the file name).
 For jb/_toc.yml: every file that it names exists.
 For jb/_config.yml: it loads the extension yr_section_numbers (jb/_ext/), which numbers the sections of the
-Additions and Review pages ("9b.1.").
+Additions and Review pages ("9b.1."), and the extension yr_answers (jb/_ext/), which makes each answer a closed
+dropdown on the website; jb/_static/yr.js and jb/_static/yr.css, which add and style the buttons of the dropdowns,
+exist.
 For the cheat sheet (jb/chapters/17-cheat-sheet.md): it has the download link to its PDF (PDF_LINK below);
 tools/build_book.sh runs tools/make_cheat_sheet_pdf.py, which writes that file into the website; and every "## "
 section of the page is in SHEETS, the layout of the PDF in that script (and the other way around).
@@ -68,6 +70,7 @@ COLAB = "https://colab.research.google.com/github/y-rosenthal/yr-pre-ml/blob/mai
 BADGE = "[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](" + COLAB + "{name})"
 SCRIPT_LINK = '<a href="' + SITE + 'scripts/{stem}.py" download>'
 SECTION_NUMBERS = "yr_section_numbers: ./_ext"
+ANSWERS_EXT = "yr_answers: ./_ext"
 CHEAT_SHEET = CHAPTERS / "17-cheat-sheet.md"
 PDF_TOOL = "make_cheat_sheet_pdf.py"
 PDF_LINK = '<a href="' + SITE + 'pdf/cheat-sheet.pdf" download>'
@@ -320,6 +323,16 @@ def check_cheat_sheet_pdf(problems):
         sys.path.pop(0)
 
 
+def check_answer_dropdowns(problems):
+    """The build makes the answers dropdowns (jb/_ext/yr_answers.py), and the files of their buttons exist."""
+    if ANSWERS_EXT not in (ROOT / "jb" / "_config.yml").read_text(encoding="utf-8"):
+        problems.append(f"jb/_config.yml: sphinx: local_extensions must load {ANSWERS_EXT}, or the website shows the "
+                        "answers as plain <details> blocks, and the cells \"# Write your answer here\"")
+    for name in ("yr.js", "yr.css"):
+        if not (ROOT / "jb" / "_static" / name).is_file():
+            problems.append(f"jb/_static/{name}: missing: the dropdowns of the answers need it for their buttons")
+
+
 def check_help(problems):
     scripts = sorted(list((ROOT / "tools").rglob("*.py")) + list((ROOT / "tools").rglob("*.sh"))
                      + list((ROOT / "data").glob("*.py")))
@@ -352,6 +365,7 @@ def main(argv):
         check_toc(pages, problems)
         check_help(problems)
         check_cheat_sheet_pdf(problems)
+        check_answer_dropdowns(problems)
         check_timing("jb/intro.md", "", (ROOT / "jb" / "intro.md").read_text(encoding="utf-8"), problems)
     for nb in notebooks:
         check_notebook(nb, problems)
