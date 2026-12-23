@@ -1,0 +1,39 @@
+/* Styles for the website. Jupyter Book adds each CSS file in _static/ to every page of the book.
+   Adapted from yrThinkPython's jb/_static/yr.css (its part about the buttons of the dropdowns).
+
+   The buttons of the dropdowns (yr.js), in the primary color of the site (the color of the dropdown's title bar
+   and of the links): "Expand/Collapse" filled, on every dropdown; "Expand all" and "Collapse all" outlined, on
+   each answer. The hint "Click to show" of sphinx-togglebutton is not shown on these dropdowns; the chevron at
+   the right stays. */
+.admonition.yr-dd button.toggle-button::before {
+  content: none;
+}
+
+span.yr-dd-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35em;
+  margin-left: 0.75em;
+  vertical-align: middle;
+}
+
+button.yr-dd-button {
+  padding: 0.1em 0.6em;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--pst-color-primary, #3b82f6);
+  background: var(--pst-color-background, #fff);
+  border: 1px solid var(--pst-color-primary, #3b82f6);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button.yr-dd-button.yr-dd-main {
+  color: #fff;
+  background: var(--pst-color-primary, #3b82f6);
+}
+
+button.yr-dd-button:hover {
+  filter: brightness(1.15);
+}

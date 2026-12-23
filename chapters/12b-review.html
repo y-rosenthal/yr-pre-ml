@@ -1,0 +1,1142 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>13b. Review: grouping and summarizing &#8212; What is Machine Learning?</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/yr.css?v=f480fce3" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'chapters/12b-review';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script data-package="y-rosenthal/pre-ml" defer="defer" src="https://subjexts.github.io/overlay/v1/yrS4.js"></script>
+    <script src="../_static/yr.js?v=00476974"></script>
+    <link rel="canonical" href="https://y-rosenthal.github.io/yr-pre-ml/chapters/12b-review.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="14. Preparing data for machine learning" href="13-preparing-data-for-ml.html" />
+    <link rel="prev" title="13. Grouping and summarizing" href="12-grouping-and-summarizing.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">What is Machine Learning?</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    What is Machine Learning?
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Table of contents by label</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../subjexts-labels.html">Table of contents by label</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Using this book</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="00-colab-thonny-ides.html">Colab, Thonny and other IDEs</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Why NumPy and pandas?</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01-first-ml-example.html">1. A first machine-learning example</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-what-a-model-learns.html">2. What does a model learn?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02b-decision-tree.html">3. Inside a decision tree</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">NumPy arrays</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="03-lists-and-arrays.html">4. From lists to NumPy arrays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-indexing-and-arithmetic.html">5. Indexing, slicing and arithmetic</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Working with arrays</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="05-boolean-masks.html">6. Comparisons and Boolean masks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-two-dimensional-arrays.html">7. Two-dimensional arrays</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">pandas: first steps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="07-series-and-dataframes.html">8. Series and DataFrames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-reading-and-describing-data.html">9. Reading and describing data</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="08b-additions-missing-values.html">9b. Additions: missing values — NaN, NaT, and friends</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">pandas: selecting and changing data</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="09-loc-and-iloc.html">10. Selecting with loc and iloc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-filtering-rows.html">11. Filtering rows</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="10b-review.html">11b. Review: filtering rows</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="11-new-columns-and-sorting.html">12. New columns and sorting</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="11b-review.html">12b. Review: new columns and sorting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11c-additions-text-and-categorical.html">12c. Additions: text methods and categorical data</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">pandas: summarizing and preparing data</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="12-grouping-and-summarizing.html">13. Grouping and summarizing</a></li>
+</ul>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">13b. Review: grouping and summarizing</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="13-preparing-data-for-ml.html">14. Preparing data for machine learning</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="13b-review.html">14b. Review: preparing data for ML</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Putting it together</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="14-guided-project.html">15. Guided project: delivery times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="15-independent-project.html">16. Independent project: advertising and sales</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendices</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="16-common-errors.html">Common errors and how to fix them</a></li>
+<li class="toctree-l1"><a class="reference internal" href="17-cheat-sheet.html">Cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18-datasets.html">The datasets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="19-further-reading.html">Further reading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20-glossary.html">Glossary</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/y-rosenthal/yr-pre-ml/blob/main/jb/chapters/12b-review.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+<a href="https://github.com/y-rosenthal/yr-pre-ml" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/chapters/12b-review.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>13b. Review: grouping and summarizing</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-data">13b.1. The data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#questions">13b.2. Questions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-1-easy">13b.2.1. Question 1 (Easy)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-2-easy">13b.2.2. Question 2 (Easy)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-3-easy">13b.2.3. Question 3 (Easy)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-4-easy">13b.2.4. Question 4 (Easy)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-5-easy">13b.2.5. Question 5 (Easy)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-6-medium">13b.2.6. Question 6 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-7-medium">13b.2.7. Question 7 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-8-medium">13b.2.8. Question 8 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-9-medium">13b.2.9. Question 9 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-10-medium">13b.2.10. Question 10 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-11-medium">13b.2.11. Question 11 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-12-medium">13b.2.12. Question 12 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-13-hard">13b.2.13. Question 13 (Hard)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-14-hard">13b.2.14. Question 14 (Hard)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-15-hard">13b.2.15. Question 15 (Hard)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-16-hard">13b.2.16. Question 16 (Hard)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-17-challenge">13b.2.17. Question 17 (Challenge)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">13b.3. Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="b-review-grouping-and-summarizing">
+<h1>13b. Review: grouping and summarizing<a class="headerlink" href="#b-review-grouping-and-summarizing" title="Link to this heading">#</a></h1>
+<p><a class="reference external" href="https://colab.research.google.com/github/y-rosenthal/yr-pre-ml/blob/main/jb/chapters/12b-review.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></p>
+<p><a href="https://y-rosenthal.github.io/yr-pre-ml/scripts/12b-review.py" download>Download the code of this chapter for Thonny</a> (a <code class="docutils literal notranslate"><span class="pre">.py</span></code> file)</p>
+<p>This chapter is extra practice with the ideas from
+<a class="reference external" href="https://y-rosenthal.github.io/yr-pre-ml/chapters/12-grouping-and-summarizing.html"><em>Grouping and summarizing</em></a>:
+counting values, splitting the data into groups, and computing one number
+for each group. The questions use the stock data below, so every answer
+compares groups of stocks, or groups of days, with each other.</p>
+<p><strong>In this chapter, you will learn to:</strong></p>
+<ul class="simple">
+<li><p>Count how many rows fall in each group with <code class="docutils literal notranslate"><span class="pre">value_counts()</span></code> and <code class="docutils literal notranslate"><span class="pre">size()</span></code>;</p></li>
+<li><p>Summarize a number column for each group with <code class="docutils literal notranslate"><span class="pre">groupby()</span></code>, using <code class="docutils literal notranslate"><span class="pre">mean()</span></code>, <code class="docutils literal notranslate"><span class="pre">sum()</span></code>, and <code class="docutils literal notranslate"><span class="pre">count()</span></code>;</p></li>
+<li><p>Sort a grouped result, group by two columns, and compute several summaries at once with <code class="docutils literal notranslate"><span class="pre">agg()</span></code>;</p></li>
+<li><p>Turn a grouped result back into a DataFrame with <code class="docutils literal notranslate"><span class="pre">reset_index()</span></code>, and draw bar and line charts of grouped values;</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">DATA_URL</span> <span class="o">=</span> <span class="s2">"https://raw.githubusercontent.com/y-rosenthal/yr-pre-ml/main/data/"</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="the-data">
+<h2><span class="section-number">13b.1. </span>The data<a class="headerlink" href="#the-data" title="Link to this heading">#</a></h2>
+<p>The data has one row for each stock on each day: 60 fictitious
+stocks over 20 trading days in January 2025, so 1,200 rows in all. The
+columns are <code class="docutils literal notranslate"><span class="pre">date</span></code>, <code class="docutils literal notranslate"><span class="pre">ticker</span></code> (the stock’s short code), <code class="docutils literal notranslate"><span class="pre">exchange</span></code>
+(<code class="docutils literal notranslate"><span class="pre">&quot;nasdaq&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;nyse&quot;</span></code>), <code class="docutils literal notranslate"><span class="pre">sector</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;tech&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;energy&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;pharm&quot;</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">&quot;consumer&quot;</span></code>), the <code class="docutils literal notranslate"><span class="pre">open</span></code> and <code class="docutils literal notranslate"><span class="pre">close</span></code> prices for the day, and <code class="docutils literal notranslate"><span class="pre">news</span></code>,
+which is <code class="docutils literal notranslate"><span class="pre">True</span></code> on the 281 rows where there was news about that stock
+that day. A few prices are missing. Each stock stays in the same sector
+and on the same exchange for all 20 days.</p>
+<blockquote>
+<div><p><strong>Note:</strong> the data file: <a class="reference external" href="https://y-rosenthal.github.io/yr-pre-ml/data/stocks.csv">download stocks.csv</a>, or <a class="reference external" href="https://github.com/y-rosenthal/yr-pre-ml/blob/main/data/stocks.csv">view stocks.csv on GitHub</a> as a table.</p>
+</div></blockquote>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">stocks</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">DATA_URL</span> <span class="o">+</span> <span class="s2">"stocks.csv"</span><span class="p">)</span>
+<span class="n">stocks</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>date</th>
+      <th>ticker</th>
+      <th>exchange</th>
+      <th>sector</th>
+      <th>open</th>
+      <th>close</th>
+      <th>news</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>2025-01-02</td>
+      <td>AYU</td>
+      <td>nasdaq</td>
+      <td>pharm</td>
+      <td>101.71</td>
+      <td>105.82</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2025-01-02</td>
+      <td>BIUO</td>
+      <td>nyse</td>
+      <td>pharm</td>
+      <td>100.84</td>
+      <td>100.18</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>2025-01-02</td>
+      <td>BJIM</td>
+      <td>nasdaq</td>
+      <td>tech</td>
+      <td>100.72</td>
+      <td>102.39</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>2025-01-02</td>
+      <td>BNV</td>
+      <td>nasdaq</td>
+      <td>tech</td>
+      <td>243.73</td>
+      <td>240.00</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>2025-01-02</td>
+      <td>CRYT</td>
+      <td>nasdaq</td>
+      <td>tech</td>
+      <td>98.41</td>
+      <td>100.60</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="questions">
+<h2><span class="section-number">13b.2. </span>Questions<a class="headerlink" href="#questions" title="Link to this heading">#</a></h2>
+<p>Try each question yourself first (in Colab, in the empty cell under it). Then click <strong>Answer</strong>
+to compare: the answer shows the code and the result that the code gives.</p>
+<section id="question-1-easy">
+<h3><span class="section-number">13b.2.1. </span>Question 1 (Easy)<a class="headerlink" href="#question-1-easy" title="Link to this heading">#</a></h3>
+<p>How many rows are there for each sector? Which sector has the most rows?</p>
+<div class="dropdown yr-answer admonition">
+<p class="admonition-title">Answer</p>
+<p>We first select the <code class="docutils literal notranslate"><span class="pre">sector</span></code> column, and <code class="docutils literal notranslate"><span class="pre">value_counts()</span></code> counts how many rows have each value. The result is a Series: the sector names are the index, the counts are the values, and the rows are sorted biggest first, not alphabetically. Tech has the most rows, 440 of the 1,200. A common mistake is to read 440 as 440 stocks: these are stock-days, and each stock has 20 rows, so 440 rows means 22 tech stocks.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stocks</span><span class="p">[</span><span class="s2">"sector"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sector
+tech        440
+energy      360
+pharm       220
+consumer    180
+Name: count, dtype: int64
+</pre></div>
+</div>
+</div>
+</section>
+<section id="question-2-easy">
+<h3><span class="section-number">13b.2.2. </span>Question 2 (Easy)<a class="headerlink" href="#question-2-easy" title="Link to this heading">#</a></h3>
+<p>What share of the rows are on each exchange?</p>
+<div class="dropdown yr-answer admonition">
+<p class="admonition-title">Answer</p>
+<p>We select the <code class="docutils literal notranslate"><span class="pre">exchange</span></code> column, and <code class="docutils literal notranslate"><span class="pre">normalize=True</span></code> changes <code class="docutils literal notranslate"><span class="pre">value_counts()</span></code> from counts to shares: each count is divided by the total, 1,200. The shares add to 1, and the order is still biggest first. About 0.55 of the rows are nasdaq and 0.45 are nyse. Note that 0.55 means 55%, not 0.55%; <code class="docutils literal notranslate"><span class="pre">round(3)</span></code> only shortens the display.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stocks</span><span class="p">[</span><span class="s2">"exchange"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>exchange
+nasdaq    0.55
+nyse      0.45
+Name: proportion, dtype: float64
+</pre></div>
+</div>
+</div>
+</section>
+<section id="question-3-easy">
+<h3><span class="section-number">13b.2.3. </span>Question 3 (Easy)<a class="headerlink" href="#question-3-easy" title="Link to this heading">#</a></h3>
+<p>What is the mean closing price in each sector?</p>
+<div class="dropdown yr-answer admonition">
+<p class="admonition-title">Answer</p>
+<p>Read it piece by piece: <code class="docutils literal notranslate"><span class="pre">groupby(&quot;sector&quot;)</span></code> splits the 1,200 rows into four groups, <code class="docutils literal notranslate"><span class="pre">[&quot;close&quot;]</span></code> picks the closing price, and <code class="docutils literal notranslate"><span class="pre">mean()</span></code> computes one average for each group. The sector names become the index, in alphabetical order, so consumer comes first even though its mean is the lowest; the result is not sorted by the mean. Also, <code class="docutils literal notranslate"><span class="pre">mean()</span></code> skips missing closing prices, so each average is over the prices that are present. Energy closes highest on average, about $225, and consumer lowest, about $93.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stocks</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"sector"</span><span class="p">)[</span><span class="s2">"close"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sector
+consumer     93.01
+energy      225.19
+pharm       125.00
+tech        157.04
+Name: close, dtype: float64
+</pre></div>
+</div>
+</div>
+</section>
+<section id="question-4-easy">
+<h3><span class="section-number">13b.2.4. </span>Question 4 (Easy)<a class="headerlink" href="#question-4-easy" title="Link to this heading">#</a></h3>
+<p>How many rows are there for each exchange? Use <code class="docutils literal notranslate"><span class="pre">groupby()</span></code> this time, not <code class="docutils literal notranslate"><span class="pre">value_counts()</span></code>.</p>
+<div class="dropdown yr-answer admonition">
+<p class="admonition-title">Answer</p>
+<p>Here <code class="docutils literal notranslate"><span class="pre">groupby(&quot;exchange&quot;)</span></code> splits the rows into a nasdaq group and a nyse group, and <code class="docutils literal notranslate"><span class="pre">size()</span></code> counts the rows in each group, including rows where a price is missing. The exchange names are the index. Unlike <code class="docutils literal notranslate"><span class="pre">value_counts()</span></code>, <code class="docutils literal notranslate"><span class="pre">groupby()</span></code> lists the groups alphabetically, not biggest first; here the two orders happen to agree. There are 660 nasdaq rows and 540 nyse rows, and 660 out of 1,200 is the 0.55 share from Question 2.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stocks</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"exchange"</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>exchange
+nasdaq    660
+nyse      540
+dtype: int64
+</pre></div>
+</div>
+</div>
+</section>
+<section id="question-5-easy">
+<h3><span class="section-number">13b.2.5. </span>Question 5 (Easy)<a class="headerlink" href="#question-5-easy" title="Link to this heading">#</a></h3>
+<p>For each exchange, what are the mean opening price and the mean closing price?</p>
+<div class="dropdown yr-answer admonition">
+<p class="admonition-title">Answer</p>
+<p><code class="docutils literal notranslate"><span class="pre">groupby(&quot;exchange&quot;)</span></code> makes the two groups, and the double brackets in <code class="docutils literal notranslate"><span class="pre">[[&quot;open&quot;,</span> <span class="pre">&quot;close&quot;]]</span></code> select two columns, so <code class="docutils literal notranslate"><span class="pre">mean()</span></code> summarizes both of them and the result is a DataFrame: exchanges as the index, <code class="docutils literal notranslate"><span class="pre">open</span></code> and <code class="docutils literal notranslate"><span class="pre">close</span></code> as the columns. A single bracket would select just one column. <code class="docutils literal notranslate"><span class="pre">mean()</span></code> skips missing values separately in each column, so the open and close averages may rest on slightly different rows. On both exchanges the mean close is a little below the mean open, which does not mean every stock fell.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stocks</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"exchange"</span><span class="p">)[[</span><span class="s2">"open"</span><span class="p">,</span> <span class="s2">"close"</span><span class="p">]]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>            open   close
+exchange                
+nasdaq    169.45  169.20
+nyse      153.93  153.27
+</pre></div>
+</div>
+</div>
+</section>
+<section id="question-6-medium">
+<h3><span class="section-number">13b.2.6. </span>Question 6 (Medium)<a class="headerlink" href="#question-6-medium" title="Link to this heading">#</a></h3>
+<p>Show the mean closing price for each sector again, this time sorted from highest to lowest.</p>
+<div class="dropdown yr-answer admonition">
+<p class="admonition-title">Answer</p>
+<p>We build the same grouped Series as in Question 3, then <code class="docutils literal notranslate"><span class="pre">sort_values()</span></code> sorts it by the summary values, the mean closing prices, and each sector label moves with its value. <code class="docutils literal notranslate"><span class="pre">ascending=False</span></code> puts the highest first; without it, the lowest would come first. Do not confuse this with the alphabetical order <code class="docutils literal notranslate"><span class="pre">groupby()</span></code> gives by itself. The order is energy, tech, pharm, consumer.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stocks</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"sector"</span><span class="p">)[</span><span class="s2">"close"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sector
+energy      225.19
+tech        157.04
+pharm       125.00
+consumer     93.01
+Name: close, dtype: float64
+</pre></div>
+</div>
+</div>
+</section>
+<section id="question-7-medium">
+<h3><span class="section-number">13b.2.7. </span>Question 7 (Medium)<a class="headerlink" href="#question-7-medium" title="Link to this heading">#</a></h3>
+<p>For each sector, show the mean of every number column at once. What does the <code class="docutils literal notranslate"><span class="pre">news</span></code> column of the result mean?</p>
+<div class="dropdown yr-answer admonition">
+<p class="admonition-title">Answer</p>
+<p>This time we do not select a column after <code class="docutils literal notranslate"><span class="pre">groupby(&quot;sector&quot;)</span></code>, so <code class="docutils literal notranslate"><span class="pre">mean()</span></code> is applied to the whole DataFrame, one row per sector. <code class="docutils literal notranslate"><span class="pre">numeric_only=True</span></code> tells it to use only the number columns and leave out text columns like <code class="docutils literal notranslate"><span class="pre">ticker</span></code>. The <code class="docutils literal notranslate"><span class="pre">news</span></code> column is included because <code class="docutils literal notranslate"><span class="pre">True</span></code> counts as 1 and <code class="docutils literal notranslate"><span class="pre">False</span></code> as 0, so its mean is the share of rows with news, not a price and not a count: about 0.19 for pharm, the lowest, and about 0.26 for consumer, the highest. Missing prices are skipped, as always with <code class="docutils literal notranslate"><span class="pre">mean()</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stocks</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"sector"</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">numeric_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>            open   close  news
+sector                        
+consumer   93.54   93.01  0.26
+energy    225.34  225.19  0.24
+pharm     124.83  125.00  0.19
+tech      157.84  157.04  0.24
+</pre></div>
+</div>
+</div>
+</section>
+<section id="question-8-medium">
+<h3><span class="section-number">13b.2.8. </span>Question 8 (Medium)<a class="headerlink" href="#question-8-medium" title="Link to this heading">#</a></h3>
+<p>What is the mean closing price for each combination of sector and exchange?</p>
+<div class="dropdown yr-answer admonition">
+<p class="admonition-title">Answer</p>
+<p>Passing a list of two columns to <code class="docutils literal notranslate"><span class="pre">groupby()</span></code> makes a group for each combination of sector and exchange, eight groups here, and <code class="docutils literal notranslate"><span class="pre">mean()</span></code> gives one mean closing price per combination. The result has a two-level index: sector first, then exchange within each sector, in alphabetical order. This is not a sector average plus an exchange average; each value uses only the rows in that one combination. The highest is energy on the nyse, about $228, and the lowest is consumer on the nasdaq, about $71.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stocks</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"sector"</span><span class="p">,</span> <span class="s2">"exchange"</span><span class="p">])[</span><span class="s2">"close"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sector    exchange
+consumer  nasdaq       70.56
+          nyse        137.91
+energy    nasdaq      222.64
+          nyse        228.36
+pharm     nasdaq      137.52
+          nyse        103.24
+tech      nasdaq      197.80
+          nyse        123.48
+Name: close, dtype: float64
+</pre></div>
+</div>
+</div>
+</section>
+<section id="question-9-medium">
+<h3><span class="section-number">13b.2.9. </span>Question 9 (Medium)<a class="headerlink" href="#question-9-medium" title="Link to this heading">#</a></h3>
+<p>For each sector, show the mean, smallest, and largest closing price, and how many closing prices there are, all in one table.</p>
+<div class="dropdown yr-answer admonition">
+<p class="admonition-title">Answer</p>
+<p><code class="docutils literal notranslate"><span class="pre">agg()</span></code> applies each summary named in the list to the same <code class="docutils literal notranslate"><span class="pre">close</span></code> column, giving one column per name: <code class="docutils literal notranslate"><span class="pre">mean</span></code>, <code class="docutils literal notranslate"><span class="pre">min</span></code>, <code class="docutils literal notranslate"><span class="pre">max</span></code>, and <code class="docutils literal notranslate"><span class="pre">count</span></code>, with the sectors as the index. Careful with <code class="docutils literal notranslate"><span class="pre">count</span></code>: it counts the closing prices that are present, not the rows, so tech shows 434, not 440. The <code class="docutils literal notranslate"><span class="pre">min</span></code> and <code class="docutils literal notranslate"><span class="pre">max</span></code> are single stock-days, and the ranges are wide: tech closes go from $0.86 up to $1,018.44, so a mean alone hides a lot.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stocks</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"sector"</span><span class="p">)[</span><span class="s2">"close"</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"min"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">])</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>            mean    min      max  count
+sector                                 
+consumer   93.01  13.82   355.98    180
+energy    225.19  68.04  1098.82    359
+pharm     125.00  81.52   390.37    219
+tech      157.04   0.86  1018.44    434
+</pre></div>
+</div>
+</div>
+</section>
+<section id="question-10-medium">
+<h3><span class="section-number">13b.2.10. </span>Question 10 (Medium)<a class="headerlink" href="#question-10-medium" title="Link to this heading">#</a></h3>
+<p>Which five stocks have the highest mean closing price over the 20 days?</p>
+<div class="dropdown yr-answer admonition">
+<p class="admonition-title">Answer</p>
+<p>Grouping by <code class="docutils literal notranslate"><span class="pre">ticker</span></code> makes 60 groups, one per stock, and <code class="docutils literal notranslate"><span class="pre">mean()</span></code> averages each stock’s closing prices over the 20 days, skipping any that are missing. <code class="docutils literal notranslate"><span class="pre">sort_values(ascending=False)</span></code> then sorts by that mean, not by ticker name, and <code class="docutils literal notranslate"><span class="pre">head()</span></code> keeps the first five. The order of the steps matters: <code class="docutils literal notranslate"><span class="pre">head()</span></code> before sorting would just give the first tickers alphabetically. Three stocks average over $900, and then there is a big drop to about $354.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stocks</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"ticker"</span><span class="p">)[</span><span class="s2">"close"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ticker
+ZKO     974.44
+MBML    961.02
+MGEA    913.00
+RQLD    353.62
+DZM     327.65
+Name: close, dtype: float64
+</pre></div>
+</div>
+</div>
+</section>
+<section id="question-11-medium">
+<h3><span class="section-number">13b.2.11. </span>Question 11 (Medium)<a class="headerlink" href="#question-11-medium" title="Link to this heading">#</a></h3>
+<p>On how many rows was there news, in each sector?</p>
+<div class="dropdown yr-answer admonition">
+<p class="admonition-title">Answer</p>
+<p>We split the rows by sector, select the <code class="docutils literal notranslate"><span class="pre">news</span></code> column, and take <code class="docutils literal notranslate"><span class="pre">sum()</span></code>. Summing a True/False column counts the <code class="docutils literal notranslate"><span class="pre">True</span></code> values, because <code class="docutils literal notranslate"><span class="pre">True</span></code> acts as 1 and <code class="docutils literal notranslate"><span class="pre">False</span></code> as 0. This is a count of rows with news, not of stocks. Tech had the most news rows, 105, but tech also has the most rows overall, so this is not yet a fair comparison between sectors; the <code class="docutils literal notranslate"><span class="pre">news</span></code> means in Question 7 compare shares instead. Using <code class="docutils literal notranslate"><span class="pre">count()</span></code> here would be a mistake, since it would count the <code class="docutils literal notranslate"><span class="pre">False</span></code> rows too.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stocks</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"sector"</span><span class="p">)[</span><span class="s2">"news"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sector
+consumer     46
+energy       88
+pharm        42
+tech        105
+Name: news, dtype: int64
+</pre></div>
+</div>
+</div>
+</section>
+<section id="question-12-medium">
+<h3><span class="section-number">13b.2.12. </span>Question 12 (Medium)<a class="headerlink" href="#question-12-medium" title="Link to this heading">#</a></h3>
+<p>Draw a bar chart of the mean closing price for each sector, with the bars sorted from highest to lowest. Print the values as well.</p>
+<div class="dropdown yr-answer admonition">
+<p class="admonition-title">Answer</p>
+<p>We first build the sorted Series of sector means and print it, so the numbers are visible next to the chart. In <code class="docutils literal notranslate"><span class="pre">plot(kind=&quot;bar&quot;)</span></code>, the index values, the sector names, become the bar labels, and the Series values become the bar heights. The plot does not sort anything itself, so sorting before plotting is what puts the bars in order: energy about $225, then tech, pharm, and consumer at about $93. The title and axis labels are just text, and <code class="docutils literal notranslate"><span class="pre">plt.show()</span></code> is what displays the chart.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">by_sector</span> <span class="o">=</span> <span class="n">stocks</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"sector"</span><span class="p">)[</span><span class="s2">"close"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">by_sector</span><span class="p">)</span>
+<span class="n">by_sector</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s2">"bar"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Mean closing price by sector"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Sector"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Mean close ($)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sector
+energy      225.19
+tech        157.04
+pharm       125.00
+consumer     93.01
+Name: close, dtype: float64
+</pre></div>
+</div>
+</div>
+</section>
+<section id="question-13-hard">
+<h3><span class="section-number">13b.2.13. </span>Question 13 (Hard)<a class="headerlink" href="#question-13-hard" title="Link to this heading">#</a></h3>
+<p>In each sector, on what share of the rows did the stock close higher than it opened?</p>
+<div class="dropdown yr-answer admonition">
+<p class="admonition-title">Answer</p>
+<p>As in <a class="reference external" href="https://y-rosenthal.github.io/yr-pre-ml/chapters/11-new-columns-and-sorting.html"><em>New columns and sorting</em></a>, we start from a copy, so <code class="docutils literal notranslate"><span class="pre">stocks</span></code> is unchanged, and the comparison <code class="docutils literal notranslate"><span class="pre">df[&quot;close&quot;]</span> <span class="pre">&gt;</span> <span class="pre">df[&quot;open&quot;]</span></code> is checked row by row to make a True/False column <code class="docutils literal notranslate"><span class="pre">up</span></code>. Then we group by sector and take the mean of <code class="docutils literal notranslate"><span class="pre">up</span></code>; since <code class="docutils literal notranslate"><span class="pre">True</span></code> is 1 and <code class="docutils literal notranslate"><span class="pre">False</span></code> is 0, that mean is the share of up rows. Two traps: closing exactly at the open counts as not up, and a row with a missing price also gives <code class="docutils literal notranslate"><span class="pre">False</span></code>, so it stays in the denominator as not up. Pharm stocks rose on about 0.53 of their rows and tech stocks on about 0.48, so every sector is close to half.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">stocks</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"up"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"close"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">df</span><span class="p">[</span><span class="s2">"open"</span><span class="p">]</span>
+<span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"sector"</span><span class="p">)[</span><span class="s2">"up"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sector
+consumer    0.511
+energy      0.503
+pharm       0.532
+tech        0.482
+Name: up, dtype: float64
+</pre></div>
+</div>
+</div>
+</section>
+<section id="question-14-hard">
+<h3><span class="section-number">13b.2.14. </span>Question 14 (Hard)<a class="headerlink" href="#question-14-hard" title="Link to this heading">#</a></h3>
+<p>For each sector, show both the number of rows and the number of closing prices. Why are the two answers different for some sectors?</p>
+<div class="dropdown yr-answer admonition">
+<p class="admonition-title">Answer</p>
+<p>Both lines group by sector, so both results have the sector names as the index, but they count different things. <code class="docutils literal notranslate"><span class="pre">size()</span></code> counts all the rows in the group, while <code class="docutils literal notranslate"><span class="pre">count()</span></code> on the <code class="docutils literal notranslate"><span class="pre">close</span></code> column counts only the rows where <code class="docutils literal notranslate"><span class="pre">close</span></code> is present; a missing value is skipped. The difference is the number of missing closing prices: tech has 440 rows but only 434 closing prices, so 6 are missing, while consumer has none missing. This is also why a group mean can rest on fewer values than the group has rows.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">stocks</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"sector"</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stocks</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"sector"</span><span class="p">)[</span><span class="s2">"close"</span><span class="p">]</span><span class="o">.</span><span class="n">count</span><span class="p">())</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sector
+consumer    180
+energy      360
+pharm       220
+tech        440
+dtype: int64
+sector
+consumer    180
+energy      359
+pharm       219
+tech        434
+Name: close, dtype: int64
+</pre></div>
+</div>
+</div>
+</section>
+<section id="question-15-hard">
+<h3><span class="section-number">13b.2.15. </span>Question 15 (Hard)<a class="headerlink" href="#question-15-hard" title="Link to this heading">#</a></h3>
+<p>Make a DataFrame of the mean closing price for each combination of sector and exchange, and keep only the combinations whose mean close is over $150.</p>
+<div class="dropdown yr-answer admonition">
+<p class="admonition-title">Answer</p>
+<p>Grouping by sector and exchange gives a Series with a two-level index, and at that stage sector and exchange are index labels, not columns, so we cannot filter on them in the usual way. <code class="docutils literal notranslate"><span class="pre">reset_index()</span></code> turns those labels back into ordinary columns named <code class="docutils literal notranslate"><span class="pre">sector</span></code> and <code class="docutils literal notranslate"><span class="pre">exchange</span></code>, with the means in a <code class="docutils literal notranslate"><span class="pre">close</span></code> column, so the result is a DataFrame we can filter with <code class="docutils literal notranslate"><span class="pre">by_both[&quot;close&quot;]</span> <span class="pre">&gt;</span> <span class="pre">150</span></code> as usual. The leftover index numbers 2, 3, and 6 are just the rows’ original positions, not ranks. Three combinations pass: energy on both exchanges, and tech on the nasdaq.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">by_both</span> <span class="o">=</span> <span class="n">stocks</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"sector"</span><span class="p">,</span> <span class="s2">"exchange"</span><span class="p">])[</span><span class="s2">"close"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+<span class="n">by_both</span><span class="p">[</span><span class="n">by_both</span><span class="p">[</span><span class="s2">"close"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">150</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>   sector exchange   close
+2  energy   nasdaq  222.64
+3  energy     nyse  228.36
+6    tech   nasdaq  197.80
+</pre></div>
+</div>
+</div>
+</section>
+<section id="question-16-hard">
+<h3><span class="section-number">13b.2.16. </span>Question 16 (Hard)<a class="headerlink" href="#question-16-hard" title="Link to this heading">#</a></h3>
+<p>Draw a line chart of the mean closing price on each of the 20 days, averaged over all 60 stocks. Print the first five values as well.</p>
+<div class="dropdown yr-answer admonition">
+<p class="admonition-title">Answer</p>
+<p>Grouping by <code class="docutils literal notranslate"><span class="pre">date</span></code> makes 20 groups, one per day, and <code class="docutils literal notranslate"><span class="pre">mean()</span></code> averages that day’s closing prices, skipping missing ones, so some days average slightly fewer than 60 prices. The dates are text like <code class="docutils literal notranslate"><span class="pre">&quot;2025-01-02&quot;</span></code>, where alphabetical order is also date order, so the index runs first day to last. In the line chart, the index dates are the x values and the means are the y values, joined in index order with a marker per day; <code class="docutils literal notranslate"><span class="pre">plt.show()</span></code> displays it. Only the first five values are printed, but the chart uses all 20. Remember the line is an average over 60 stocks, not one stock’s path: it starts at about $163, peaks at about $166 on 2025-01-06, and ends lower, at about $158 on 2025-01-29.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">by_date</span> <span class="o">=</span> <span class="n">stocks</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"date"</span><span class="p">)[</span><span class="s2">"close"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">by_date</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+<span class="n">by_date</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s2">"line"</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Mean closing price by day"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Date"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Mean close ($)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>date
+2025-01-02    162.93
+2025-01-03    163.95
+2025-01-06    166.41
+2025-01-07    163.56
+2025-01-08    161.19
+Name: close, dtype: float64
+</pre></div>
+</div>
+</div>
+</section>
+<section id="question-17-challenge">
+<h3><span class="section-number">13b.2.17. </span>Question 17 (Challenge)<a class="headerlink" href="#question-17-challenge" title="Link to this heading">#</a></h3>
+<p>Call a row a big move if the stock rose at least 5% from open to close, or fell at least 5%. On what share of rows with news was there a big move, and on what share of rows without news?</p>
+<div class="dropdown yr-answer admonition">
+<p class="admonition-title">Answer</p>
+<p>We work on a copy. The <code class="docutils literal notranslate"><span class="pre">pct</span></code> column is the day’s change as a share of the opening price, so we divide by <code class="docutils literal notranslate"><span class="pre">open</span></code>, not by <code class="docutils literal notranslate"><span class="pre">close</span></code>: 0.05 means a rise of 5%. The <code class="docutils literal notranslate"><span class="pre">big</span></code> column is <code class="docutils literal notranslate"><span class="pre">True</span></code> when <code class="docutils literal notranslate"><span class="pre">pct</span></code> is at least 0.05 or at most -0.05, so a move of exactly 5% counts; the parentheses around each comparison matter, because <code class="docutils literal notranslate"><span class="pre">|</span></code> would otherwise grab the wrong pieces. Then <code class="docutils literal notranslate"><span class="pre">groupby(&quot;news&quot;)</span></code> splits the rows into <code class="docutils literal notranslate"><span class="pre">False</span></code> and <code class="docutils literal notranslate"><span class="pre">True</span></code> groups, in that order, and the mean of <code class="docutils literal notranslate"><span class="pre">big</span></code> in each is the share of big moves, since <code class="docutils literal notranslate"><span class="pre">True</span></code> is 1. A row with a missing price gets a missing <code class="docutils literal notranslate"><span class="pre">pct</span></code>, both comparisons are <code class="docutils literal notranslate"><span class="pre">False</span></code>, and it counts as not a big move. Big moves happened on about 0.43 of news rows, but only about 0.01 of rows without news.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">stocks</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"pct"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"close"</span><span class="p">]</span> <span class="o">-</span> <span class="n">df</span><span class="p">[</span><span class="s2">"open"</span><span class="p">])</span> <span class="o">/</span> <span class="n">df</span><span class="p">[</span><span class="s2">"open"</span><span class="p">]</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"big"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"pct"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mf">0.05</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"pct"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="o">-</span><span class="mf">0.05</span><span class="p">)</span>
+<span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"news"</span><span class="p">)[</span><span class="s2">"big"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Result:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>news
+False    0.014
+True     0.427
+Name: big, dtype: float64
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2><span class="section-number">13b.3. </span>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>In this chapter you practiced:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">stocks[&quot;sector&quot;].value_counts()</span></code>, and <code class="docutils literal notranslate"><span class="pre">value_counts(normalize=True)</span></code> for shares;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">groupby(&quot;sector&quot;)[&quot;close&quot;].mean()</span></code>, and the same form with <code class="docutils literal notranslate"><span class="pre">sum()</span></code> and <code class="docutils literal notranslate"><span class="pre">count()</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">groupby(&quot;exchange&quot;).size()</span></code> to count the rows in each group;</p></li>
+<li><p>choosing number columns first with <code class="docutils literal notranslate"><span class="pre">[[&quot;open&quot;,</span> <span class="pre">&quot;close&quot;]]</span></code>, or passing <code class="docutils literal notranslate"><span class="pre">numeric_only=True</span></code>;</p></li>
+<li><p>sorting a grouped result with <code class="docutils literal notranslate"><span class="pre">sort_values()</span></code>, then taking <code class="docutils literal notranslate"><span class="pre">head()</span></code>;</p></li>
+<li><p>grouping by two columns: <code class="docutils literal notranslate"><span class="pre">groupby([&quot;sector&quot;,</span> <span class="pre">&quot;exchange&quot;])</span></code>;</p></li>
+<li><p>several summaries at once: <code class="docutils literal notranslate"><span class="pre">agg([&quot;mean&quot;,</span> <span class="pre">&quot;min&quot;,</span> <span class="pre">&quot;max&quot;,</span> <span class="pre">&quot;count&quot;])</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reset_index()</span></code> to turn a grouped result back into a DataFrame you can filter;</p></li>
+<li><p>the mean of a True/False column as a share, for up days, news days, and big moves;</p></li>
+<li><p>a bar chart with <code class="docutils literal notranslate"><span class="pre">plot(kind=&quot;bar&quot;)</span></code> and a line chart with <code class="docutils literal notranslate"><span class="pre">plot(kind=&quot;line&quot;,</span> <span class="pre">marker=&quot;o&quot;)</span></code>, each finished with <code class="docutils literal notranslate"><span class="pre">plt.title()</span></code>, <code class="docutils literal notranslate"><span class="pre">plt.xlabel()</span></code>, <code class="docutils literal notranslate"><span class="pre">plt.ylabel()</span></code>, and <code class="docutils literal notranslate"><span class="pre">plt.show()</span></code>.</p></li>
+</ul>
+<!-- Meta Muse --></section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./chapters"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="12-grouping-and-summarizing.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">13. </span>Grouping and summarizing</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="13-preparing-data-for-ml.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">14. </span>Preparing data for machine learning</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-data">13b.1. The data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#questions">13b.2. Questions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-1-easy">13b.2.1. Question 1 (Easy)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-2-easy">13b.2.2. Question 2 (Easy)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-3-easy">13b.2.3. Question 3 (Easy)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-4-easy">13b.2.4. Question 4 (Easy)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-5-easy">13b.2.5. Question 5 (Easy)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-6-medium">13b.2.6. Question 6 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-7-medium">13b.2.7. Question 7 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-8-medium">13b.2.8. Question 8 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-9-medium">13b.2.9. Question 9 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-10-medium">13b.2.10. Question 10 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-11-medium">13b.2.11. Question 11 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-12-medium">13b.2.12. Question 12 (Medium)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-13-hard">13b.2.13. Question 13 (Hard)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-14-hard">13b.2.14. Question 14 (Hard)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-15-hard">13b.2.15. Question 15 (Hard)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-16-hard">13b.2.16. Question 16 (Hard)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-17-challenge">13b.2.17. Question 17 (Challenge)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">13b.3. Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Y. Rosenthal
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <div style="text-align: left;">
+  <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+    <img alt="Creative Commons License" style="border-width:0"
+         src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png" />
+  </a>
+  <br />
+  This work is licensed under a
+  <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+    Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License
+  </a>.
+</div>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
